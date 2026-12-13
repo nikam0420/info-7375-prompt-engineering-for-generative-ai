@@ -1,0 +1,20 @@
+test_01_valid_approval (test_gate.TestApprovalGate.test_01_valid_approval) ... ok
+test_02_fingerprint_change (test_gate.TestApprovalGate.test_02_fingerprint_change) ... ok
+test_03_stale_approval_refused (test_gate.TestApprovalGate.test_03_stale_approval_refused) ... ok
+test_04_expired_approval (test_gate.TestApprovalGate.test_04_expired_approval) ... ok
+test_05_exact_expiry_boundary (test_gate.TestApprovalGate.test_05_exact_expiry_boundary) ... ok
+test_06_unauthorized_reviewer (test_gate.TestApprovalGate.test_06_unauthorized_reviewer) ... ok
+test_07_refusal (test_gate.TestApprovalGate.test_07_refusal) ... ok
+test_08_deferral (test_gate.TestApprovalGate.test_08_deferral) ... ok
+test_09_escalation (test_gate.TestApprovalGate.test_09_escalation) ... ok
+test_10_attention_budget (test_gate.TestApprovalGate.test_10_attention_budget) ... ok
+test_11_closed_posting (test_gate.TestApprovalGate.test_11_closed_posting) ... ok
+test_12_missing_evidence (test_gate.TestApprovalGate.test_12_missing_evidence) ... ok
+test_13_unauthorized_board (test_gate.TestApprovalGate.test_13_unauthorized_board) ... ok
+test_14_duplicate_posting (test_gate.TestApprovalGate.test_14_duplicate_posting) ... ok
+test_15_eligibility_conflict (test_gate.TestApprovalGate.test_15_eligibility_conflict) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
