@@ -1,0 +1,20 @@
+{
+  "mode": "Synthetic controlled experiment",
+  "checked_at": "2026-12-13T18:09:22.719829+00:00",
+  "same_posting_id": true,
+  "changed_fields": {
+    "description_sha256": {
+      "before": "fbee9389fed78c0c7e76f8cf8f0468d2003bd53b7dd516c7b283d104146653fb",
+      "after": "7fccc797e1732a4459ee1054aa270b040462126f5c55592bfadc66c7857a8f88"
+    },
+    "evidence": {
+      "before": "Data Engineer requiring 2 years of experience with SQL and ETL.",
+      "after": "Data Engineer requiring 7 years of experience with SQL and ETL."
+    },
+    "experience": {
+      "before": "2 years",
+      "after": "7 years"
+    }
+  },
+  "predicted_failure_detected": true
+}

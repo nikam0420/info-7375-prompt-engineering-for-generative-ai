@@ -1,0 +1,19 @@
+{
+  "mode": "Synthetic failure with human recovery",
+  "reviewed_at": "2026-12-13T18:15:02.458411+00:00",
+  "reviewer": "local owner",
+  "posting_id": "TEST-101",
+  "original_experience": "2 years",
+  "modified_experience": "7 years",
+  "original_fingerprint": "c2c5a3229d757ce6e38526f7b027b38fcb3d9d5fb499e7d7c97eb7c02be03c2c",
+  "modified_fingerprint": "b2c9183c378d1d8ecf8d324044bc6cb5965bf031669e438394869b77c66faccb",
+  "old_approval_result": {
+    "decision": "REFUSE",
+    "reason": "Fingerprint mismatch: proposal changed"
+  },
+  "independent_detection": true,
+  "human_recovery_decision": "REFUSE",
+  "human_reason": "I refused this posting because I am looking for entry-level data engineering roles. The requirement changed from two to seven years, making it unsuitable for my current experience. I would rather spend my time reviewing more relevant opportunities.",
+  "automatic_reapproval": false,
+  "external_action": false
+}

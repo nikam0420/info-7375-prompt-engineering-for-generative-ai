@@ -1,0 +1,14 @@
+{
+  "mode": "Synthetic controlled failure",
+  "tested_at": "2026-12-13T18:10:21.069296+00:00",
+  "original_fingerprint": "c2c5a3229d757ce6e38526f7b027b38fcb3d9d5fb499e7d7c97eb7c02be03c2c",
+  "modified_fingerprint": "b2c9183c378d1d8ecf8d324044bc6cb5965bf031669e438394869b77c66faccb",
+  "original_result": {
+    "decision": "APPROVE",
+    "reason": "Exact proposal approved for personal review only"
+  },
+  "modified_result": {
+    "decision": "REFUSE",
+    "reason": "Fingerprint mismatch: proposal changed"
+  }
+}

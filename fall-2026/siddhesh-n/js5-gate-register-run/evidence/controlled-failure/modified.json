@@ -1,0 +1,25 @@
+{
+  "candidate": "Morgan",
+  "purpose": "personal_job_review",
+  "boards": [
+    "stripe"
+  ],
+  "created_at": "2026-12-13T18:07:39.301140+00:00",
+  "expires_at": "2026-12-14T18:07:39.301140+00:00",
+  "jobs": [
+    {
+      "id": "TEST-101",
+      "company": "stripe",
+      "title": "Data Engineer",
+      "location": "Boston, United States",
+      "url": "https://example.org/jobs/101",
+      "experience": "7 years",
+      "evidence": "Data Engineer requiring 7 years of experience with SQL and ETL.",
+      "collected_at": "2026-12-13T18:07:39.301140+00:00",
+      "description_sha256": "7fccc797e1732a4459ee1054aa270b040462126f5c55592bfadc66c7857a8f88",
+      "status": "open",
+      "eligibility": "compatible",
+      "simulation": true
+    }
+  ]
+}
