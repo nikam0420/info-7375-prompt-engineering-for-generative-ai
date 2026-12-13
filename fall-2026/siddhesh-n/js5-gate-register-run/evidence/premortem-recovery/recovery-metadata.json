@@ -1,0 +1,10 @@
+{
+  "recovery_recorded_at": "2026-12-13T15:00:41.395259-05:00",
+  "original_commit": "ad70271c",
+  "recovered_filename": "premortem.md# Premortem \u2014 Job-Search Agent 5",
+  "recovered_file_modified_at": "2026-12-13T12:35:31.781967-05:00",
+  "original_sha256": "9ff769c9f3e61113075f62e833592b7b6befc5932a10c6b507f4efddbf0f15ef",
+  "recovered_sha256": "0c2da45eda36d36dd8ff910a8653c250b624fb4e5d4db272c2868870a820036d",
+  "reason": "Recovery following editor and filename error",
+  "limitation": "Filesystem timestamps alone do not prove chronology."
+}
