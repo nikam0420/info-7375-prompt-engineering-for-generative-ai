@@ -1,0 +1,45 @@
+2026-12-13T20:18:41.327074+00:00
+3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]
+gate.py 3a2d77b9fab480614d8f49705c822d9219e26f1ee5bafac3390511e0eb0493d8
+tests/test_gate.py 63c63c73e2039f2a06d3c267d78865e4510f9b56cad316d8e2a610e87bb584e6
+scope_checks.py e07ff415d2d6bb4a7cef61f065d018ea348245397ccd3e683a48ac380cc38277
+tests/test_scope_audit.py eb4fba285c3fd92c3a8bd493700ff4002d6549997ba0b1f5829d673bac31cf6b
+python3 -B -m unittest discover -s tests -v
+test_01_valid_approval (test_gate.TestApprovalGate.test_01_valid_approval) ... ok
+test_02_fingerprint_change (test_gate.TestApprovalGate.test_02_fingerprint_change) ... ok
+test_03_stale_approval_refused (test_gate.TestApprovalGate.test_03_stale_approval_refused) ... ok
+test_04_expired_approval (test_gate.TestApprovalGate.test_04_expired_approval) ... ok
+test_05_exact_expiry_boundary (test_gate.TestApprovalGate.test_05_exact_expiry_boundary) ... ok
+test_06_unauthorized_reviewer (test_gate.TestApprovalGate.test_06_unauthorized_reviewer) ... ok
+test_07_refusal (test_gate.TestApprovalGate.test_07_refusal) ... ok
+test_08_deferral (test_gate.TestApprovalGate.test_08_deferral) ... ok
+test_09_escalation (test_gate.TestApprovalGate.test_09_escalation) ... ok
+test_10_attention_budget (test_gate.TestApprovalGate.test_10_attention_budget) ... ok
+test_11_closed_posting (test_gate.TestApprovalGate.test_11_closed_posting) ... ok
+test_12_missing_evidence (test_gate.TestApprovalGate.test_12_missing_evidence) ... ok
+test_13_unauthorized_board (test_gate.TestApprovalGate.test_13_unauthorized_board) ... ok
+test_14_duplicate_posting (test_gate.TestApprovalGate.test_14_duplicate_posting) ... ok
+test_15_eligibility_conflict (test_gate.TestApprovalGate.test_15_eligibility_conflict) ... ok
+test_ambiguous_experience (test_scope_audit.ScopeAudit.test_ambiguous_experience) ... ok
+test_batch_precedence (test_scope_audit.ScopeAudit.test_batch_precedence) ... ok
+test_new_approval_of_seven_years (test_scope_audit.ScopeAudit.test_new_approval_of_seven_years) ... ok
+test_real_claim_requires_review (test_scope_audit.ScopeAudit.test_real_claim_requires_review) ... ok
+test_scope (test_scope_audit.ScopeAudit.test_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+OK
+
+exit 0
+python3 -B replay_failure.py
+original_approved : PASS
+modified_refused : PASS
+fingerprint_mismatch : PASS
+same_posting_id : PASS
+matches_recorded_mutation : PASS
+original_preserved : PASS
+
+PASS: Controlled failure reproduced.
+
+exit 0

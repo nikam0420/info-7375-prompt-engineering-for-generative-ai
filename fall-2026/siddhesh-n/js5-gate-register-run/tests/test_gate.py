@@ -28,10 +28,11 @@ class TestApprovalGate(unittest.TestCase):
             "location": "Boston, United States",
             "url": "https://example.org/jobs/101",
             "experience": "2 years",
-            "evidence": "SQL and ETL experience required",
+            "simulation": True,
+            "evidence": "SQL and ETL experience required: 2 years",
             "collected_at": self.now.isoformat(),
             "description_sha256": hashlib.sha256(
-                b"synthetic SQL and ETL posting"
+                b"SQL and ETL experience required: 2 years"
             ).hexdigest(),
             "status": "open",
             "eligibility": "compatible"

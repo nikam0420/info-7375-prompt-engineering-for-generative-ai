@@ -46,110 +46,8 @@ def result(decision, reason):
 
 
 def validate_proposal(proposal, now=None):
-    now = now or datetime.now(timezone.utc)
-
-    try:
-        if proposal["candidate"] != "Morgan":
-            return result("REFUSE", "Candidate mismatch")
-
-        if proposal["purpose"] != PURPOSE:
-            return result("REFUSE", "Unauthorized purpose")
-
-        jobs = proposal["jobs"]
-
-        if not isinstance(jobs, list) or not jobs:
-            return result("DEFER", "Empty proposal")
-
-        if len(jobs) > MAX_REVIEW:
-            return result(
-                "DEFER",
-                "Attention budget exceeded"
-            )
-
-        boards = {job["company"] for job in jobs}
-
-        if not boards.issubset(ALLOWED_BOARDS):
-            return result("REFUSE", "Unauthorized board")
-
-        if sorted(boards) != proposal["boards"]:
-            return result("REFUSE", "Board scope mismatch")
-
-        created = datetime.fromisoformat(
-            proposal["created_at"]
-        )
-
-        expires = datetime.fromisoformat(
-            proposal["expires_at"]
-        )
-
-        if created.tzinfo is None or expires.tzinfo is None:
-            return result("REFUSE", "Missing timezone")
-
-        if expires - created != timedelta(
-            hours=VALIDITY_HOURS
-        ):
-            return result("REFUSE", "Invalid validity period")
-
-        if now < created or now >= expires:
-            return result("REFUSE", "Outside validity period")
-
-        required = [
-            "id", "company", "title", "location",
-            "url", "experience", "evidence",
-            "collected_at", "description_sha256"
-        ]
-
-        seen = set()
-
-        for job in jobs:
-
-            if any(
-                not str(job.get(field) or "").strip()
-                for field in required
-            ):
-                return result(
-                    "DEFER",
-                    "Missing supporting evidence"
-                )
-
-            identity = (job["company"], str(job["id"]))
-
-            if identity in seen:
-                return result("REFUSE", "Duplicate posting")
-
-            seen.add(identity)
-
-            if job.get("status") == "closed":
-                return result("REFUSE", "Closed posting")
-
-            if job.get("status") != "open":
-                return result(
-                    "DEFER",
-                    "Posting status unverified"
-                )
-
-            if job.get("eligibility") == "conflict":
-                return result(
-                    "ESCALATE",
-                    "Conflicting eligibility evidence"
-                )
-
-            if job.get("eligibility") == "incompatible":
-                return result(
-                    "REFUSE",
-                    "Eligibility mismatch"
-                )
-
-            if job.get("eligibility") != "compatible":
-                return result(
-                    "DEFER",
-                    "Eligibility requires review"
-                )
-
-        return result("READY", "Proposal checks passed")
-
-    except (KeyError, TypeError, ValueError, AttributeError):
-        return result("REFUSE", "Malformed proposal")
+    from scope_checks import validate_batch
+    return validate_batch(proposal, now, PURPOSE, VALIDITY_HOURS, MAX_REVIEW, ALLOWED_BOARDS)
 
 
 def record_decision(proposal, reviewer, decision, now=None):
@@ -175,7 +73,7 @@ def record_decision(proposal, reviewer, decision, now=None):
     if check["decision"] != "READY":
         return check
 
-    return {
+    return {"simulation": check["simulation"], "scope": "synthetic rehearsal only", 
         "decision": "APPROVE",
         "reviewer": reviewer,
         "fingerprint": fingerprint(proposal),
