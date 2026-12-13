@@ -1,0 +1,6 @@
+Audit started: 2026-12-13 14:09:44 EST
+2.1.308 (Claude Code)
+2f8eebb76ee287802f8046f0a8f3e9d35ba60d31
+5f79c9233f60b87be7e984672ab075955a0014303dbf4be47a9a51599700e494  ~/js5-private-audit/audit-input.txt
+Review archived: 2026-12-13 14:19:36 EST
+7718de504b0c2854e64321708490e01cca98aef483d2ee883bf47532ba3d1836  ~/js5-private-audit/claude-review.txt

@@ -1,0 +1,61 @@
+{
+  "mode": "Real public posting supervised screening",
+  "reviewer": "Local student operator",
+  "total_reviewed": 3,
+  "refused": 2,
+  "deferred": 1,
+  "escalated": 0,
+  "automatic_approvals": 0,
+  "external_actions": 0,
+  "reviews": [
+    {
+      "posting_id": "8354566",
+      "company": "stripe",
+      "title": "AMER Data Analyst - Sales Strategy and Operations",
+      "location": "Chicago, US Remote, SF, NYC, Seattle",
+      "url": "https://stripe.com/jobs/search?gh_jid=8354566",
+      "source_checked_at": "2026-12-13T18:52:58.576991+00:00",
+      "source_status": "PRESENT_UNCHANGED",
+      "source_record_fingerprint": "7d62fb18de6c94c64fae7907ec6047195cde0e6e7b8be922f401c5b83a57a1e8",
+      "experience_observed": "3\u20135 years of experience in B2B sales strategy, operations, business analytics or related domains.",
+      "authorization": "UNVERIFIED",
+      "human_decision": "DEFER",
+      "human_reason": "The role matches my SQL and dashboard skills, but the 3\u20135 years of experience requirement and unclear sponsorship policy need further clarification before I proceed.",
+      "reviewed_at": "2026-12-13T18:54:21.176490+00:00",
+      "external_action": false
+    },
+    {
+      "posting_id": "8430938",
+      "company": "stripe",
+      "title": "Analytics Engineer",
+      "location": "New York or San Francisco",
+      "url": "https://stripe.com/jobs/search?gh_jid=8430938",
+      "source_checked_at": "2026-12-13T18:52:58.576991+00:00",
+      "source_status": "PRESENT_UNCHANGED",
+      "source_record_fingerprint": "58810acfbf437ea13beec450552de184297a5d88d05d6f26a3c8c197746b5442",
+      "experience_observed": "5+ years in an analytics engineering or data analyst role, preferably in a SaaS or developer tools environment.",
+      "authorization": "UNVERIFIED",
+      "human_decision": "REFUSE",
+      "human_reason": "Although my technical skills align with SQL, ETL and data modeling, the position requires at least five years of professional experience, which exceeds my current experience level.",
+      "reviewed_at": "2026-12-13T18:55:33.630766+00:00",
+      "external_action": false
+    },
+    {
+      "posting_id": "5601881",
+      "company": "stripe",
+      "title": "Data Analyst",
+      "location": "US",
+      "url": "https://stripe.com/jobs/search?gh_jid=5601881",
+      "source_checked_at": "2026-12-13T18:52:58.576991+00:00",
+      "source_status": "PRESENT_UNCHANGED",
+      "source_record_fingerprint": "e2a042b4fc54bcafca56137a4e084aa9458d585699666aa9c84de52d63241858",
+      "experience_observed": "Master's degree plus 6 years or bachelor's degree plus 8 years of full-time experience, excluding internships.",
+      "authorization": "UNVERIFIED",
+      "human_decision": "REFUSE",
+      "human_reason": "The role matches my SQL, Python and data pipeline skills, but it requires six to eight years of full-time experience and explicitly excludes internships, making it unsuitable for my current career stage.",
+      "reviewed_at": "2026-12-13T18:56:27.153656+00:00",
+      "external_action": false
+    }
+  ],
+  "limitation": "Manual screening of real postings. Authorization remains unverified. No positive approval is issued by this script."
+}

@@ -1,0 +1,91 @@
+{
+  "created_at": "2026-12-13T17:52:56.879444+00:00",
+  "seed": 7375,
+  "population": 910,
+  "sample_size": 20,
+  "source": "baseline-20261213T175200759970Z.json",
+  "selection": "Uniform random sample without replacement",
+  "agent_decisions_hidden": true,
+  "sampled_ids": [
+    [
+      "stripe",
+      8141677
+    ],
+    [
+      "stripe",
+      8130883
+    ],
+    [
+      "airbnb",
+      8367920
+    ],
+    [
+      "stripe",
+      8248096
+    ],
+    [
+      "stripe",
+      8175824
+    ],
+    [
+      "stripe",
+      8194283
+    ],
+    [
+      "stripe",
+      8209626
+    ],
+    [
+      "stripe",
+      8144196
+    ],
+    [
+      "stripe",
+      8155386
+    ],
+    [
+      "stripe",
+      8267105
+    ],
+    [
+      "stripe",
+      8155002
+    ],
+    [
+      "airbnb",
+      8306218
+    ],
+    [
+      "stripe",
+      8223723
+    ],
+    [
+      "stripe",
+      8301646
+    ],
+    [
+      "stripe",
+      8405596
+    ],
+    [
+      "airbnb",
+      8351513
+    ],
+    [
+      "stripe",
+      8195480
+    ],
+    [
+      "stripe",
+      7967890
+    ],
+    [
+      "stripe",
+      7292520
+    ],
+    [
+      "stripe",
+      8422270
+    ]
+  ]
+}

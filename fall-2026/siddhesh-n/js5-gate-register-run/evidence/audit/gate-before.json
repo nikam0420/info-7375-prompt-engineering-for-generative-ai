@@ -1,0 +1,50 @@
+{
+  "mode": "Synthetic pre-correction diagnostics",
+  "executed_at": "2026-12-13T20:13:01.355505+00:00",
+  "results": {
+    "F01_location_scope": {
+      "expected": "REFUSE",
+      "observed": "READY",
+      "reason": "Proposal checks passed",
+      "passed": false
+    },
+    "F01_role_scope": {
+      "expected": "REFUSE",
+      "observed": "READY",
+      "reason": "Proposal checks passed",
+      "passed": false
+    },
+    "F01_url_scope": {
+      "expected": "REFUSE",
+      "observed": "READY",
+      "reason": "Proposal checks passed",
+      "passed": false
+    },
+    "F02_invalid_hash": {
+      "expected": "REFUSE",
+      "observed": "READY",
+      "reason": "Proposal checks passed",
+      "passed": false
+    },
+    "F02_unknown_experience": {
+      "expected": "DEFER",
+      "observed": "READY",
+      "reason": "Proposal checks passed",
+      "passed": false
+    },
+    "F03_closed_then_missing": {
+      "expected": "REFUSE",
+      "observed": "REFUSE",
+      "reason": "Closed posting",
+      "passed": true
+    },
+    "F03_missing_then_closed": {
+      "expected": "REFUSE",
+      "observed": "DEFER",
+      "reason": "Missing supporting evidence",
+      "passed": false
+    }
+  },
+  "total_checks": 7,
+  "defects_observed": 6
+}

@@ -1,0 +1,203 @@
+{
+  "summary": {
+    "reviewed": 20,
+    "agreements": 14,
+    "disagreements": 6,
+    "agreement_percent": 70.0,
+    "wilson_95_percent_interval": [
+      48.1,
+      85.45
+    ],
+    "agent_skipped_human_kept": 2,
+    "agent_kept_human_skipped": 0,
+    "decision_matrix": {
+      "agent_SKIP_human_SKIP": 14,
+      "agent_SKIP_human_KEEP": 2,
+      "agent_SKIP_human_DEFER": 4
+    },
+    "review_sha256": "4f3ab3193342a141eec4655e64a941299d9c2c576e92ea9b77485ecfe743cf69",
+    "compared_at": "2026-12-13T18:42:19.500264+00:00"
+  },
+  "comparisons": [
+    {
+      "company": "stripe",
+      "posting_id": "8141677",
+      "title": "Sales Manager, SoEU, SMB",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "The position is outside my preferred geographical location.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8130883",
+      "title": "Software Engineer, Intern",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "The primary responsibilities are unrelated to data analytics.",
+      "agreement": true
+    },
+    {
+      "company": "airbnb",
+      "posting_id": "8367920",
+      "title": "Creative Production Lead",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "The required experience exceeds my experience level.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8248096",
+      "title": "Risk Operations Manager",
+      "agent": "SKIP",
+      "human": "KEEP",
+      "human_reason": "The responsibilities match my SQL and data engineering skills.",
+      "agreement": false
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8175824",
+      "title": "Risk Operations Analyst",
+      "agent": "SKIP",
+      "human": "KEEP",
+      "human_reason": "The position aligns with my analytics career goals.",
+      "agreement": false
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8194283",
+      "title": "PhD Data Scientist, Intern",
+      "agent": "SKIP",
+      "human": "DEFER",
+      "human_reason": "I need clarification regarding the experience requirements.",
+      "agreement": false
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8209626",
+      "title": "EMEA Demand Generation, Platforms ",
+      "agent": "SKIP",
+      "human": "DEFER",
+      "human_reason": "Work authorization requirements are unclear.",
+      "agreement": false
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8144196",
+      "title": "AI Engineer",
+      "agent": "SKIP",
+      "human": "DEFER",
+      "human_reason": "The original posting is unavailable for verification.",
+      "agreement": false
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8155386",
+      "title": "Payments Performance Strategist, LATAM",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Position located in Mexico, outside the target US location.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8267105",
+      "title": "Product Manager, Global Self-Serve Product",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Singapore-based product management position outside the target location.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8155002",
+      "title": "Product Designer, Link",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Product design responsibilities appear outside the target data roles.",
+      "agreement": true
+    },
+    {
+      "company": "airbnb",
+      "posting_id": "8306218",
+      "title": "Market Associate",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Paris-based position outside the preferred geographical area.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8223723",
+      "title": "Product Manager - Payments Experience, Bridge",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Product management role rather than data engineering or analytics.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8301646",
+      "title": "Product Manager, Radar",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Primary job function appears to be product management.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8405596",
+      "title": "Integration Engineer (Client-Facing)",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Amsterdam-based engineering position outside the target location.",
+      "agreement": true
+    },
+    {
+      "company": "airbnb",
+      "posting_id": "8351513",
+      "title": "Market Manager, Hotels",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Singapore-based hotel market management position.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8195480",
+      "title": "Account Executive - Velocity SMB Grower",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Sales-focused position located in Dublin.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "7967890",
+      "title": "Consumer Operations Associate",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Mexico City-based consumer operations position.",
+      "agreement": true
+    },
+    {
+      "company": "stripe",
+      "posting_id": "7292520",
+      "title": "Backend Engineer, Developer & End-user Experience Platform",
+      "agent": "SKIP",
+      "human": "DEFER",
+      "human_reason": "Need to verify whether backend responsibilities include relevant data engineering work.",
+      "agreement": false
+    },
+    {
+      "company": "stripe",
+      "posting_id": "8422270",
+      "title": "Staff Product Manager, Experimental Projects",
+      "agent": "SKIP",
+      "human": "SKIP",
+      "human_reason": "Staff-level product management role outside the early-career target.",
+      "agreement": true
+    }
+  ]
+}

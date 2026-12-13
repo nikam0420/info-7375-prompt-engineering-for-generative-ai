@@ -1,0 +1,27 @@
+{
+  "run_id": "20261213T174910010399Z",
+  "mode": "real public board collection",
+  "total_jobs": 910,
+  "boards": [
+    {
+      "company": "stripe",
+      "source": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+      "collected_at": "2026-12-13T17:49:10.729152+00:00",
+      "http_status": 200,
+      "job_count": 731,
+      "response_sha256": "31de5a11986bb9a9152cae320f73e1c80670153eb7faa998b249f858ebda87d2",
+      "snapshot_sha256": "ca762e2e01cb805f0a6aedf7d0ee53d313f80f0a94141513f3da2db601ef01b3",
+      "status": "success"
+    },
+    {
+      "company": "airbnb",
+      "source": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true",
+      "collected_at": "2026-12-13T17:49:11.129092+00:00",
+      "http_status": 200,
+      "job_count": 179,
+      "response_sha256": "54581050b7fab7c285f04cba9e8afd74b27eac9bb5ff73da80ce0538bb41cc86",
+      "snapshot_sha256": "77c37ccfa7d121fef50ee164efd4d04405365a74714c64a7137e233988d709e8",
+      "status": "success"
+    }
+  ]
+}

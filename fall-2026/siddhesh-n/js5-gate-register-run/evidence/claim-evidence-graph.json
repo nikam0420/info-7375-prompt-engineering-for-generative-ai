@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-13T18:44:26.537203+00:00",
+  "baseline_source": "evidence/baseline-20261213T175200759970Z.json",
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "The collection report recorded 910 postings.",
+      "source": "evidence/collection-20261213T174910010399Z.json",
+      "status": "SUPPORTED",
+      "limitation": "Collection does not establish continued availability."
+    },
+    {
+      "id": "C02",
+      "claim": "The baseline evaluated 910 postings.",
+      "source": "evidence/baseline-20261213T175200759970Z.json",
+      "status": "SUPPORTED",
+      "limitation": "Results apply to the recorded intake only."
+    },
+    {
+      "id": "C03",
+      "claim": "The baseline skipped 895 of 910 postings (98.35%).",
+      "source": "evidence/baseline-20261213T175200759970Z.json",
+      "status": "SUPPORTED",
+      "limitation": "Skip rate does not establish filtering accuracy."
+    },
+    {
+      "id": "C04",
+      "claim": "The baseline retained 15 postings.",
+      "source": "evidence/baseline-20261213T175200759970Z.json",
+      "status": "SUPPORTED",
+      "limitation": "Retention does not establish eligibility or approval."
+    },
+    {
+      "id": "C05",
+      "claim": "The baseline deferred 0 postings.",
+      "source": "evidence/baseline-20261213T175200759970Z.json",
+      "status": "SUPPORTED",
+      "limitation": "Deferred postings require further investigation."
+    },
+    {
+      "id": "C06",
+      "claim": "The sampling manifest contains 20 postings.",
+      "source": "evidence/sample_manifest.json",
+      "status": "SUPPORTED",
+      "limitation": "Sample selection does not establish completed human review."
+    },
+    {
+      "id": "C07",
+      "claim": "The controlled modification invalidated the old approval.",
+      "source": "evidence/controlled-failure/failure-result.json",
+      "status": "SUPPORTED",
+      "limitation": "This experiment used a synthetic posting."
+    },
+    {
+      "id": "C08",
+      "claim": "The independent checker detected the predicted change.",
+      "source": "evidence/controlled-failure/independent-check.json",
+      "status": "SUPPORTED",
+      "limitation": "The checker compares stored fields, not live employers."
+    },
+    {
+      "id": "C09",
+      "claim": "The recorded human recovery decision was REFUSE.",
+      "source": "evidence/controlled-failure/recovery.json",
+      "status": "SUPPORTED",
+      "limitation": "The local reviewer identity is not authenticated."
+    },
+    {
+      "id": "C10",
+      "claim": "Recorded AI-assisted worksheet-agent agreement was 70.0% across 20 postings.",
+      "source": "evidence/human_comparison.json",
+      "status": "SUPPORTED",
+      "limitation": "AI-assisted labels are not independent ground truth."
+    },
+    {
+      "id": "C11",
+      "claim": "Every shortlisted posting remains live and suitable.",
+      "source": null,
+      "status": "UNSUPPORTED",
+      "limitation": "No complete current availability and suitability audit."
+    },
+    {
+      "id": "C12",
+      "claim": "Refinement reduced the review queue from 15 to 3.",
+      "source": "evidence/refined-shortlist.json",
+      "status": "SUPPORTED",
+      "limitation": "Rules were developed after baseline inspection."
+    },
+    {
+      "id": "C13",
+      "claim": "Immediate review workload decreased by 80.0%.",
+      "source": "evidence/refined-shortlist.json",
+      "status": "SUPPORTED",
+      "limitation": "Workload reduction does not establish accuracy."
+    },
+    {
+      "id": "C14",
+      "claim": "Refinement skipped 10 additional postings.",
+      "source": "evidence/refined-shortlist.json",
+      "status": "SUPPORTED",
+      "limitation": "Additional exclusions require independent validation."
+    },
+    {
+      "id": "C15",
+      "claim": "Refinement deferred 2 postings.",
+      "source": "evidence/refined-shortlist.json",
+      "status": "SUPPORTED",
+      "limitation": "Deferred postings remain unresolved."
+    },
+    {
+      "id": "C16",
+      "claim": "3 postings were present and unchanged at verification.",
+      "source": "evidence/real-job-verification.json",
+      "status": "SUPPORTED",
+      "limitation": "This does not guarantee future availability."
+    },
+    {
+      "id": "C17",
+      "claim": "Supervised screening recorded 2 refusals.",
+      "source": "evidence/supervised-review.json",
+      "status": "SUPPORTED",
+      "limitation": "Screening judgments received AI assistance."
+    },
+    {
+      "id": "C18",
+      "claim": "Supervised screening recorded 1 deferrals.",
+      "source": "evidence/supervised-review.json",
+      "status": "SUPPORTED",
+      "limitation": "Eligibility remained unverified."
+    },
+    {
+      "id": "C19",
+      "claim": "No external actions were recorded during supervised screening.",
+      "source": "evidence/supervised-review.json",
+      "status": "SUPPORTED",
+      "limitation": "This describes the submitted execution records only."
+    },
+    {
+      "id": "C20",
+      "claim": "The refined filter improves predictive accuracy on unseen postings.",
+      "source": null,
+      "status": "UNSUPPORTED",
+      "limitation": "No independent held-out evaluation establishes this claim."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+sample_id,company,posting_id,title,location,url,human_verdict,human_reason
+1,stripe,8141677,"Sales Manager, SoEU, SMB",Dublin,https://stripe.com/jobs/search?gh_jid=8141677,SKIP,The position is outside my preferred geographical location.
+2,stripe,8130883,"Software Engineer, Intern",Singapore,https://stripe.com/jobs/search?gh_jid=8130883,SKIP,The primary responsibilities are unrelated to data analytics.
+3,airbnb,8367920,Creative Production Lead,"San Francisco, CA",https://careers.airbnb.com/positions/8367920?gh_jid=8367920,SKIP,The required experience exceeds my experience level.
+4,stripe,8248096,Risk Operations Manager,Bangalore,https://stripe.com/jobs/search?gh_jid=8248096,KEEP,The responsibilities match my SQL and data engineering skills.
+5,stripe,8175824,Risk Operations Analyst,"Chicago, Atlanta, US-Remote, Toro",https://stripe.com/jobs/search?gh_jid=8175824,KEEP,The position aligns with my analytics career goals.
+6,stripe,8194283,"PhD Data Scientist, Intern","New York, Seattle, South San Francisco HQ",https://stripe.com/jobs/search?gh_jid=8194283,DEFER,I need clarification regarding the experience requirements.
+7,stripe,8209626,"EMEA Demand Generation, Platforms ",London,https://stripe.com/jobs/search?gh_jid=8209626,DEFER,Work authorization requirements are unclear.
+8,stripe,8144196,AI Engineer,Chicago,https://stripe.com/jobs/search?gh_jid=8144196,DEFER,The original posting is unavailable for verification.
+9,stripe,8155386,"Payments Performance Strategist, LATAM",CDMX,https://stripe.com/jobs/search?gh_jid=8155386,SKIP,"Position located in Mexico, outside the target US location."
+10,stripe,8267105,"Product Manager, Global Self-Serve Product",Singapore,https://stripe.com/jobs/search?gh_jid=8267105,SKIP,Singapore-based product management position outside the target location.
+11,stripe,8155002,"Product Designer, Link",US / Canada,https://stripe.com/jobs/search?gh_jid=8155002,SKIP,Product design responsibilities appear outside the target data roles.
+12,airbnb,8306218,Market Associate,"Paris, France ",https://careers.airbnb.com/positions/8306218?gh_jid=8306218,SKIP,Paris-based position outside the preferred geographical area.
+13,stripe,8223723,"Product Manager - Payments Experience, Bridge",San Francisco Or New York,https://stripe.com/jobs/search?gh_jid=8223723,SKIP,Product management role rather than data engineering or analytics.
+14,stripe,8301646,"Product Manager, Radar","San Francisco, Seattle, New York, US - Remote",https://stripe.com/jobs/search?gh_jid=8301646,SKIP,Primary job function appears to be product management.
+15,stripe,8405596,Integration Engineer (Client-Facing),Amsterdam,https://stripe.com/jobs/search?gh_jid=8405596,SKIP,Amsterdam-based engineering position outside the target location.
+16,airbnb,8351513,"Market Manager, Hotels",Singapore,https://careers.airbnb.com/positions/8351513?gh_jid=8351513,SKIP,Singapore-based hotel market management position.
+17,stripe,8195480,Account Executive - Velocity SMB Grower,Dublin,https://stripe.com/jobs/search?gh_jid=8195480,SKIP,Sales-focused position located in Dublin.
+18,stripe,7967890,Consumer Operations Associate,Mexico City,https://stripe.com/jobs/search?gh_jid=7967890,SKIP,Mexico City-based consumer operations position.
+19,stripe,7292520,"Backend Engineer, Developer & End-user Experience Platform","Toronto Canada, San Francisco, Remote in US, Remote in Canada",https://stripe.com/jobs/search?gh_jid=7292520,DEFER,Need to verify whether backend responsibilities include relevant data engineering work.
+20,stripe,8422270,"Staff Product Manager, Experimental Projects","San Francisco, New York, Seattle, US - Remote",https://stripe.com/jobs/search?gh_jid=8422270,SKIP,Staff-level product management role outside the early-career target.

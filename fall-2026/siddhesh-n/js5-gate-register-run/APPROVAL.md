@@ -94,3 +94,73 @@ The agent must never:
 - Access endpoints outside the allow-list.
 - Store personal information belonging to others.
 - Publish a real resume or private job tracker.
+
+## 9. Post-audit implementation amendment
+
+Date: December 13, 2026
+
+Following the external static review, the approval gate
+was revised to strengthen scope enforcement and batch
+decision consistency.
+
+### Experience boundary
+
+The revised synthetic pilot uses a maximum minimum
+experience requirement of two years.
+
+Straightforward requirements exceeding this threshold
+are refused. Ambiguous experience expressions are deferred
+for manual investigation.
+
+This threshold is a post-audit design decision and has
+not been validated against an independent held-out set.
+
+### Location and role enforcement
+
+The gate checks configured US locations and target roles.
+
+Known unsupported international locations are refused.
+Unrecognized locations and nonstandard role descriptions
+are deferred unless an explicit exclusion applies.
+
+### Evidence integrity
+
+Synthetic evidence is checked against its SHA-256 digest.
+
+Real collection records contain hashes of source HTML.
+A shortened excerpt cannot independently reproduce
+the full source hash.
+
+The current implementation conservatively defers real
+postings until source evidence, status and eligibility
+can be established separately.
+
+### Batch decision precedence
+
+Every posting in an eligible-sized batch is evaluated.
+
+The fixed decision priority is:
+
+1. REFUSE
+2. ESCALATE
+3. DEFER
+4. READY
+
+Individual reasons are preserved in the validation result.
+Reordering postings must not change the aggregate outcome.
+
+### Simulation boundary
+
+Synthetic approvals are explicitly identified as rehearsal
+records. They do not authorize a real employment action.
+
+### Verification evidence
+
+The revised gate passed 20 automated tests and reproduced
+the previously recorded controlled mutation.
+
+[Post-audit validation](evidence/audit/scope-validation.txt)
+
+[Additional audit tests](tests/test_scope_audit.py)
+
+[Scope validation implementation](scope_checks.py)

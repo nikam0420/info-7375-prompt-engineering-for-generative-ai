@@ -1,0 +1,52 @@
+{
+  "mode": "Real public board verification",
+  "checked_at": "2026-12-13T18:52:58.576991+00:00",
+  "source": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+  "response_sha256": "31de5a11986bb9a9152cae320f73e1c80670153eb7faa998b249f858ebda87d2",
+  "candidate_count": 3,
+  "results": [
+    {
+      "id": "8354566",
+      "company": "stripe",
+      "title": "AMER Data Analyst - Sales Strategy and Operations",
+      "location": "Chicago, US Remote, SF, NYC, Seattle",
+      "url": "https://stripe.com/jobs/search?gh_jid=8354566",
+      "checked_at": "2026-12-13T18:52:58.576991+00:00",
+      "status": "PRESENT_UNCHANGED",
+      "description_sha256": "daaa9791b06754c74423999eead27aee89282854d79ca8968869829000ec1582",
+      "decision": "AWAITING_HUMAN_REVIEW",
+      "experience_pattern_count": 1,
+      "eligibility_pattern_count": 0,
+      "technical_pattern_count": 4
+    },
+    {
+      "id": "8430938",
+      "company": "stripe",
+      "title": "Analytics Engineer",
+      "location": "New York or San Francisco",
+      "url": "https://stripe.com/jobs/search?gh_jid=8430938",
+      "checked_at": "2026-12-13T18:52:58.576991+00:00",
+      "status": "PRESENT_UNCHANGED",
+      "description_sha256": "86555a0a3de79b877e58e72a99227f4b36683f21ec8a63c831b2043a2d099433",
+      "decision": "AWAITING_HUMAN_REVIEW",
+      "experience_pattern_count": 1,
+      "eligibility_pattern_count": 0,
+      "technical_pattern_count": 4
+    },
+    {
+      "id": "5601881",
+      "company": "stripe",
+      "title": "Data Analyst",
+      "location": "US",
+      "url": "https://stripe.com/jobs/search?gh_jid=5601881",
+      "checked_at": "2026-12-13T18:52:58.576991+00:00",
+      "status": "PRESENT_UNCHANGED",
+      "description_sha256": "14c09c47618a70153a9a2616ae0d255adb710b4a79b827976632337d6c7b8e4f",
+      "decision": "AWAITING_HUMAN_REVIEW",
+      "experience_pattern_count": 1,
+      "eligibility_pattern_count": 0,
+      "technical_pattern_count": 5
+    }
+  ],
+  "limitation": "Board presence does not guarantee hiring availability. Human review is required for eligibility and suitability."
+}
