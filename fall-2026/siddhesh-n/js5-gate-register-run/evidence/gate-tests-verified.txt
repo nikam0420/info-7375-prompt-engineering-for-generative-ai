@@ -1,0 +1,30 @@
+JS5 AUTOMATED VERIFICATION
+2026-12-13T15:03:26.579473-05:00
+Python: 3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]
+Git HEAD: 0b9304f1a1293983d59d29eb48e1929a463653d8
+Command: python3 -B -m unittest discover -s tests -v
+gate.py: 3c4ddb728258738e0e75392a7219a8d3628a34489df831cd53f0d7ffca32a934
+tests/test_gate.py: 9ac431a6d0709f9abd5a00f747b487d4d055ab4bacd34858e77763a0cc8e76b3
+
+test_01_valid_approval (test_gate.TestApprovalGate.test_01_valid_approval) ... ok
+test_02_fingerprint_change (test_gate.TestApprovalGate.test_02_fingerprint_change) ... ok
+test_03_stale_approval_refused (test_gate.TestApprovalGate.test_03_stale_approval_refused) ... ok
+test_04_expired_approval (test_gate.TestApprovalGate.test_04_expired_approval) ... ok
+test_05_exact_expiry_boundary (test_gate.TestApprovalGate.test_05_exact_expiry_boundary) ... ok
+test_06_unauthorized_reviewer (test_gate.TestApprovalGate.test_06_unauthorized_reviewer) ... ok
+test_07_refusal (test_gate.TestApprovalGate.test_07_refusal) ... ok
+test_08_deferral (test_gate.TestApprovalGate.test_08_deferral) ... ok
+test_09_escalation (test_gate.TestApprovalGate.test_09_escalation) ... ok
+test_10_attention_budget (test_gate.TestApprovalGate.test_10_attention_budget) ... ok
+test_11_closed_posting (test_gate.TestApprovalGate.test_11_closed_posting) ... ok
+test_12_missing_evidence (test_gate.TestApprovalGate.test_12_missing_evidence) ... ok
+test_13_unauthorized_board (test_gate.TestApprovalGate.test_13_unauthorized_board) ... ok
+test_14_duplicate_posting (test_gate.TestApprovalGate.test_14_duplicate_posting) ... ok
+test_15_eligibility_conflict (test_gate.TestApprovalGate.test_15_eligibility_conflict) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
+
+Exit status: 0

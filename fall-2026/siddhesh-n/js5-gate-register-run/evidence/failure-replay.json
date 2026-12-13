@@ -1,0 +1,15 @@
+{
+  "mode": "Retrospective synthetic replay",
+  "executed_at": "2026-12-13T20:11:30.551473+00:00",
+  "replay_clock": "2026-12-13T18:08:35.588923+00:00",
+  "clock_explanation": "Original approval time used for deterministic replay.",
+  "checks": {
+    "original_approved": true,
+    "modified_refused": true,
+    "fingerprint_mismatch": true,
+    "same_posting_id": true,
+    "matches_recorded_mutation": true,
+    "original_preserved": true
+  },
+  "passed": true
+}

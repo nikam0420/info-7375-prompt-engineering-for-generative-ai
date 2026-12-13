@@ -1,0 +1,21 @@
+{
+  "finding": "F12",
+  "verified_at": "2026-12-13T20:10:25.324165+00:00",
+  "checks": {
+    "recovery_reason_present": true,
+    "three_supervised_reviews": true,
+    "all_supervised_reasons_present": true,
+    "comparison_summary_present": true,
+    "comparison_records_present": true,
+    "report_generator_present": true
+  },
+  "file_sha256": {
+    "evidence/controlled-failure/recovery.json": "37aa41544be6c10ac85ad39c903e95c7dd4543a3f5a159919d7b514c087fe48a",
+    "evidence/supervised-review.json": "63c9b370f58a963fd1ebe8e103e59b1868684c1189c2b830edf9c976dfe49939",
+    "evidence/human_comparison.json": "2ac6f4ed00fd389ff23cdb5781ce1a320efbbae3198357dcaaecfb3ab470f5f1",
+    "update_supervised_report.py": "da9d39a775e75aefa3504437ac34e62684d160e9ab60776a56bea9e5ad09f892"
+  },
+  "all_checks_passed": true,
+  "audit_input_preparation": "The review preparation script excluded human_reason fields and supplied the comparison summary only.",
+  "limitation": "Current file integrity does not independently prove the complete historical chain of custody."
+}

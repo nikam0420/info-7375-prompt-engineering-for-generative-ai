@@ -1,0 +1,20 @@
+{
+  "mode": "Independent structural comparison",
+  "executed_at": "2026-12-13T20:11:47.199687+00:00",
+  "gate_imported": false,
+  "fingerprint_function_used": false,
+  "observed_changes": [
+    "root.jobs[0].description_sha256",
+    "root.jobs[0].evidence",
+    "root.jobs[0].experience"
+  ],
+  "checks": {
+    "unchanged_negative_control": true,
+    "recorded_change_exact_fields": true,
+    "location_change_detected": true,
+    "removed_field_detected": true,
+    "expiry_change_detected": true
+  },
+  "passed": true,
+  "limitation": "Structural comparison cannot establish whether the underlying employer information is true."
+}
