@@ -1,0 +1,58 @@
+Recorded: 2026-12-19T00:40:37.440281+00:00
+Implementation commit: fce217d48601abd0a74e74af1119e918ac4e638a
+Command: python3 -B -m pytest tests/test_approval_remediation.py tests/test_gate_migration.py tests/test_approval_workflow.py tests/test_live_integration.py -v
+2deee2fe11a8be1e480bb8e9b6bd7be3a55e8063ce10cf787d0aa7787842bf02  src/approval_workflow.py
+3e6adcf22bc5cc20c0b9b8261a9fc08ee901d38c5e5b9dc7563369e12fba4596  src/live_proposal.py
+3e9d4a4672e973d88759da9a52fd2d53c2bf5b3897402baa2299bcd6a87710d3  tests/test_approval_remediation.py
+5f62d81e09827b0fc7a3acb6eb3adcfb0cad19e7594c40bdacd499e93c89de48  tests/test_gate_migration.py
+
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 40 items
+
+tests/test_approval_remediation.py::test_metric_version_present PASSED   [  2%]
+tests/test_approval_remediation.py::test_verification_status_recorded PASSED [  5%]
+tests/test_approval_remediation.py::test_approval_expiration_recorded PASSED [  7%]
+tests/test_approval_remediation.py::test_approval_authorization_recorded PASSED [ 10%]
+tests/test_approval_remediation.py::test_nonapproval_never_authorized[REFUSE] PASSED [ 12%]
+tests/test_approval_remediation.py::test_nonapproval_never_authorized[DEFER] PASSED [ 15%]
+tests/test_approval_remediation.py::test_nonapproval_never_authorized[STOP] PASSED [ 17%]
+tests/test_approval_remediation.py::test_consumption_removes_authorization PASSED [ 20%]
+tests/test_approval_remediation.py::test_revocation_removes_authorization PASSED [ 22%]
+tests/test_approval_remediation.py::test_refused_export_audited PASSED   [ 25%]
+tests/test_approval_remediation.py::test_existing_report_denial_audited PASSED [ 27%]
+tests/test_approval_remediation.py::test_revoked_export_audited PASSED   [ 30%]
+tests/test_approval_remediation.py::test_consumed_export_audited PASSED  [ 32%]
+tests/test_approval_remediation.py::test_modified_recovery_rows_rejected PASSED [ 35%]
+tests/test_approval_remediation.py::test_modified_recovery_sql_rejected PASSED [ 37%]
+tests/test_gate_migration.py::test_legacy_history_requires_new_review PASSED [ 40%]
+tests/test_gate_migration.py::test_new_decision_supersedes_old PASSED    [ 42%]
+tests/test_gate_migration.py::test_fresh_executor_mismatch_denied PASSED [ 45%]
+tests/test_approval_workflow.py::test_valid_approved_export PASSED       [ 47%]
+tests/test_approval_workflow.py::test_refused_export PASSED              [ 50%]
+tests/test_approval_workflow.py::test_deferred_export PASSED             [ 52%]
+tests/test_approval_workflow.py::test_revoked_approval PASSED            [ 55%]
+tests/test_approval_workflow.py::test_consumed_approval_empty_destination PASSED [ 57%]
+tests/test_approval_workflow.py::test_modified_report PASSED             [ 60%]
+tests/test_approval_workflow.py::test_wrong_confirmation PASSED          [ 62%]
+tests/test_approval_workflow.py::test_unauthorized_reviewer PASSED       [ 65%]
+tests/test_approval_workflow.py::test_missing_reason PASSED              [ 67%]
+tests/test_approval_workflow.py::test_superseded_approval PASSED         [ 70%]
+tests/test_approval_workflow.py::test_expired_approval PASSED            [ 72%]
+tests/test_approval_workflow.py::test_existing_destination PASSED        [ 75%]
+tests/test_live_integration.py::test_live_proposal_validation PASSED     [ 77%]
+tests/test_live_integration.py::test_live_dynamic_export PASSED          [ 80%]
+tests/test_live_integration.py::test_live_refusal PASSED                 [ 82%]
+tests/test_live_integration.py::test_live_deferral PASSED                [ 85%]
+tests/test_live_integration.py::test_live_revocation PASSED              [ 87%]
+tests/test_live_integration.py::test_live_single_use PASSED              [ 90%]
+tests/test_live_integration.py::test_live_modified_report PASSED         [ 92%]
+tests/test_live_integration.py::test_unknown_run_refused PASSED          [ 95%]
+tests/test_live_integration.py::test_invalid_run_identifier PASSED       [ 97%]
+tests/test_live_integration.py::test_live_fingerprint_consistency PASSED [100%]
+
+============================= 40 passed in 11.59s ==============================
+
+Exit status: 0

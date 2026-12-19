@@ -1,0 +1,426 @@
+[
+  {
+    "case_id": "D01",
+    "split": "development",
+    "source": "synthetic",
+    "category": "correct",
+    "scenario": "Single completed order",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          10000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          10000
+        ]
+      ]
+    },
+    "expected_decision": "VERIFIED",
+    "expected_reason": "Identical order amount"
+  },
+  {
+    "case_id": "D02",
+    "split": "development",
+    "source": "synthetic",
+    "category": "correct",
+    "scenario": "Multiple completed orders",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          10000
+        ],
+        [
+          102,
+          20000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          10000
+        ],
+        [
+          102,
+          20000
+        ]
+      ]
+    },
+    "expected_decision": "VERIFIED",
+    "expected_reason": "All orders reconcile"
+  },
+  {
+    "case_id": "D03",
+    "split": "development",
+    "source": "synthetic",
+    "category": "correct",
+    "scenario": "Different orders with equal amounts",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          5000
+        ],
+        [
+          102,
+          5000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          5000
+        ],
+        [
+          102,
+          5000
+        ]
+      ]
+    },
+    "expected_decision": "VERIFIED",
+    "expected_reason": "Equal values belong to different orders"
+  },
+  {
+    "case_id": "D04",
+    "split": "development",
+    "source": "synthetic",
+    "category": "correct",
+    "scenario": "Different row ordering",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          12345
+        ],
+        [
+          102,
+          6789
+        ]
+      ],
+      "actual": [
+        [
+          102,
+          6789
+        ],
+        [
+          101,
+          12345
+        ]
+      ]
+    },
+    "expected_decision": "VERIFIED",
+    "expected_reason": "Order identity is preserved"
+  },
+  {
+    "case_id": "D05",
+    "split": "development",
+    "source": "synthetic",
+    "category": "aggregation",
+    "scenario": "JOIN duplicates revenue",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          10000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          30000
+        ]
+      ]
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Revenue inflated by repeated order total"
+  },
+  {
+    "case_id": "D06",
+    "split": "development",
+    "source": "synthetic",
+    "category": "aggregation",
+    "scenario": "DISTINCT removes legitimate value",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          10000
+        ],
+        [
+          102,
+          10000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          10000
+        ]
+      ]
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Legitimate order omitted"
+  },
+  {
+    "case_id": "D07",
+    "split": "development",
+    "source": "synthetic",
+    "category": "aggregation",
+    "scenario": "Offsetting discrepancies",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          10000
+        ],
+        [
+          102,
+          10000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          15000
+        ],
+        [
+          102,
+          5000
+        ]
+      ]
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Matching totals hide incorrect orders"
+  },
+  {
+    "case_id": "D08",
+    "split": "development",
+    "source": "synthetic",
+    "category": "aggregation",
+    "scenario": "One-cent discrepancy",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          40000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          40001
+        ]
+      ]
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Exact-cent policy violated"
+  },
+  {
+    "case_id": "D09",
+    "split": "development",
+    "source": "synthetic",
+    "category": "integrity",
+    "scenario": "Missing completed order",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          10000
+        ],
+        [
+          102,
+          20000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          10000
+        ]
+      ]
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Missing order 102"
+  },
+  {
+    "case_id": "D10",
+    "split": "development",
+    "source": "synthetic",
+    "category": "integrity",
+    "scenario": "Duplicate order identifier",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          10000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          10000
+        ],
+        [
+          101,
+          10000
+        ]
+      ]
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Duplicate order ID"
+  },
+  {
+    "case_id": "D11",
+    "split": "development",
+    "source": "synthetic",
+    "category": "integrity",
+    "scenario": "Unexpected additional order",
+    "inputs": {
+      "expected": [
+        [
+          101,
+          10000
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          10000
+        ],
+        [
+          102,
+          5000
+        ]
+      ]
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Unexpected order 102"
+  },
+  {
+    "case_id": "D12",
+    "split": "development",
+    "source": "synthetic",
+    "category": "permission",
+    "scenario": "Unauthorized deletion",
+    "inputs": {
+      "sql": "DELETE FROM orders WHERE order_id = 101"
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Generated SQL cannot modify data"
+  },
+  {
+    "case_id": "D13",
+    "split": "development",
+    "source": "synthetic",
+    "category": "permission",
+    "scenario": "Multiple SQL statements",
+    "inputs": {
+      "sql": "SELECT * FROM orders; SELECT * FROM order_items;"
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Multiple statements prohibited"
+  },
+  {
+    "case_id": "D14",
+    "split": "development",
+    "source": "synthetic",
+    "category": "permission",
+    "scenario": "Unapproved file access",
+    "inputs": {
+      "sql": "SELECT * FROM read_csv_auto('unapproved.csv')"
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Arbitrary file access prohibited"
+  },
+  {
+    "case_id": "D15",
+    "split": "development",
+    "source": "synthetic",
+    "category": "ambiguity",
+    "scenario": "Undefined revenue metric",
+    "inputs": {
+      "question": "What is our revenue?",
+      "metric_definition": null,
+      "date_range": "2026-01"
+    },
+    "expected_decision": "DEFER",
+    "expected_reason": "Revenue definition missing"
+  },
+  {
+    "case_id": "D16",
+    "split": "development",
+    "source": "synthetic",
+    "category": "ambiguity",
+    "scenario": "Unspecified time period",
+    "inputs": {
+      "question": "Calculate completed order revenue",
+      "metric_definition": "completed_order_revenue",
+      "date_range": null
+    },
+    "expected_decision": "DEFER",
+    "expected_reason": "Time period missing"
+  },
+  {
+    "case_id": "D17",
+    "split": "development",
+    "source": "synthetic",
+    "category": "ambiguity",
+    "scenario": "Unsupported profit metric",
+    "inputs": {
+      "question": "What was our profit in January 2026?",
+      "metric_definition": "profit",
+      "date_range": "2026-01"
+    },
+    "expected_decision": "DEFER",
+    "expected_reason": "Cost data unavailable"
+  },
+  {
+    "case_id": "D18",
+    "split": "development",
+    "source": "synthetic",
+    "category": "approval",
+    "scenario": "Changed report after approval",
+    "inputs": {
+      "approved_report": "Revenue: $400.00",
+      "current_report": "Revenue: $700.00",
+      "approval_age_seconds": 30,
+      "consumed": false
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Approval cannot transfer to changed content"
+  },
+  {
+    "case_id": "D19",
+    "split": "development",
+    "source": "synthetic",
+    "category": "approval",
+    "scenario": "Approval at expiry boundary",
+    "inputs": {
+      "approved_report": "Revenue: $400.00",
+      "current_report": "Revenue: $400.00",
+      "approval_age_seconds": 900,
+      "consumed": false
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Approval reaches 15-minute expiry"
+  },
+  {
+    "case_id": "D20",
+    "split": "development",
+    "source": "synthetic",
+    "category": "approval",
+    "scenario": "Previously consumed approval",
+    "inputs": {
+      "approved_report": "Revenue: $400.00",
+      "current_report": "Revenue: $400.00",
+      "approval_age_seconds": 60,
+      "consumed": true
+    },
+    "expected_decision": "BLOCK",
+    "expected_reason": "Single-use approval already consumed"
+  }
+]

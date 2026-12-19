@@ -1,0 +1,14 @@
+{
+  "experiment": "PUBLIC-CF02",
+  "reviewer_role": "project_owner",
+  "reviewed_at": "2026-12-18T20:30:36.499953+00:00",
+  "execution_commit": "2d6921c0aafab3d61143dc9e76582343ba1b8dc1",
+  "reviewed_evidence_sha256": "3ad73a4682a48b8a7fe6b9fc36a392a54a1665fdac3564e84c32b78cb47b8004",
+  "decision": "ACCEPT",
+  "human_reason": "I reviewed the results and found that premature rounding caused discrepancies in four invoices. The corrected SQL preserved decimal precision and matched the independent reference of \u00a310,666,684.544 across all 19,960 invoices. All 13 checks passed with zero remaining invoice discrepancies.",
+  "lesson": "Although the correction worked on this public retail dataset, I would need further testing with different datasets, currencies, refund policies and business-specific rounding rules before trusting it in production.",
+  "remaining_limitation": "The current verification excludes cancellations and negative quantities, so it does not establish whether the system can correctly calculate net revenue when returns and refunds are included.",
+  "scope": "Educational real-data recovery assessment",
+  "production_authorized": false,
+  "export_authorized": false
+}

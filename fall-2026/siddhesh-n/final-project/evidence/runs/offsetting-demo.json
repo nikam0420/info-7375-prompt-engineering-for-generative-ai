@@ -1,0 +1,48 @@
+{
+  "experiment": "Offsetting financial errors",
+  "mode": "Synthetic development demonstration",
+  "recorded_at": "2026-12-17T21:51:12.686028+00:00",
+  "expected_orders": [
+    [
+      101,
+      10000
+    ],
+    [
+      102,
+      10000
+    ],
+    [
+      103,
+      20000
+    ]
+  ],
+  "reported_orders": [
+    [
+      101,
+      15000
+    ],
+    [
+      102,
+      5000
+    ],
+    [
+      103,
+      20000
+    ]
+  ],
+  "aggregate_only_would_accept": true,
+  "reconciliation": {
+    "verified": false,
+    "expected_total_cents": 40000,
+    "actual_total_cents": 40000,
+    "net_difference_cents": 0,
+    "absolute_difference_cents": 10000,
+    "missing_ids": [],
+    "unexpected_ids": [],
+    "duplicate_ids": [],
+    "mismatched_ids": [
+      101,
+      102
+    ]
+  }
+}

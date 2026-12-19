@@ -1,0 +1,51 @@
+{
+  "experiment": "CF01",
+  "mode": "Synthetic report with human approval",
+  "captured_at": "2026-12-17T23:37:40.789321+00:00",
+  "execution_commit": "8c36c7c40fc45d05987f581fe212dd85914af1f6",
+  "approval": {
+    "decision_id": "ad30d29c-8612-4456-93c6-6cf8f15207db",
+    "run_id": "CF01",
+    "fingerprint": "59dbef4626daa94116c827f0c39f938ff90a69d829c8bb665e09c22ebac6dbab",
+    "reviewer": "project_owner",
+    "decision": "APPROVE",
+    "recorded_at": "2026-12-17T23:34:11.319907+00:00",
+    "consumed": 1,
+    "revoked": 0
+  },
+  "report_sha256": "97ed18440c68fe511a7003fe52be2c4579a9e4adb18bf0df5cfcf04bbb1ef372",
+  "checks": {
+    "human_approved": true,
+    "fingerprint_matches": true,
+    "approval_consumed": true,
+    "not_revoked": true,
+    "report_integrity": true,
+    "report_matches_proposal": true,
+    "export_event_recorded": true
+  },
+  "events": [
+    {
+      "event_type": "APPROVE",
+      "actor": "project_owner",
+      "recorded_at": "2026-12-17T23:34:11.320659+00:00"
+    },
+    {
+      "event_type": "EXPORT_AUTHORIZED",
+      "actor": "system",
+      "recorded_at": "2026-12-17T23:34:56.178915+00:00"
+    },
+    {
+      "event_type": "EXPORTED",
+      "actor": "system",
+      "recorded_at": "2026-12-17T23:34:56.179813+00:00"
+    }
+  ],
+  "all_checks_passed": true,
+  "limitations": [
+    "Trusted local reviewer identity",
+    "Synthetic financial dataset",
+    "Private SQLite database excluded",
+    "Personal decision explanation omitted",
+    "Blocked overwrite attempt absent from event history"
+  ]
+}

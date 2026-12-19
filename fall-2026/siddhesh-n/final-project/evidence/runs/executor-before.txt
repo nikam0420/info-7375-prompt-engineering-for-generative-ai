@@ -1,0 +1,26 @@
+Recorded: 2026-12-17 17:52:23 EST
+Python 3.12.2
+c880b8ac7fee4ba5ea4492763128b4a2fadb9004
+Command: python3 -B -m pytest tests/test_execution.py -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_execution.py ___________________
+ImportError while importing test module '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/tests/test_execution.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_execution.py:3: in <module>
+    from src.executor import execute_checked_sql
+E   ModuleNotFoundError: No module named 'src.executor'
+=========================== short test summary info ============================
+ERROR tests/test_execution.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.05s ===============================
+Exit status: 2

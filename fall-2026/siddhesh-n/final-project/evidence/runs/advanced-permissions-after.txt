@@ -1,0 +1,37 @@
+Recorded: 2026-12-17 17:48:12 EST
+Python 3.12.2
+pytest 9.2.0
+d82e579f9d12074c83f2a6253d029250839ccb32
+eca7149edccd8907595c40fd3f43b5f1b4e036d2a43b2a30a4b6a18f40723ab0  src/permissions.py
+00b9db50786d211ced11e2d230ada2b5cd928a07a8b2459a9316b8263554eacd  tests/test_advanced_permissions.py
+Command: python3 -B -m pytest tests/test_advanced_permissions.py -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 21 items
+
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_select] PASSED [  4%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_column] PASSED [  9%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_sum] PASSED [ 14%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_count] PASSED [ 19%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_filter] PASSED [ 23%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_sort] PASSED [ 28%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_join] PASSED [ 33%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_delete] PASSED [ 38%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_update] PASSED [ 42%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_drop] PASSED [ 47%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_insert] PASSED [ 52%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_multiple_statements] PASSED [ 57%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_unapproved_table] PASSED [ 61%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_file_access] PASSED [ 66%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_network_access] PASSED [ 71%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_install] PASSED [ 76%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_load] PASSED [ 80%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_invalid_sql] PASSED [ 85%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_empty] PASSED [ 90%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_whitespace] PASSED [ 95%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_none] PASSED [100%]
+
+============================== 21 passed in 0.06s ==============================
+Exit status: 0

@@ -1,0 +1,32 @@
+{
+  "experiment": "REPRO-001",
+  "stage": "Initial clean-environment execution",
+  "evidence_recorded_at": "2026-12-19T16:08:12.989692+00:00",
+  "repository_head_at_evidence_capture": "251b37a33a516d97ccfdb1e900d9336f5d8a8db9",
+  "execution_type": "Owner-operated clean ZIP reproduction",
+  "independent_stranger_run": false,
+  "fresh_virtual_environment": true,
+  "git_metadata_in_snapshot": false,
+  "total_tests": 151,
+  "passed": 147,
+  "failed": 4,
+  "pass_rate_percent": 97.35,
+  "elapsed_seconds": 16.23,
+  "failed_tests": [
+    "tests/test_independent_controls.py::test_correct_amount_accepted",
+    "tests/test_independent_controls.py::test_overstatement_detected",
+    "tests/test_independent_controls.py::test_understatement_detected",
+    "tests/test_independent_controls.py::test_one_cent_error_detected"
+  ],
+  "git_exit_128_observed": true,
+  "suspected_cause": "Git revision lookup requires repository metadata that is unavailable in the extracted ZIP.",
+  "original_log_sha256": "64e3cfa15140e00d7896cf3b1d2d920cce4bb416fd61f2c3aaf530f66d5e1c1e",
+  "raw_log_retained_privately": true,
+  "correction_status": "PENDING",
+  "limitations": [
+    "Executed by the project owner.",
+    "Same physical computer as development.",
+    "Fresh Python environment.",
+    "Private filesystem paths omitted."
+  ]
+}

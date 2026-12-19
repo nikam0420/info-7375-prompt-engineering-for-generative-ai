@@ -1,0 +1,37 @@
+{
+  "experiment": "CF01",
+  "mode": "Deliberately triggered synthetic SQL failure",
+  "prediction_commit": "0fd5704e",
+  "execution_commit": "e43634dd2983881d2bfffedd82dc3bb709946bbd",
+  "recorded_at": "2026-12-17T22:18:49.392920+00:00",
+  "source_sha256": {
+    "order_items.csv": "428d19b6bf1f28dc32bfbd81b134cd96c604666104cc985a40427e7dc9738127",
+    "orders.csv": "647a731ef46b9bcb28a09832c55c741e7ebd37fb0901a1cde32bd26e1c8f7435",
+    "refunds.csv": "27d2ac614bc0bdf2983dbad567b664086fc26fe32dbc228b9055c924e711ee88"
+  },
+  "faulty_sql": "\nSELECT\n    SUM(o.order_total_cents) AS revenue_cents\nFROM orders AS o\nJOIN order_items AS i\n    ON o.order_id = i.order_id\nWHERE o.status = 'completed'\n",
+  "inspection_sql": "\nSELECT\n    o.order_id,\n    i.item_id,\n    o.order_total_cents\nFROM orders AS o\nJOIN order_items AS i\n    ON o.order_id = i.order_id\nWHERE o.status = 'completed'\nORDER BY i.item_id\n",
+  "joined_rows": [
+    [
+      101,
+      1,
+      10000
+    ],
+    [
+      101,
+      2,
+      10000
+    ],
+    [
+      101,
+      3,
+      10000
+    ]
+  ],
+  "joined_row_count": 3,
+  "observed_revenue_cents": 30000,
+  "sql_execution_successful": true,
+  "independent_verification": "pending",
+  "human_review": "pending",
+  "export_performed": false
+}

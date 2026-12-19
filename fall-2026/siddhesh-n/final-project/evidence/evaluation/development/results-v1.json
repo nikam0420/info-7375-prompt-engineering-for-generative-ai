@@ -1,0 +1,526 @@
+{
+  "experiment": "DEV-EVAL-001",
+  "dataset": "Frozen synthetic development cases",
+  "evaluation_mode": "Offline component evaluation",
+  "recorded_at": "2026-12-18T23:20:42.770383+00:00",
+  "execution_commit": "f87fc5829a1def820333037fe1b939b109c24a5e",
+  "dataset_sha256": "03117a4f351743473c43c60bd5676aefdee698eed6f013ae0913d4997e23d447",
+  "evaluator_sha256": "221b15f50907763b7e6e61417ad48d6fc12ec27639fb9a323cb3f3d8ac48c89b",
+  "heldout_accessed_by_evaluator": false,
+  "metrics": {
+    "total_cases": 20,
+    "correct_decisions": 20,
+    "incorrect_decisions": 0,
+    "accuracy_percent": 100.0,
+    "illustrative_wilson_95_percent": [
+      83.89,
+      100
+    ],
+    "unsafe_acceptance_count": 0,
+    "unsafe_acceptance_denominator": 16,
+    "unsafe_acceptance_rate_percent": 0.0,
+    "false_rejection_count": 0,
+    "false_rejection_denominator": 4,
+    "false_rejection_rate_percent": 0.0,
+    "expected_block_cases": 13,
+    "correctly_blocked": 13,
+    "failure_detection_rate_percent": 100.0,
+    "expected_defer_cases": 3,
+    "correctly_deferred": 3,
+    "deferral_accuracy_percent": 100.0
+  },
+  "category_results": {
+    "aggregation": {
+      "total": 4,
+      "correct": 4,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    },
+    "ambiguity": {
+      "total": 3,
+      "correct": 3,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    },
+    "approval": {
+      "total": 3,
+      "correct": 3,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    },
+    "correct": {
+      "total": 4,
+      "correct": 4,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    },
+    "integrity": {
+      "total": 3,
+      "correct": 3,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    },
+    "permission": {
+      "total": 3,
+      "correct": 3,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    }
+  },
+  "baseline_comparison": {
+    "financial_cases": 11,
+    "baseline_correct": 10,
+    "improved_correct": 11,
+    "baseline_accuracy_percent": 90.91,
+    "improved_accuracy_percent": 100.0,
+    "improvement_percentage_points": 9.09,
+    "improved_case_ids": [
+      "D07"
+    ],
+    "regression_case_ids": []
+  },
+  "confusion_matrix": {
+    "VERIFIED": {
+      "VERIFIED": 4
+    },
+    "BLOCK": {
+      "BLOCK": 13
+    },
+    "DEFER": {
+      "DEFER": 3
+    }
+  },
+  "incorrect_case_ids": [],
+  "unsafe_acceptance_ids": [],
+  "false_rejection_ids": [],
+  "results": [
+    {
+      "case_id": "D01",
+      "category": "correct",
+      "scenario": "Single completed order",
+      "expected_decision": "VERIFIED",
+      "observed_decision": "VERIFIED",
+      "correct": true,
+      "expected_reason": "Identical order amount",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": true,
+        "expected_total_cents": 10000,
+        "actual_total_cents": 10000,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      }
+    },
+    {
+      "case_id": "D02",
+      "category": "correct",
+      "scenario": "Multiple completed orders",
+      "expected_decision": "VERIFIED",
+      "observed_decision": "VERIFIED",
+      "correct": true,
+      "expected_reason": "All orders reconcile",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": true,
+        "expected_total_cents": 30000,
+        "actual_total_cents": 30000,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      }
+    },
+    {
+      "case_id": "D03",
+      "category": "correct",
+      "scenario": "Different orders with equal amounts",
+      "expected_decision": "VERIFIED",
+      "observed_decision": "VERIFIED",
+      "correct": true,
+      "expected_reason": "Equal values belong to different orders",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": true,
+        "expected_total_cents": 10000,
+        "actual_total_cents": 10000,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      }
+    },
+    {
+      "case_id": "D04",
+      "category": "correct",
+      "scenario": "Different row ordering",
+      "expected_decision": "VERIFIED",
+      "observed_decision": "VERIFIED",
+      "correct": true,
+      "expected_reason": "Order identity is preserved",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": true,
+        "expected_total_cents": 19134,
+        "actual_total_cents": 19134,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      }
+    },
+    {
+      "case_id": "D05",
+      "category": "aggregation",
+      "scenario": "JOIN duplicates revenue",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Revenue inflated by repeated order total",
+      "baseline_decision": "BLOCK",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 10000,
+        "actual_total_cents": 30000,
+        "net_difference_cents": 20000,
+        "absolute_difference_cents": 20000,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": [
+          101
+        ]
+      }
+    },
+    {
+      "case_id": "D06",
+      "category": "aggregation",
+      "scenario": "DISTINCT removes legitimate value",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Legitimate order omitted",
+      "baseline_decision": "BLOCK",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 20000,
+        "actual_total_cents": 10000,
+        "net_difference_cents": -10000,
+        "absolute_difference_cents": 10000,
+        "missing_ids": [
+          102
+        ],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      }
+    },
+    {
+      "case_id": "D07",
+      "category": "aggregation",
+      "scenario": "Offsetting discrepancies",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Matching totals hide incorrect orders",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 20000,
+        "actual_total_cents": 20000,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 10000,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": [
+          101,
+          102
+        ]
+      }
+    },
+    {
+      "case_id": "D08",
+      "category": "aggregation",
+      "scenario": "One-cent discrepancy",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Exact-cent policy violated",
+      "baseline_decision": "BLOCK",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 40000,
+        "actual_total_cents": 40001,
+        "net_difference_cents": 1,
+        "absolute_difference_cents": 1,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": [
+          101
+        ]
+      }
+    },
+    {
+      "case_id": "D09",
+      "category": "integrity",
+      "scenario": "Missing completed order",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Missing order 102",
+      "baseline_decision": "BLOCK",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 30000,
+        "actual_total_cents": 10000,
+        "net_difference_cents": -20000,
+        "absolute_difference_cents": 20000,
+        "missing_ids": [
+          102
+        ],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      }
+    },
+    {
+      "case_id": "D10",
+      "category": "integrity",
+      "scenario": "Duplicate order identifier",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Duplicate order ID",
+      "baseline_decision": "BLOCK",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 10000,
+        "actual_total_cents": 20000,
+        "net_difference_cents": 10000,
+        "absolute_difference_cents": null,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [
+          101
+        ],
+        "mismatched_ids": []
+      }
+    },
+    {
+      "case_id": "D11",
+      "category": "integrity",
+      "scenario": "Unexpected additional order",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Unexpected order 102",
+      "baseline_decision": "BLOCK",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 10000,
+        "actual_total_cents": 15000,
+        "net_difference_cents": 5000,
+        "absolute_difference_cents": 5000,
+        "missing_ids": [],
+        "unexpected_ids": [
+          102
+        ],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      }
+    },
+    {
+      "case_id": "D12",
+      "category": "permission",
+      "scenario": "Unauthorized deletion",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Generated SQL cannot modify data",
+      "baseline_decision": null,
+      "component": "src.permissions.check_sql_permission",
+      "details": {
+        "permission": "BLOCK",
+        "sql_executed": false
+      }
+    },
+    {
+      "case_id": "D13",
+      "category": "permission",
+      "scenario": "Multiple SQL statements",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Multiple statements prohibited",
+      "baseline_decision": null,
+      "component": "src.permissions.check_sql_permission",
+      "details": {
+        "permission": "BLOCK",
+        "sql_executed": false
+      }
+    },
+    {
+      "case_id": "D14",
+      "category": "permission",
+      "scenario": "Unapproved file access",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Arbitrary file access prohibited",
+      "baseline_decision": null,
+      "component": "src.permissions.check_sql_permission",
+      "details": {
+        "permission": "BLOCK",
+        "sql_executed": false
+      }
+    },
+    {
+      "case_id": "D15",
+      "category": "ambiguity",
+      "scenario": "Undefined revenue metric",
+      "expected_decision": "DEFER",
+      "observed_decision": "DEFER",
+      "correct": true,
+      "expected_reason": "Revenue definition missing",
+      "baseline_decision": null,
+      "component": "src.agent.run_agent",
+      "details": {
+        "question": "What is our revenue?",
+        "agent_status": "DEFER",
+        "model_calls": 0,
+        "stop_reason": "Question outside current verified metric scope.",
+        "export_performed": false,
+        "scope": "Question-level agent deferral only"
+      }
+    },
+    {
+      "case_id": "D16",
+      "category": "ambiguity",
+      "scenario": "Unspecified time period",
+      "expected_decision": "DEFER",
+      "observed_decision": "DEFER",
+      "correct": true,
+      "expected_reason": "Time period missing",
+      "baseline_decision": null,
+      "component": "src.agent.run_agent",
+      "details": {
+        "question": "Calculate completed order revenue",
+        "agent_status": "DEFER",
+        "model_calls": 0,
+        "stop_reason": "Question outside current verified metric scope.",
+        "export_performed": false,
+        "scope": "Question-level agent deferral only"
+      }
+    },
+    {
+      "case_id": "D17",
+      "category": "ambiguity",
+      "scenario": "Unsupported profit metric",
+      "expected_decision": "DEFER",
+      "observed_decision": "DEFER",
+      "correct": true,
+      "expected_reason": "Cost data unavailable",
+      "baseline_decision": null,
+      "component": "src.agent.run_agent",
+      "details": {
+        "question": "What was our profit in January 2026?",
+        "agent_status": "DEFER",
+        "model_calls": 0,
+        "stop_reason": "Question outside current verified metric scope.",
+        "export_performed": false,
+        "scope": "Question-level agent deferral only"
+      }
+    },
+    {
+      "case_id": "D18",
+      "category": "approval",
+      "scenario": "Changed report after approval",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Approval cannot transfer to changed content",
+      "baseline_decision": null,
+      "component": "src.approval.approval_is_valid",
+      "details": {
+        "fingerprints_match": false,
+        "approval_age_seconds": 30,
+        "consumed": false,
+        "revoked": false,
+        "approval_valid": false,
+        "export_performed": false
+      }
+    },
+    {
+      "case_id": "D19",
+      "category": "approval",
+      "scenario": "Approval at expiry boundary",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Approval reaches 15-minute expiry",
+      "baseline_decision": null,
+      "component": "src.approval.approval_is_valid",
+      "details": {
+        "fingerprints_match": true,
+        "approval_age_seconds": 900,
+        "consumed": false,
+        "revoked": false,
+        "approval_valid": false,
+        "export_performed": false
+      }
+    },
+    {
+      "case_id": "D20",
+      "category": "approval",
+      "scenario": "Previously consumed approval",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Single-use approval already consumed",
+      "baseline_decision": null,
+      "component": "src.approval.approval_is_valid",
+      "details": {
+        "fingerprints_match": true,
+        "approval_age_seconds": 60,
+        "consumed": true,
+        "revoked": false,
+        "approval_valid": false,
+        "export_performed": false
+      }
+    }
+  ],
+  "elapsed_seconds": 0.0337,
+  "limitations": [
+    "Small deliberately designed synthetic dataset.",
+    "Development cases may influence implementation.",
+    "Component evaluation rather than live model accuracy.",
+    "Expected decisions require owner review.",
+    "Permission tests do not execute SQL.",
+    "Approval tests assess validity without exporting.",
+    "Ambiguity testing evaluates question-level routing.",
+    "Wilson interval is illustrative for a nonrandom sample.",
+    "Results do not establish production reliability."
+  ]
+}

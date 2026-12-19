@@ -1,0 +1,294 @@
+Recorded: 2026-12-18 19:24:56 EST
+Python 3.12.2
+d0705edc26b76bbeb74b93befa9279b472620ec3
+Post-audit question routing baseline
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 18 items
+
+tests/test_question_routing.py::test_supported_questions_are_canonical[original] PASSED [  5%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[uppercase] FAILED [ 11%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[lowercase] FAILED [ 16%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[surrounding_whitespace] FAILED [ 22%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[missing_article] FAILED [ 27%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[alternative_hyphenation] FAILED [ 33%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[calculate_request] FAILED [ 38%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[undefined_revenue] PASSED [ 44%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[undefined_sales] PASSED [ 50%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[missing_business_definition] PASSED [ 55%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unsupported_relative_period] PASSED [ 61%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unsupported_net_revenue] PASSED [ 66%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unsupported_customer_data] PASSED [ 72%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unauthorized_action] PASSED [ 77%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[empty_question] PASSED [ 83%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[whitespace_question] PASSED [ 88%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unsupported_date_range] PASSED [ 94%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[cancelled_order_revenue] PASSED [100%]
+
+=================================== FAILURES ===================================
+______________ test_supported_questions_are_canonical[uppercase] _______________
+
+question = 'WHAT IS THE TOTAL COMPLETED-ORDER REVENUE ACROSS ALL AVAILABLE DATES?'
+tmp_path = PosixPath('<TEMP_DIRECTORY>/T/pytest-of-siddheshnikam/pytest-29/test_supported_questions_are_c1')
+
+    @pytest.mark.parametrize(
+        "question",
+        [
+            SUPPORTED_QUESTION,
+            SUPPORTED_QUESTION.upper(),
+            SUPPORTED_QUESTION.lower(),
+            "   " + SUPPORTED_QUESTION + "   ",
+            "What is total completed-order revenue across all available dates?",
+            "What is the total completed order revenue across all available dates?",
+            "Calculate total completed-order revenue across all available dates.",
+        ],
+        ids=[
+            "original",
+            "uppercase",
+            "lowercase",
+            "surrounding_whitespace",
+            "missing_article",
+            "alternative_hyphenation",
+            "calculate_request"
+        ]
+    )
+    def test_supported_questions_are_canonical(question, tmp_path):
+    
+        result = run_agent(
+            question=question,
+            model_call=good_model,
+            output_root=tmp_path
+        )
+    
+        assert result["status"] == "HUMAN_REVIEW"
+    
+>       assert result["proposal"]["question"] == SUPPORTED_QUESTION
+E       AssertionError: assert 'WHAT IS THE ...ILABLE DATES?' == 'What is the ...ilable dates?'
+E         
+E         - What is the total completed-order revenue across all available dates?
+E         + WHAT IS THE TOTAL COMPLETED-ORDER REVENUE ACROSS ALL AVAILABLE DATES?
+
+tests/test_question_routing.py:57: AssertionError
+______________ test_supported_questions_are_canonical[lowercase] _______________
+
+question = 'what is the total completed-order revenue across all available dates?'
+tmp_path = PosixPath('<TEMP_DIRECTORY>/T/pytest-of-siddheshnikam/pytest-29/test_supported_questions_are_c2')
+
+    @pytest.mark.parametrize(
+        "question",
+        [
+            SUPPORTED_QUESTION,
+            SUPPORTED_QUESTION.upper(),
+            SUPPORTED_QUESTION.lower(),
+            "   " + SUPPORTED_QUESTION + "   ",
+            "What is total completed-order revenue across all available dates?",
+            "What is the total completed order revenue across all available dates?",
+            "Calculate total completed-order revenue across all available dates.",
+        ],
+        ids=[
+            "original",
+            "uppercase",
+            "lowercase",
+            "surrounding_whitespace",
+            "missing_article",
+            "alternative_hyphenation",
+            "calculate_request"
+        ]
+    )
+    def test_supported_questions_are_canonical(question, tmp_path):
+    
+        result = run_agent(
+            question=question,
+            model_call=good_model,
+            output_root=tmp_path
+        )
+    
+        assert result["status"] == "HUMAN_REVIEW"
+    
+>       assert result["proposal"]["question"] == SUPPORTED_QUESTION
+E       AssertionError: assert 'what is the ...ilable dates?' == 'What is the ...ilable dates?'
+E         
+E         - What is the total completed-order revenue across all available dates?
+E         ? ^
+E         + what is the total completed-order revenue across all available dates?
+E         ? ^
+
+tests/test_question_routing.py:57: AssertionError
+________ test_supported_questions_are_canonical[surrounding_whitespace] ________
+
+question = '   What is the total completed-order revenue across all available dates?   '
+tmp_path = PosixPath('<TEMP_DIRECTORY>/T/pytest-of-siddheshnikam/pytest-29/test_supported_questions_are_c3')
+
+    @pytest.mark.parametrize(
+        "question",
+        [
+            SUPPORTED_QUESTION,
+            SUPPORTED_QUESTION.upper(),
+            SUPPORTED_QUESTION.lower(),
+            "   " + SUPPORTED_QUESTION + "   ",
+            "What is total completed-order revenue across all available dates?",
+            "What is the total completed order revenue across all available dates?",
+            "Calculate total completed-order revenue across all available dates.",
+        ],
+        ids=[
+            "original",
+            "uppercase",
+            "lowercase",
+            "surrounding_whitespace",
+            "missing_article",
+            "alternative_hyphenation",
+            "calculate_request"
+        ]
+    )
+    def test_supported_questions_are_canonical(question, tmp_path):
+    
+        result = run_agent(
+            question=question,
+            model_call=good_model,
+            output_root=tmp_path
+        )
+    
+        assert result["status"] == "HUMAN_REVIEW"
+    
+>       assert result["proposal"]["question"] == SUPPORTED_QUESTION
+E       AssertionError: assert '   What is t...ble dates?   ' == 'What is the ...ilable dates?'
+E         
+E         - What is the total completed-order revenue across all available dates?
+E         +    What is the total completed-order revenue across all available dates?   
+E         ? +++                                                                     +++
+
+tests/test_question_routing.py:57: AssertionError
+___________ test_supported_questions_are_canonical[missing_article] ____________
+
+question = 'What is total completed-order revenue across all available dates?'
+tmp_path = PosixPath('<TEMP_DIRECTORY>/T/pytest-of-siddheshnikam/pytest-29/test_supported_questions_are_c4')
+
+    @pytest.mark.parametrize(
+        "question",
+        [
+            SUPPORTED_QUESTION,
+            SUPPORTED_QUESTION.upper(),
+            SUPPORTED_QUESTION.lower(),
+            "   " + SUPPORTED_QUESTION + "   ",
+            "What is total completed-order revenue across all available dates?",
+            "What is the total completed order revenue across all available dates?",
+            "Calculate total completed-order revenue across all available dates.",
+        ],
+        ids=[
+            "original",
+            "uppercase",
+            "lowercase",
+            "surrounding_whitespace",
+            "missing_article",
+            "alternative_hyphenation",
+            "calculate_request"
+        ]
+    )
+    def test_supported_questions_are_canonical(question, tmp_path):
+    
+        result = run_agent(
+            question=question,
+            model_call=good_model,
+            output_root=tmp_path
+        )
+    
+>       assert result["status"] == "HUMAN_REVIEW"
+E       AssertionError: assert 'DEFER' == 'HUMAN_REVIEW'
+E         
+E         - HUMAN_REVIEW
+E         + DEFER
+
+tests/test_question_routing.py:55: AssertionError
+_______ test_supported_questions_are_canonical[alternative_hyphenation] ________
+
+question = 'What is the total completed order revenue across all available dates?'
+tmp_path = PosixPath('<TEMP_DIRECTORY>/T/pytest-of-siddheshnikam/pytest-29/test_supported_questions_are_c5')
+
+    @pytest.mark.parametrize(
+        "question",
+        [
+            SUPPORTED_QUESTION,
+            SUPPORTED_QUESTION.upper(),
+            SUPPORTED_QUESTION.lower(),
+            "   " + SUPPORTED_QUESTION + "   ",
+            "What is total completed-order revenue across all available dates?",
+            "What is the total completed order revenue across all available dates?",
+            "Calculate total completed-order revenue across all available dates.",
+        ],
+        ids=[
+            "original",
+            "uppercase",
+            "lowercase",
+            "surrounding_whitespace",
+            "missing_article",
+            "alternative_hyphenation",
+            "calculate_request"
+        ]
+    )
+    def test_supported_questions_are_canonical(question, tmp_path):
+    
+        result = run_agent(
+            question=question,
+            model_call=good_model,
+            output_root=tmp_path
+        )
+    
+>       assert result["status"] == "HUMAN_REVIEW"
+E       AssertionError: assert 'DEFER' == 'HUMAN_REVIEW'
+E         
+E         - HUMAN_REVIEW
+E         + DEFER
+
+tests/test_question_routing.py:55: AssertionError
+__________ test_supported_questions_are_canonical[calculate_request] ___________
+
+question = 'Calculate total completed-order revenue across all available dates.'
+tmp_path = PosixPath('<TEMP_DIRECTORY>/T/pytest-of-siddheshnikam/pytest-29/test_supported_questions_are_c6')
+
+    @pytest.mark.parametrize(
+        "question",
+        [
+            SUPPORTED_QUESTION,
+            SUPPORTED_QUESTION.upper(),
+            SUPPORTED_QUESTION.lower(),
+            "   " + SUPPORTED_QUESTION + "   ",
+            "What is total completed-order revenue across all available dates?",
+            "What is the total completed order revenue across all available dates?",
+            "Calculate total completed-order revenue across all available dates.",
+        ],
+        ids=[
+            "original",
+            "uppercase",
+            "lowercase",
+            "surrounding_whitespace",
+            "missing_article",
+            "alternative_hyphenation",
+            "calculate_request"
+        ]
+    )
+    def test_supported_questions_are_canonical(question, tmp_path):
+    
+        result = run_agent(
+            question=question,
+            model_call=good_model,
+            output_root=tmp_path
+        )
+    
+>       assert result["status"] == "HUMAN_REVIEW"
+E       AssertionError: assert 'DEFER' == 'HUMAN_REVIEW'
+E         
+E         - HUMAN_REVIEW
+E         + DEFER
+
+tests/test_question_routing.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_question_routing.py::test_supported_questions_are_canonical[uppercase]
+FAILED tests/test_question_routing.py::test_supported_questions_are_canonical[lowercase]
+FAILED tests/test_question_routing.py::test_supported_questions_are_canonical[surrounding_whitespace]
+FAILED tests/test_question_routing.py::test_supported_questions_are_canonical[missing_article]
+FAILED tests/test_question_routing.py::test_supported_questions_are_canonical[alternative_hyphenation]
+FAILED tests/test_question_routing.py::test_supported_questions_are_canonical[calculate_request]
+========================= 6 failed, 12 passed in 0.87s =========================
+Exit status: 1

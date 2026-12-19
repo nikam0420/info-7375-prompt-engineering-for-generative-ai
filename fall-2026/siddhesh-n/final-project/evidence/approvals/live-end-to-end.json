@@ -1,0 +1,72 @@
+{
+  "experiment": "LIVE-END-TO-END-001",
+  "mode": "Live Claude on synthetic transactions",
+  "captured_at": "2026-12-18T00:27:47.302499+00:00",
+  "execution_commit": "b0f9113b0fde29993df2797876578c4a345ea42a",
+  "run_id": "bcda71e2-4b8f-4830-9fea-875d3da34606",
+  "decision": {
+    "decision_id": "b2517bdb-853f-429a-805b-a81156a695ff",
+    "run_id": "bcda71e2-4b8f-4830-9fea-875d3da34606",
+    "fingerprint": "36796f30177e59c6578d62de418ec8c123f01bd85b6585966cc680a1560d0d44",
+    "reviewer": "project_owner",
+    "decision": "APPROVE",
+    "recorded_at": "2026-12-18T00:24:41.689164+00:00",
+    "consumed": 1,
+    "revoked": 0
+  },
+  "events": [
+    {
+      "event_type": "APPROVE",
+      "actor": "project_owner",
+      "recorded_at": "2026-12-18T00:24:41.691335+00:00"
+    },
+    {
+      "event_type": "EXPORT_AUTHORIZED",
+      "actor": "system",
+      "recorded_at": "2026-12-18T00:26:18.504596+00:00"
+    },
+    {
+      "event_type": "EXPORTED",
+      "actor": "system",
+      "recorded_at": "2026-12-18T00:26:18.505077+00:00"
+    }
+  ],
+  "approval_to_export_seconds": 96.815913,
+  "agent_attempts": 1,
+  "agent_runtime_seconds": 4.878,
+  "report_sha256": "a2c38741492e2daccf9acee9f7f4ddb1e06d4b7fdba6d7e1f95e79c4b6622386",
+  "report": {
+    "title": "CheckedSQL Live Agent Revenue Report",
+    "run_id": "bcda71e2-4b8f-4830-9fea-875d3da34606",
+    "dataset": "CF01 synthetic transactions",
+    "business_question": "What is the total completed-order revenue across all available dates?",
+    "revenue_cents": 10000,
+    "currency": "USD",
+    "verification": "PASSED",
+    "scope": "Live Claude execution on synthetic financial data"
+  },
+  "checks": {
+    "live_claude": true,
+    "human_review_required": true,
+    "run_id_matches": true,
+    "human_approved": true,
+    "authorized_reviewer": true,
+    "review_fingerprint_matches": true,
+    "approval_consumed": true,
+    "approval_not_revoked": true,
+    "export_within_15_minutes": true,
+    "report_matches_review": true,
+    "export_hash_matches": true,
+    "financial_verification": true,
+    "zero_discrepancy": true,
+    "export_event_recorded": true,
+    "single_export_event": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "Single synthetic financial scenario",
+    "Trusted local operator identity",
+    "Private decision explanation excluded",
+    "No production financial assurance"
+  ]
+}

@@ -1,0 +1,9 @@
+order_id,order_date,status,order_total_cents
+201,2026-01-05,completed,10000
+202,2026-01-10,completed,10000
+203,2026-01-15,completed,20000
+204,2026-01-20,cancelled,15000
+205,2026-01-25,refunded,8000
+206,2026-02-01,completed,7500
+207,2026-02-15,completed,12500
+208,2026-03-01,completed,5000

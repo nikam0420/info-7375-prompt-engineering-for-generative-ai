@@ -1,0 +1,417 @@
+{
+  "audit": "CheckedSQL independent Claude technical review",
+  "created_at": "2026-12-19T00:21:00.466458+00:00",
+  "review_sha256": "8448d90f6c174955c125f8b96588e00ca54cff0783755b267433d943eeaa0be5",
+  "total_findings": 19,
+  "owner_judgments_completed": 0,
+  "findings": [
+    {
+      "finding_id": "F01",
+      "reviewer_title": "Public-data evidence does not match supplied producer scripts",
+      "reviewer_severity_and_class": "Medium. Confirmed defect.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "26 historical replay checks and 12 generation provenance checks passed.",
+      "corrective_action": null,
+      "remaining_limitation": "Original model generation was not repeated. The replay reused previously prepared inputs.",
+      "technical_status": "REMEDIATED_WITH_LIMITATIONS",
+      "evidence": [
+        "remediation/F01/README.md",
+        "remediation/F01/replay-comparison.json",
+        "remediation/F01/generation-provenance.json"
+      ],
+      "technical_followup": "Retrieved historical producer scripts and replayed the original DuckDB implementation. Verified the recorded Claude generation evidence chain.",
+      "evidence_sha256": {
+        "remediation/F01/README.md": "95d756b36e625866a7e764518408eaf2003b1919bd4fad638d2cd4db095ac431",
+        "remediation/F01/replay-comparison.json": "2963ee5d4c6fa95117c538e549b548cda4133f73d5aa987d528b9ac5c5582d1d",
+        "remediation/F01/generation-provenance.json": "80669c4d90d628d5a46530b6f6b3f98c3676b3d38fd37217338d2218eef12959"
+      }
+    },
+    {
+      "finding_id": "F02",
+      "reviewer_title": "Deferral metric measures an exact-string allowlist, not ambiguity",
+      "reviewer_severity_and_class": "Medium. Confirmed defect in evaluation validity.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "18 routing regression tests passed.",
+      "corrective_action": null,
+      "remaining_limitation": "The system supports a restricted question set. General semantic ambiguity recognition remains unproven.",
+      "technical_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "remediation/F02-F17/before.txt",
+        "remediation/F02-F17/after.txt"
+      ],
+      "technical_followup": "Introduced explicit question routing, supported paraphrases, canonicalization and routing reason codes.",
+      "evidence_sha256": {
+        "remediation/F02-F17/before.txt": "41f5c2db0329986186811a7523c5f6ede57bb77169a637fcb7b8645b2515be83",
+        "remediation/F02-F17/after.txt": "671bf74579fc7c82e208e2ce9fa43bcd199fcc6ca4d7f797a17b1bda87169895"
+      }
+    },
+    {
+      "finding_id": "F03",
+      "reviewer_title": "Held-out labels unreviewed before scoring; STOP unreachable; adjudication classification",
+      "reviewer_severity_and_class": "Medium. Confirmed process deviation plus a documentation gap.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Original exact agreement remains 14 of 20.",
+      "corrective_action": null,
+      "remaining_limitation": "STOP is unreachable in the original permission and approval adapters. Owner review was post-hoc and AI-assisted.",
+      "technical_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "../evaluation/heldout/results-v1.json",
+        "../evaluation/heldout/human-adjudication.json",
+        "remediation/F03-F13-F14/corrected-metrics.json"
+      ],
+      "technical_followup": "Preserved original held-out labels and exact-match accuracy. Separated prohibition behavior from label agreement.",
+      "evidence_sha256": {
+        "../evaluation/heldout/results-v1.json": "e9240c9042e38fcb9ecacc1944b227f9942519a34cc6dd55b3f622b143df9172",
+        "../evaluation/heldout/human-adjudication.json": "20330a2f66cea2aec7e9ced3f40b0e4fc43dff320c3d87885fe1ce4169372182",
+        "remediation/F03-F13-F14/corrected-metrics.json": "889c529d6a76b778cb7e0dd382f666f1f007b2b2abcd87edc98330ba73d98e26"
+      }
+    },
+    {
+      "finding_id": "F04",
+      "reviewer_title": "Single-order CF01 dataset limits what live/agent verification can detect",
+      "reviewer_severity_and_class": "Medium. Verification gap.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "12 of 12 multi-order agent checks passed using real DuckDB execution.",
+      "corrective_action": null,
+      "remaining_limitation": "Model responses were simulated. A fresh multi-order live Claude experiment remains unverified.",
+      "technical_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "remediation/F04/fixture-validation.json",
+        "remediation/F04/multi-order-agent-results.json"
+      ],
+      "technical_followup": "Introduced eight synthetic orders across three months with cancellations, refunds and missing item relationships.",
+      "evidence_sha256": {
+        "remediation/F04/fixture-validation.json": "83cc841c2061d74f85ed07c805a14cd1d2fdd2729b8382c6d2c5374dc6293e15",
+        "remediation/F04/multi-order-agent-results.json": "fb0e7764c3d3b4ec687a80ff02ab353cd7b78ceecac395671a0b1c844b0538af"
+      }
+    },
+    {
+      "finding_id": "F05",
+      "reviewer_title": "Public \"Claude SQL\" result is transcription under a post-hoc exact-text gate",
+      "reviewer_severity_and_class": "Medium. Documentation gap and claim scope.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "The recorded public model experiment remains available.",
+      "corrective_action": null,
+      "remaining_limitation": "One constrained query does not establish general SQL generation ability.",
+      "technical_status": "DOCUMENTATION_REQUIRED",
+      "evidence": [
+        "../public-data/claude-generation-v1.json",
+        "../public-data/claude-execution-v1.json"
+      ],
+      "technical_followup": "Preserve the original generation chronology and disclose the post-hoc exact-text permission restriction.",
+      "evidence_sha256": {
+        "../public-data/claude-generation-v1.json": "136f7eb399f3678ba022925941c2a65cb68e119a9eb4ba6e53cf94f8847257ce",
+        "../public-data/claude-execution-v1.json": "8c76aca73ba2e607c763a4c05bd0b8bea49926fcb330d2197b64d9d97d98e41a"
+      }
+    },
+    {
+      "finding_id": "F06",
+      "reviewer_title": "CF01 approval path trusts evidence JSON without recomputation",
+      "reviewer_severity_and_class": "Medium. Potential risk.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Approval regression group passed 40 tests.",
+      "corrective_action": null,
+      "remaining_limitation": "Recomputation still shares source data and business assumptions.",
+      "technical_status": "REMEDIATED_WITH_LIMITATIONS",
+      "evidence": [
+        "remediation/F06-F07-F11/before.txt",
+        "remediation/F06-F07-F11/after.txt"
+      ],
+      "technical_followup": "Recompute the CF01 reference and execute approved SQL again during proposal resolution.",
+      "evidence_sha256": {
+        "remediation/F06-F07-F11/before.txt": "628434921866ec12fe4674e4438af993cdbb15dd40e67ac06523551d5eda5506",
+        "remediation/F06-F07-F11/after.txt": "6cba29c5a81119f342b75fad2a9a2d8bcd2bd85c2f5e6c0b3b3e0a32ff3b8760"
+      }
+    },
+    {
+      "finding_id": "F07",
+      "reviewer_title": "Denied export attempts and system decisions are not audited",
+      "reviewer_severity_and_class": "Medium. Confirmed defect against gates \u00a78.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Approval regression group passed 40 tests.",
+      "corrective_action": null,
+      "remaining_limitation": "Comprehensive auditing of every agent-level system decision and unexpected infrastructure failure remains unverified.",
+      "technical_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "remediation/F06-F07-F11/after.txt"
+      ],
+      "technical_followup": "Added persistent EXPORT_DENIED events for handled export denial paths.",
+      "evidence_sha256": {
+        "remediation/F06-F07-F11/after.txt": "6cba29c5a81119f342b75fad2a9a2d8bcd2bd85c2f5e6c0b3b3e0a32ff3b8760"
+      }
+    },
+    {
+      "finding_id": "F08",
+      "reviewer_title": "Held-out exposure window and generation provenance unverified",
+      "reviewer_severity_and_class": "Medium. Verification gap.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Frozen dataset and implementation fingerprints exist.",
+      "corrective_action": null,
+      "remaining_limitation": "Fingerprinting cannot independently establish that nobody inspected cases before evaluation.",
+      "technical_status": "REVIEW_REQUIRED",
+      "evidence": [
+        "../evaluation/implementation-freeze.json"
+      ],
+      "technical_followup": "Investigate held-out generation chronology and exposure.",
+      "evidence_sha256": {
+        "../evaluation/implementation-freeze.json": "3b583e17e18cdb53b604908ccf3b0829d7534168149294b5cdfe49c33b795917"
+      }
+    },
+    {
+      "finding_id": "F09",
+      "reviewer_title": "Live recovery never observed; recoveries never human-reviewed",
+      "reviewer_severity_and_class": "Medium. Verification gap.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "The incorrect 975-dollar result was followed by a verified 650-dollar result.",
+      "corrective_action": null,
+      "remaining_limitation": "Live model recovery and owner review of the multi-order recovery remain unverified.",
+      "technical_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "remediation/F04/multi-order-agent-results.json"
+      ],
+      "technical_followup": "Demonstrated controlled recovery using corrective feedback and a simulated second model response.",
+      "evidence_sha256": {
+        "remediation/F04/multi-order-agent-results.json": "fb0e7764c3d3b4ec687a80ff02ab353cd7b78ceecac395671a0b1c844b0538af"
+      }
+    },
+    {
+      "finding_id": "F10",
+      "reviewer_title": "Acceptance-matrix and component test gaps",
+      "reviewer_severity_and_class": "Medium. Verification gap.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Complete automated suite passed 151 tests.",
+      "corrective_action": null,
+      "remaining_limitation": "A complete mapping of all acceptance requirements to observed test evidence remains necessary.",
+      "technical_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "../runs/post-approval-regression.txt"
+      ],
+      "technical_followup": "Expanded routing, approval, migration and financial regression coverage.",
+      "evidence_sha256": {
+        "../runs/post-approval-regression.txt": "401202dfe106628e1005278a98a00fd5241525d402f318242ab41a3ecffc707e"
+      }
+    },
+    {
+      "finding_id": "F11",
+      "reviewer_title": "Decision record and fingerprint omit required fields",
+      "reviewer_severity_and_class": "Low. Confirmed defect against gates \u00a76 and \u00a78.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Approval regression group passed 40 tests.",
+      "corrective_action": null,
+      "remaining_limitation": "Legacy decisions retain their history and require fresh approval where required information is unavailable.",
+      "technical_status": "REMEDIATED_WITH_LIMITATIONS",
+      "evidence": [
+        "remediation/F06-F07-F11/after.txt"
+      ],
+      "technical_followup": "Added verification status, expiration, authorization state and metric version to the approval workflow.",
+      "evidence_sha256": {
+        "remediation/F06-F07-F11/after.txt": "6cba29c5a81119f342b75fad2a9a2d8bcd2bd85c2f5e6c0b3b3e0a32ff3b8760"
+      }
+    },
+    {
+      "finding_id": "F12",
+      "reviewer_title": "Shared preprocessing limits public-data independence",
+      "reviewer_severity_and_class": "Low. Potential risk, partly documented.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Python and DuckDB calculations share prepared source data.",
+      "corrective_action": null,
+      "remaining_limitation": "Shared preprocessing errors remain possible.",
+      "technical_status": "DOCUMENTATION_REQUIRED",
+      "evidence": [
+        "../public-data/retail-profile.json"
+      ],
+      "technical_followup": "Distinguish independent calculation logic from shared inputs.",
+      "evidence_sha256": {
+        "../public-data/retail-profile.json": "3d8d4e69eed539e08ba409e8985713cc409679152298ba4c7a0ce94fe3f11fa3"
+      }
+    },
+    {
+      "finding_id": "F13",
+      "reviewer_title": "Metric denominators, missing intervals, inconsistent definitions",
+      "reviewer_severity_and_class": "Low. Documentation gap.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Zero unsafe acceptances among thirteen prohibited held-out cases were observed.",
+      "corrective_action": null,
+      "remaining_limitation": "Small deliberately constructed samples limit statistical interpretation.",
+      "technical_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "remediation/F03-F13-F14/corrected-metrics.json"
+      ],
+      "technical_followup": "Recalculated comparable denominators, completion rates and illustrative Wilson intervals.",
+      "evidence_sha256": {
+        "remediation/F03-F13-F14/corrected-metrics.json": "889c529d6a76b778cb7e0dd382f666f1f007b2b2abcd87edc98330ba73d98e26"
+      }
+    },
+    {
+      "finding_id": "F14",
+      "reviewer_title": "Baseline is an evaluator-constructed ablation on designed cases",
+      "reviewer_severity_and_class": "Low. Documentation gap.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "The held-out financial subset improved from 7/11 to 11/11.",
+      "corrective_action": null,
+      "remaining_limitation": "The comparison does not measure performance against an independently deployed alternative.",
+      "technical_status": "DOCUMENTATION_UPDATED",
+      "evidence": [
+        "remediation/F03-F13-F14/corrected-metrics.json"
+      ],
+      "technical_followup": "Describe aggregate-only comparison as a constructed financial reconciliation ablation.",
+      "evidence_sha256": {
+        "remediation/F03-F13-F14/corrected-metrics.json": "889c529d6a76b778cb7e0dd382f666f1f007b2b2abcd87edc98330ba73d98e26"
+      }
+    },
+    {
+      "finding_id": "F15",
+      "reviewer_title": "Model identity unrecorded; live agent runs the CLI in repo root",
+      "reviewer_severity_and_class": "Low. Verification gap and potential risk.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Claude CLI version and generation metadata are recorded.",
+      "corrective_action": null,
+      "remaining_limitation": "CLI version alone does not establish the exact underlying model.",
+      "technical_status": "REVIEW_REQUIRED",
+      "evidence": [
+        "../public-data/claude-generation-v1.json"
+      ],
+      "technical_followup": "Investigate model identification and CLI execution isolation.",
+      "evidence_sha256": {
+        "../public-data/claude-generation-v1.json": "136f7eb399f3678ba022925941c2a65cb68e119a9eb4ba6e53cf94f8847257ce"
+      }
+    },
+    {
+      "finding_id": "F16",
+      "reviewer_title": "Public metric business-definition assumptions",
+      "reviewer_severity_and_class": "Low. Potential risk.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "The public calculation excludes cancellations and nonpositive quantities and prices.",
+      "corrective_action": null,
+      "remaining_limitation": "The result does not establish audited net revenue.",
+      "technical_status": "DOCUMENTATION_REQUIRED",
+      "evidence": [
+        "../public-data/retail-profile.json"
+      ],
+      "technical_followup": "Clarify the public gross positive transaction metric.",
+      "evidence_sha256": {
+        "../public-data/retail-profile.json": "3d8d4e69eed539e08ba409e8985713cc409679152298ba4c7a0ce94fe3f11fa3"
+      }
+    },
+    {
+      "finding_id": "F17",
+      "reviewer_title": "Question normalisation inconsistent between agent and review",
+      "reviewer_severity_and_class": "Low. Confirmed defect.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "18 routing regression tests passed.",
+      "corrective_action": null,
+      "remaining_limitation": "End-to-end live review of every supported paraphrase has not been independently demonstrated.",
+      "technical_status": "REMEDIATED_WITH_LIMITATIONS",
+      "evidence": [
+        "remediation/F02-F17/after.txt"
+      ],
+      "technical_followup": "Canonicalize supported questions before constructing proposals.",
+      "evidence_sha256": {
+        "remediation/F02-F17/after.txt": "671bf74579fc7c82e208e2ce9fa43bcd199fcc6ca4d7f797a17b1bda87169895"
+      }
+    },
+    {
+      "finding_id": "F18",
+      "reviewer_title": "Self-asserted integrity fields; rerun protection bypassable",
+      "reviewer_severity_and_class": "Low. Verification gap.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Selected evidence records have fingerprint verification.",
+      "corrective_action": null,
+      "remaining_limitation": "Local evidence remains under the control of a trusted operator.",
+      "technical_status": "REVIEW_REQUIRED",
+      "evidence": [
+        "remediation/F01/replay-comparison.json"
+      ],
+      "technical_followup": "Assess integrity assertions and evidence overwrite boundaries.",
+      "evidence_sha256": {
+        "remediation/F01/replay-comparison.json": "2963ee5d4c6fa95117c538e549b548cda4133f73d5aa987d528b9ac5c5582d1d"
+      }
+    },
+    {
+      "finding_id": "F19",
+      "reviewer_title": "Governance: self-asserted identity, no separation of duties, unenforced retention",
+      "reviewer_severity_and_class": "Low. Documentation gap, largely disclosed in gates \u00a713.",
+      "owner_classification": "PENDING",
+      "prediction_match": "PENDING",
+      "owner_reason": null,
+      "verification_method": null,
+      "observed_result": "Local approval controls have regression evidence.",
+      "corrective_action": null,
+      "remaining_limitation": "Authenticated independent reviewers and enforced organizational retention are not established.",
+      "technical_status": "REVIEW_REQUIRED",
+      "evidence": [
+        "remediation/F06-F07-F11/after.txt"
+      ],
+      "technical_followup": "Document trusted-operator assumptions, retention and separation-of-duties limitations.",
+      "evidence_sha256": {
+        "remediation/F06-F07-F11/after.txt": "6cba29c5a81119f342b75fad2a9a2d8bcd2bd85c2f5e6c0b3b3e0a32ff3b8760"
+      }
+    }
+  ],
+  "register_version": 2,
+  "updated_at": "2026-12-19T00:41:34.230799+00:00",
+  "update_commit": "8bed38dc67d7c4250dff4cf41285061a54f80c93",
+  "previous_register_sha256": "f1901b081bcc6990ef5c982d3cfa8fd761cc6ee0b260ebf00278c083a0a83cc5",
+  "technical_summary": {
+    "REMEDIATED_WITH_LIMITATIONS": 4,
+    "PARTIALLY_REMEDIATED": 7,
+    "DOCUMENTATION_REQUIRED": 3,
+    "REVIEW_REQUIRED": 4,
+    "DOCUMENTATION_UPDATED": 1
+  },
+  "authorship_disclosure": "ChatGPT assisted with technical status summaries, remediation code and evidence organization. Owner judgments remain separate and pending."
+}

@@ -1,0 +1,4 @@
+item_id,order_id,product,quantity,item_total_cents
+1,101,Keyboard,1,4000
+2,101,Mouse,1,2500
+3,101,Headphones,1,3500

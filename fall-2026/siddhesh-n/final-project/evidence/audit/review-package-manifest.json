@@ -1,0 +1,368 @@
+{
+  "experiment": "AUDIT-001",
+  "created_at": "2026-12-18T23:54:58.663129+00:00",
+  "execution_commit": "a3cbe89e53faae975e811a5b518a9550abd432ae",
+  "prompt_sha256": "5e6719c29b128bc9a0daa87a4bb6333793b01e8a18e98f5146e69f603a6f382c",
+  "package_sha256": "2e35cb5c4d548e30919da61a83904c7a0132540f688c9b7d1d396c00ffaad404",
+  "package_bytes": 301803,
+  "file_count": 69,
+  "included_files": [
+    {
+      "path": "data/public/README.md",
+      "bytes": 3298,
+      "sha256": "a8ebb10a4fcf8bd323a4213aa201ada4b636506bb67f6c931e37509a9ab07309"
+    },
+    {
+      "path": "data/synthetic/controlled_failure/order_items.csv",
+      "bytes": 116,
+      "sha256": "428d19b6bf1f28dc32bfbd81b134cd96c604666104cc985a40427e7dc9738127"
+    },
+    {
+      "path": "data/synthetic/controlled_failure/orders.csv",
+      "bytes": 76,
+      "sha256": "647a731ef46b9bcb28a09832c55c741e7ebd37fb0901a1cde32bd26e1c8f7435"
+    },
+    {
+      "path": "data/synthetic/controlled_failure/refunds.csv",
+      "bytes": 39,
+      "sha256": "27d2ac614bc0bdf2983dbad567b664086fc26fe32dbc228b9055c924e711ee88"
+    },
+    {
+      "path": "docs/agent-loop-contract.md",
+      "bytes": 2754,
+      "sha256": "445b93da7e8537651fa86eba2e480b96e5ef43730632576fa91f9ccb7dd9834b"
+    },
+    {
+      "path": "evaluation/PROTOCOL.md",
+      "bytes": 4260,
+      "sha256": "efce8a5c1d63e198119a418591eba525f6d671f83621b7ffdb47e103b175ebbf"
+    },
+    {
+      "path": "evaluation/REPORT.md",
+      "bytes": 5015,
+      "sha256": "3ee32547536ede459c566467f527c4b6a90deb2aa61e0864af36690f55efd3e2"
+    },
+    {
+      "path": "evaluation/dev/cases.json",
+      "bytes": 8767,
+      "sha256": "03117a4f351743473c43c60bd5676aefdee698eed6f013ae0913d4997e23d447"
+    },
+    {
+      "path": "evaluation/heldout/cases.json",
+      "bytes": 15593,
+      "sha256": "10cb6d59528e4b7c505b6401b3acbfa5e63431e68367a328d36649ad54e7859d"
+    },
+    {
+      "path": "evaluation/heldout/manifest.json",
+      "bytes": 641,
+      "sha256": "cd26e6cb1efbf5d6cdf85064b96c82c7e90c94cd83ab624c2b76999fb718c8a9"
+    },
+    {
+      "path": "evaluation/public-failure-prediction.md",
+      "bytes": 1817,
+      "sha256": "6ca5acc28cdb36fe270ab6853c0b6adbcf7322407b21a29fe21dd9cae6c36843"
+    },
+    {
+      "path": "evidence/agent-runs/live-bcda71e2-4b8f-4830-9fea-875d3da34606.json",
+      "bytes": 4082,
+      "sha256": "bcf383db90f4f4805ba9603f80f5e253f25e3d37148b38b3dc1d1528124f1a57"
+    },
+    {
+      "path": "evidence/approvals/CF01-approval.json",
+      "bytes": 1541,
+      "sha256": "799905d484fd0abae306d291637809b6ad7026c581628ae3f59cf30a1fc20357"
+    },
+    {
+      "path": "evidence/approvals/live-end-to-end.json",
+      "bytes": 2382,
+      "sha256": "fd57b00df16f1ba7dd9212fafa020a097f674bb34fb4c6f8304127c5971232be"
+    },
+    {
+      "path": "evidence/evaluation/development/results-v1.json",
+      "bytes": 15714,
+      "sha256": "a670435521e1245b0f831141d7c2e056b28d1529cc2e98972655eb2de897906a"
+    },
+    {
+      "path": "evidence/evaluation/heldout/human-adjudication.json",
+      "bytes": 4694,
+      "sha256": "20330a2f66cea2aec7e9ced3f40b0e4fc43dff320c3d87885fe1ce4169372182"
+    },
+    {
+      "path": "evidence/evaluation/heldout/results-v1.json",
+      "bytes": 22051,
+      "sha256": "e9240c9042e38fcb9ecacc1944b227f9942519a34cc6dd55b3f622b143df9172"
+    },
+    {
+      "path": "evidence/evaluation/implementation-freeze.json",
+      "bytes": 2332,
+      "sha256": "3b583e17e18cdb53b604908ccf3b0829d7534168149294b5cdfe49c33b795917"
+    },
+    {
+      "path": "evidence/failures/independent-check.json",
+      "bytes": 728,
+      "sha256": "792ab2c3db2fa9d3b6f436ad16fe76b085b3f2bbaaa1fb36d597e43293890f80"
+    },
+    {
+      "path": "evidence/failures/join-failure.json",
+      "bytes": 1276,
+      "sha256": "99587db58d7a3a740bbe749a5786aca4ae8d6bcf139119f41e7e5d161b67aa28"
+    },
+    {
+      "path": "evidence/failures/recovery-verification.json",
+      "bytes": 1116,
+      "sha256": "9d12406e862aba69472c507a1ed599e41c27ec15cedfd2890a72e3aeb5961025"
+    },
+    {
+      "path": "evidence/public-data/claude-execution-v1.json",
+      "bytes": 2777,
+      "sha256": "8c76aca73ba2e607c763a4c05bd0b8bea49926fcb330d2197b64d9d97d98e41a"
+    },
+    {
+      "path": "evidence/public-data/claude-generation-v1.json",
+      "bytes": 615,
+      "sha256": "136f7eb399f3678ba022925941c2a65cb68e119a9eb4ba6e53cf94f8847257ce"
+    },
+    {
+      "path": "evidence/public-data/duckdb-verification.json",
+      "bytes": 2288,
+      "sha256": "b1c80198bb8cc734f4e0ad6a9ad534b70fff1d1235505d56d7d6d8a5e3004476"
+    },
+    {
+      "path": "evidence/public-data/retail-profile.json",
+      "bytes": 1618,
+      "sha256": "3d8d4e69eed539e08ba409e8985713cc409679152298ba4c7a0ce94fe3f11fa3"
+    },
+    {
+      "path": "evidence/public-data/rounding-failure.json",
+      "bytes": 2038,
+      "sha256": "6c70c88d115d087118f788ac6423173b556ef33213ad9bbb18014186dead6ed4"
+    },
+    {
+      "path": "evidence/public-data/rounding-recovery.json",
+      "bytes": 2010,
+      "sha256": "3ad73a4682a48b8a7fe6b9fc36a392a54a1665fdac3564e84c32b78cb47b8004"
+    },
+    {
+      "path": "packet/gates.md",
+      "bytes": 8091,
+      "sha256": "ce2a56a98c2c3b83d3315f61ee75db04193b3a6e5c46f67948ebf0c57b24199d"
+    },
+    {
+      "path": "packet/premortem.md",
+      "bytes": 3994,
+      "sha256": "4dd39bdcbb0c3f1e2389180bafd4f684ebd9f931424ca2953bbb6918388b78af"
+    },
+    {
+      "path": "prompts/heldout-generation.md",
+      "bytes": 2265,
+      "sha256": "f446f96845fb143d36af09b319c60f863000c60bb1937de0d3fbf3ffd241e039"
+    },
+    {
+      "path": "prompts/public-retail-v1.md",
+      "bytes": 1860,
+      "sha256": "13bc73c03b3f520815a9838c90a76b8155ca999aa01720917f68716124ee07e4"
+    },
+    {
+      "path": "prompts/sql-generation-v1.md",
+      "bytes": 1612,
+      "sha256": "9f756d420a6b08f6d708c0df0475c20f15599bd1d724cedb037e9fc7f52ad3d0"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 208,
+      "sha256": "3c327dca6c692299958e04aa243b4387ce657d3973301702123de84d19cf964c"
+    },
+    {
+      "path": "scripts/adjudicate_heldout.py",
+      "bytes": 6858,
+      "sha256": "8e61fd4c25b4a767144a89b81d8debfcbcb4317313ab2d45404b777b05c4f222"
+    },
+    {
+      "path": "scripts/build_evaluation_report.py",
+      "bytes": 9625,
+      "sha256": "5ea9d6ba8e0ff44128025afa872fa470426c2bcf83f92c02491f29a94d385925"
+    },
+    {
+      "path": "scripts/evaluate_development.py",
+      "bytes": 15853,
+      "sha256": "221b15f50907763b7e6e61417ad48d6fc12ec27639fb9a323cb3f3d8ac48c89b"
+    },
+    {
+      "path": "scripts/evaluate_heldout.py",
+      "bytes": 11695,
+      "sha256": "e6cbe78267d7ec6af7ad60eb256723a4a8bdf8eae240f7fe72df2a7730994392"
+    },
+    {
+      "path": "scripts/execute_public_model.py",
+      "bytes": 11947,
+      "sha256": "7fecd4f781de09bd1f5df9a0da1570b79d303ae3dd021dd2c528cb1ff3274b6b"
+    },
+    {
+      "path": "scripts/generate_public_sql.py",
+      "bytes": 2416,
+      "sha256": "2f773157ca891de335cb9face371f8438e86bd4d714d96e99a0b128c0bd5ffb0"
+    },
+    {
+      "path": "scripts/human_gate.py",
+      "bytes": 2432,
+      "sha256": "24c868a5b99afc6eea2f8723b92229ae5a7eb0cb006fe62cf7b49b517b8b1980"
+    },
+    {
+      "path": "scripts/prepare_public_data.py",
+      "bytes": 8473,
+      "sha256": "a89012f93aea0fdc0c6e58b0e818f4f50f073327d2ad55398e6bc241d8e8c380"
+    },
+    {
+      "path": "scripts/public_controlled_failure.py",
+      "bytes": 7027,
+      "sha256": "a995ad58dbbc04e47958a84c39e6ea83e3417309feb6fe1d1496f7c3f4842e95"
+    },
+    {
+      "path": "scripts/review_live_agent.py",
+      "bytes": 1825,
+      "sha256": "2256c4cf19c2bdc908c5d09f9a75b5b44e93fb077ee2b9bd5ba34e3fa1aa2cbf"
+    },
+    {
+      "path": "scripts/run_live_agent.py",
+      "bytes": 3687,
+      "sha256": "c8af43f635ea8d43ebc1b7b21222fcb2251431d7c8ba53fc466a4133c0699108"
+    },
+    {
+      "path": "scripts/verify_public_sql.py",
+      "bytes": 6905,
+      "sha256": "5e66b0e94a4176c1a41325f86bd64baca596700aba105cc5155fd2d7f293a054"
+    },
+    {
+      "path": "src/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/agent.py",
+      "bytes": 10098,
+      "sha256": "04ef971eeb6f8f46a9eab9328ae9b16e7a2509c0892aa40c1e102e00080fa92c"
+    },
+    {
+      "path": "src/approval.py",
+      "bytes": 1692,
+      "sha256": "01d6f6bde05fe487fd6ceda3d5f1e0cab717e1c9bb02e073f0d3ac567f1ec36a"
+    },
+    {
+      "path": "src/approval_workflow.py",
+      "bytes": 11846,
+      "sha256": "271f179fed387517eb229d112faae7ac42715ba581ee837e5a203f3f85e38fd5"
+    },
+    {
+      "path": "src/database.py",
+      "bytes": 2579,
+      "sha256": "466f7305755f3bbf6f1efe4df0f7320702c02824a325e5e8cedff4d67720f402"
+    },
+    {
+      "path": "src/executor.py",
+      "bytes": 4696,
+      "sha256": "d060f7b38924a3e9d64dad3e2a783318a267aff97de2b15ec89cdd4163818772"
+    },
+    {
+      "path": "src/live_proposal.py",
+      "bytes": 4990,
+      "sha256": "018fe02bb09ed3c47db2411bdfd983a0f45b37298a3ad8eeabb567a9aaab719d"
+    },
+    {
+      "path": "src/permissions.py",
+      "bytes": 3918,
+      "sha256": "eca7149edccd8907595c40fd3f43b5f1b4e036d2a43b2a30a4b6a18f40723ab0"
+    },
+    {
+      "path": "src/public_permissions.py",
+      "bytes": 1402,
+      "sha256": "ab99aeac0ac0b400dacb362306462e6e2c7026d0c4ca42da40cce79e1fa8a43b"
+    },
+    {
+      "path": "src/reconciliation.py",
+      "bytes": 2364,
+      "sha256": "1fa535524b53d0751db2cd6a004214d41c31b6598821f5672516694b83b4cad5"
+    },
+    {
+      "path": "src/reference.py",
+      "bytes": 1808,
+      "sha256": "4b46f794b4ca3f9835e574452f279d171e0a4b7950bc485d1f7f7241a1ed072e"
+    },
+    {
+      "path": "src/verifier.py",
+      "bytes": 541,
+      "sha256": "0a63396b5c934e7eb3f3bccd1864071ebd31e6b41a21f1b332a87beb2606c865"
+    },
+    {
+      "path": "tests/test_advanced_permissions.py",
+      "bytes": 1913,
+      "sha256": "00b9db50786d211ced11e2d230ada2b5cd928a07a8b2459a9316b8263554eacd"
+    },
+    {
+      "path": "tests/test_agent.py",
+      "bytes": 5655,
+      "sha256": "abb25025b148b048c1b0e88c8c3979452380630ae8e33503857a3a82cff486fd"
+    },
+    {
+      "path": "tests/test_approval_workflow.py",
+      "bytes": 5143,
+      "sha256": "4f05ea2a29be140b0414689154ca9a4276fc49e2b6b606153fd0dfa01f7d099e"
+    },
+    {
+      "path": "tests/test_execution.py",
+      "bytes": 2490,
+      "sha256": "42a2d8bc7a5f1202fc9c6aac11430d0f40b71917c1f31f0339ac67f79c3b71a6"
+    },
+    {
+      "path": "tests/test_execution_limits.py",
+      "bytes": 2224,
+      "sha256": "0d5ffd42f911edbd33c5537d23fb8de4a5a3b58ae03906cc255ca2ad291b69a9"
+    },
+    {
+      "path": "tests/test_independent_controls.py",
+      "bytes": 2697,
+      "sha256": "b7988a6aa2806b344a3250ce21eee9846a0d6001796decc7afbad43911341195"
+    },
+    {
+      "path": "tests/test_live_integration.py",
+      "bytes": 3503,
+      "sha256": "8a612f23c8afa627c2ce86fe8cd07149aa54ec2cc7b66507cf8c2b701149cd04"
+    },
+    {
+      "path": "tests/test_owner_approval.py",
+      "bytes": 628,
+      "sha256": "cd1408f6ae5f68b7a19120c31cceccba0efa2d846286484526bd51a6ec95777a"
+    },
+    {
+      "path": "tests/test_public_permissions.py",
+      "bytes": 2136,
+      "sha256": "b32555bbb9261a301bac7e38d0f4a42836cd6eea04bd86cf1d4ef5f35c997891"
+    },
+    {
+      "path": "tests/test_reconciliation.py",
+      "bytes": 1527,
+      "sha256": "7008af81778b11319501bc3ec5fac80f602b6ab173cb1ce1498acb427e324d09"
+    },
+    {
+      "path": "tests/test_revenue_contract.py",
+      "bytes": 560,
+      "sha256": "00570045f04fb77f43663bb4311205a0c0d645c47720bea0507e041fd8706531"
+    },
+    {
+      "path": "tests/test_sql_permission.py",
+      "bytes": 243,
+      "sha256": "3050ebba059f0725b3eb12b54565df6547efaa0abe4d645af65b7ef6b89f84d5"
+    }
+  ],
+  "missing_selected_files": [],
+  "prediction_document_included": false,
+  "raw_retail_transactions_included": false,
+  "private_database_included": false,
+  "review_status": "prepared",
+  "limitations": [
+    "Selected technical review materials only.",
+    "Automated privacy checks have limited coverage.",
+    "Evaluation results are visible to the reviewer.",
+    "Reviewer receives no project-owner prediction document.",
+    "This package does not establish independent execution."
+  ]
+}

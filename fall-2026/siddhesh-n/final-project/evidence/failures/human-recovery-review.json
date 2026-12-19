@@ -1,0 +1,12 @@
+{
+  "experiment": "CF01",
+  "reviewer_role": "project_owner",
+  "reviewed_at": "2026-12-17T22:27:16.603039+00:00",
+  "reviewed_evidence_sha256": "9d12406e862aba69472c507a1ed599e41c27ec15cedfd2890a72e3aeb5961025",
+  "execution_commit": "aa13a7f6b15a3ae9e736b258568ae58af3647753",
+  "decision": "ACCEPT",
+  "human_reason": "The original query returned $300 because the same $100 order was counted three times after the JOIN. The corrected query counted the order only once, and the independent verification confirmed the $100 result with zero discrepancy. Based on this evidence, I accept the technical correction.",
+  "remaining_limitation": "Testing one synthetic order is not enough to establish reliability across real-world transactions. I would need additional tests involving multiple orders, refunds, missing records and complex JOINs before trusting the system in production.",
+  "scope": "Synthetic controlled recovery only",
+  "export_authorized": false
+}

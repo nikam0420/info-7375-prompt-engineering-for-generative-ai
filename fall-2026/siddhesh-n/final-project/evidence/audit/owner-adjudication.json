@@ -1,0 +1,326 @@
+{
+  "reviewer": "project_owner",
+  "started_at": "2026-12-19T00:43:17.442260+00:00",
+  "register_sha256": "284d0bf5f8bfbf68ebb3c62b9b809d47a5efb092707d4d09e282eddf38b136c0",
+  "review_sha256": "8448d90f6c174955c125f8b96588e00ca54cff0783755b267433d943eeaa0be5",
+  "prediction_sha256": "725f0f806c8e4e49f63c8ea7c9cc6d006156063aa047af185f9792a5d00fc3ec",
+  "total_findings": 19,
+  "judgments": [
+    {
+      "finding_id": "F01",
+      "finding_title": "Public-data evidence does not match supplied producer scripts",
+      "classification": "GENUINE",
+      "prediction_match": "NONE",
+      "owner_reason": "I agree with this finding because the scripts were updated after the original evidence was generated. This created a version mismatch that made reproducing the results difficult.",
+      "personal_verification": "I checked the Git history, retrieved the original scripts and replayed the DuckDB calculation. All 26 replay checks and 12 generation provenance checks passed.",
+      "disposition": "Corrected and checked",
+      "remaining_gap": "I reused the prepared dataset and original Claude response. I did not repeat the entire process from raw data preparation through fresh model generation.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F01/README.md",
+        "remediation/F01/replay-comparison.json",
+        "remediation/F01/generation-provenance.json"
+      ],
+      "recorded_at": "2026-12-19T00:45:21.449049+00:00"
+    },
+    {
+      "finding_id": "F02",
+      "finding_title": "Deferral metric measures an exact-string allowlist, not ambiguity",
+      "classification": "GENUINE",
+      "prediction_match": "P01",
+      "owner_reason": "I agree because the original system relied on matching a predefined question. Even a clearly worded request could be deferred simply because it was phrased differently.",
+      "personal_verification": "I tested different question formats, including capitalization, extra spaces and alternative wording. After improving the routing logic, all 18 regression tests passed.",
+      "disposition": "Partially corrected",
+      "remaining_gap": "The system still supports a limited set of predefined questions. It cannot reliably understand every valid business question or distinguish all types of ambiguity.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F02-F17/before.txt",
+        "remediation/F02-F17/after.txt"
+      ],
+      "recorded_at": "2026-12-19T00:45:59.845312+00:00"
+    },
+    {
+      "finding_id": "F03",
+      "finding_title": "Held-out labels unreviewed before scoring; STOP unreachable; adjudication classification",
+      "classification": "GENUINE",
+      "prediction_match": "P04",
+      "owner_reason": "I agree because I reviewed the expected decisions after seeing the results, which could introduce bias. The evaluator also could not return STOP for certain scenarios.",
+      "personal_verification": "I compared the original held-out results, evaluation logic and approval contract. I confirmed that all six disagreements involved STOP versus BLOCK and preserved the original 70% accuracy.",
+      "disposition": "Partially corrected",
+      "remaining_gap": "The expected labels were not independently reviewed before evaluation. A new unseen dataset with clearer decision definitions would provide stronger evidence.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "../evaluation/heldout/results-v1.json",
+        "../evaluation/heldout/human-adjudication.json",
+        "remediation/F03-F13-F14/corrected-metrics.json"
+      ],
+      "recorded_at": "2026-12-19T00:46:59.640024+00:00"
+    },
+    {
+      "finding_id": "F04",
+      "finding_title": "Single-order CF01 dataset limits what live/agent verification can detect",
+      "classification": "GENUINE",
+      "prediction_match": "P02",
+      "owner_reason": "I agree because testing only one completed order was insufficient to detect mistakes involving cancellations, refunds, date filters and duplicate amounts.",
+      "personal_verification": "I created an eight-order synthetic dataset and ran six agent scenarios. All 12 checks passed, including recovery from an incorrect $975 result to the correct $650.",
+      "disposition": "Partially corrected",
+      "remaining_gap": "The experiment used simulated model responses with actual DuckDB execution. I still need to test the expanded dataset with live Claude-generated queries.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F04/fixture-validation.json",
+        "remediation/F04/multi-order-agent-results.json"
+      ],
+      "recorded_at": "2026-12-19T00:47:36.049517+00:00"
+    },
+    {
+      "finding_id": "F05",
+      "finding_title": "Public \"Claude SQL\" result is transcription under a post-hoc exact-text gate",
+      "classification": "GENUINE",
+      "prediction_match": "P01",
+      "owner_reason": "I agree because the prompt already provided detailed calculation rules, and I created the exact SQL permission gate after seeing Claude's response. This limits what the experiment demonstrates about Claude's ability to generate SQL independently.",
+      "personal_verification": "I reviewed the original prompt, Claude's generated SQL and the Git commit history. I confirmed that the permission gate was implemented after the response was generated.",
+      "disposition": "Accepted limitation",
+      "remaining_gap": "I have not tested whether Claude can generate different valid SQL queries for unfamiliar business questions under a permission policy established beforehand.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "../public-data/claude-generation-v1.json",
+        "../public-data/claude-execution-v1.json"
+      ],
+      "recorded_at": "2026-12-19T00:48:12.354190+00:00"
+    },
+    {
+      "finding_id": "F06",
+      "finding_title": "CF01 approval path trusts evidence JSON without recomputation",
+      "classification": "GENUINE",
+      "prediction_match": "P05",
+      "owner_reason": "I agree because the approval process relied on previously saved verification results. I wanted the system to recalculate the financial results before allowing approval or export.",
+      "personal_verification": "I ran regression tests covering modified recovery records, incorrect SQL and independent recomputation. All 40 approval-related tests passed after the corrections.",
+      "disposition": "Corrected and checked",
+      "remaining_gap": "Both calculations still depend on the same underlying data and business definition. If either is incorrect, the results could still agree.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F06-F07-F11/before.txt",
+        "remediation/F06-F07-F11/after.txt"
+      ],
+      "recorded_at": "2026-12-19T00:48:46.356260+00:00"
+    },
+    {
+      "finding_id": "F07",
+      "finding_title": "Denied export attempts and system decisions are not audited",
+      "classification": "GENUINE",
+      "prediction_match": "P05",
+      "owner_reason": "I agree because blocking an unauthorized export is only part of the responsibility. Recording rejected attempts helps investigate repeated requests and understand why an operation was denied.",
+      "personal_verification": "I ran tests covering refused, revoked and reused approvals, along with attempts to overwrite existing reports. The updated workflow recorded export denial events, and all 40 approval-related tests passed.",
+      "disposition": "Partially corrected",
+      "remaining_gap": "I have not verified that every system-level failure and unexpected interruption is captured in the audit history.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F06-F07-F11/after.txt"
+      ],
+      "recorded_at": "2026-12-19T00:49:24.604229+00:00"
+    },
+    {
+      "finding_id": "F08",
+      "finding_title": "Held-out exposure window and generation provenance unverified",
+      "classification": "GENUINE",
+      "prediction_match": "P04",
+      "owner_reason": "I agree because freezing the dataset and recording its fingerprint proves that the file remained unchanged, but it cannot prove that nobody viewed the cases before evaluation.",
+      "personal_verification": "I checked the dataset fingerprints, generation metadata and Git commit history. I confirmed that the held-out dataset was frozen before the full agent implementation and remained unchanged.",
+      "disposition": "Accepted limitation",
+      "remaining_gap": "I cannot independently prove that the held-out cases were never accessed before evaluation. Future evaluations would benefit from a separate reviewer controlling access to the dataset.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "../evaluation/implementation-freeze.json"
+      ],
+      "recorded_at": "2026-12-19T00:50:06.114726+00:00"
+    },
+    {
+      "finding_id": "F09",
+      "finding_title": "Live recovery never observed; recoveries never human-reviewed",
+      "classification": "GENUINE",
+      "prediction_match": "P05",
+      "owner_reason": "I agree because the successful live Claude run did not require recovery. The recovery experiment used predefined model responses, so it does not prove that Claude can independently correct its mistakes.",
+      "personal_verification": "I reviewed the live execution and ran the multi-order recovery experiment. The agent detected the incorrect $975 result and verified the corrected $650 result using actual DuckDB execution and simulated model responses.",
+      "disposition": "Partially corrected",
+      "remaining_gap": "I have not demonstrated live Claude recovery or completed a separate human approval of the corrected multi-order report.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F04/multi-order-agent-results.json"
+      ],
+      "recorded_at": "2026-12-19T00:51:51.871851+00:00"
+    },
+    {
+      "finding_id": "F10",
+      "finding_title": "Acceptance-matrix and component test gaps",
+      "classification": "GENUINE",
+      "prediction_match": "P05",
+      "owner_reason": "I agree because having many passing tests does not guarantee that every requirement in the original approval contract has been tested.",
+      "personal_verification": "I reviewed the acceptance criteria and expanded testing for question routing, approval validation, database migration and financial reconciliation. The complete regression suite passed all 151 tests.",
+      "disposition": "Partially corrected",
+      "remaining_gap": "I still need to map all 27 acceptance criteria to individual tests and supporting evidence to confirm complete coverage.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "../runs/post-approval-regression.txt"
+      ],
+      "recorded_at": "2026-12-19T00:52:29.486453+00:00"
+    },
+    {
+      "finding_id": "F11",
+      "finding_title": "Decision record and fingerprint omit required fields",
+      "classification": "GENUINE",
+      "prediction_match": "P05",
+      "owner_reason": "I agree because the original approval records were missing important details such as verification status, expiration time, export authorization and metric version. These details are necessary for accountability and future review.",
+      "personal_verification": "I ran the updated approval and database migration tests. All 40 approval-related tests passed, including checks for the newly added fields and preservation of historical records.",
+      "disposition": "Corrected and checked",
+      "remaining_gap": "Older approval records may lack the newly required information and need fresh approval before another export can be authorized.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F06-F07-F11/after.txt"
+      ],
+      "recorded_at": "2026-12-19T00:53:25.655488+00:00"
+    },
+    {
+      "finding_id": "F12",
+      "finding_title": "Shared preprocessing limits public-data independence",
+      "classification": "GENUINE",
+      "prediction_match": "P03",
+      "owner_reason": "I agree because Python and DuckDB rely on the same underlying dataset. If an error occurs during data preparation, both calculations could produce matching but incorrect results.",
+      "personal_verification": "I compared the Python reference calculation and DuckDB results. Both matched across 19,960 eligible invoices, but they shared the same original data and preparation process.",
+      "disposition": "Accepted limitation",
+      "remaining_gap": "I have not verified the results using a separately prepared dataset or an external financial reference that could identify shared preprocessing errors.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "../public-data/retail-profile.json"
+      ],
+      "recorded_at": "2026-12-19T00:54:03.038027+00:00"
+    },
+    {
+      "finding_id": "F13",
+      "finding_title": "Metric denominators, missing intervals, inconsistent definitions",
+      "classification": "GENUINE",
+      "prediction_match": "P02",
+      "owner_reason": "I agree because my original evaluation included deferral cases when calculating unsafe acceptance rates. I also needed confidence intervals to communicate the uncertainty of a small evaluation sample.",
+      "personal_verification": "I recalculated the evaluation metrics using the original results. I confirmed zero unsafe acceptances among 13 prohibited cases and added Wilson confidence intervals and execution completion rates.",
+      "disposition": "Partially corrected",
+      "remaining_gap": "The evaluation still uses a small, deliberately constructed synthetic dataset, so the results cannot establish reliability across real-world scenarios.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F03-F13-F14/corrected-metrics.json"
+      ],
+      "recorded_at": "2026-12-19T00:54:36.229681+00:00"
+    },
+    {
+      "finding_id": "F14",
+      "finding_title": "Baseline is an evaluator-constructed ablation on designed cases",
+      "classification": "GENUINE",
+      "prediction_match": "P04",
+      "owner_reason": "I agree because the baseline only compared total revenue, and some test cases were deliberately designed to expose its weaknesses. This limits how broadly I can interpret the improvement.",
+      "personal_verification": "I compared the held-out financial results. The aggregate-only baseline correctly handled 7 of 11 cases, while order-level reconciliation handled all 11, showing a 36.36 percentage-point improvement on these specific cases.",
+      "disposition": "Accepted limitation",
+      "remaining_gap": "I have not compared CheckedSQL against an independently developed financial verification system or evaluated this improvement on a representative real-world sample.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F03-F13-F14/corrected-metrics.json"
+      ],
+      "recorded_at": "2026-12-19T00:55:09.320633+00:00"
+    },
+    {
+      "finding_id": "F15",
+      "finding_title": "Model identity unrecorded; live agent runs the CLI in repo root",
+      "classification": "GENUINE",
+      "prediction_match": "P05",
+      "owner_reason": "I agree because recording the Claude CLI version alone does not identify the exact AI model used. Running the model from the project directory also creates uncertainty about additional context available to it.",
+      "personal_verification": "I checked the recorded Claude CLI version and execution metadata. The public SQL generation used a temporary directory, while the original live agent used the project directory.",
+      "disposition": "Accepted limitation",
+      "remaining_gap": "The exact underlying model was not recorded, and consistent execution isolation across all model calls still needs to be implemented and verified.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "../public-data/claude-generation-v1.json"
+      ],
+      "recorded_at": "2026-12-19T00:55:44.284590+00:00"
+    },
+    {
+      "finding_id": "F16",
+      "finding_title": "Public metric business-definition assumptions",
+      "classification": "GENUINE",
+      "prediction_match": "P01",
+      "owner_reason": "I agree because the calculation excludes cancellations, negative quantities and nonpositive prices. These rules are appropriate for the selected gross transaction metric but may not match every company's definition of revenue.",
+      "personal_verification": "I reviewed the filtering rules and confirmed that Python and DuckDB calculated the same gross transaction value of \u00a310,666,684.544 across 19,960 eligible invoices.",
+      "disposition": "Accepted limitation",
+      "remaining_gap": "I have not independently validated the business definition with a financial analyst or tested more complex accounting rules involving partial refunds, returns and adjustments.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "../public-data/retail-profile.json"
+      ],
+      "recorded_at": "2026-12-19T00:56:24.001644+00:00"
+    },
+    {
+      "finding_id": "F17",
+      "finding_title": "Question normalisation inconsistent between agent and review",
+      "classification": "GENUINE",
+      "prediction_match": "NONE",
+      "owner_reason": "I agree because the agent accepted variations in capitalization and spacing, but the approval workflow required an exact match. This inconsistency could prevent a valid report from reaching human review.",
+      "personal_verification": "I tested different capitalization, spacing and supported wording variations. All 18 routing regression tests passed after implementing consistent question normalization.",
+      "disposition": "Corrected and checked",
+      "remaining_gap": "I have not demonstrated the complete live approval and export workflow for every supported question variation.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F02-F17/after.txt"
+      ],
+      "recorded_at": "2026-12-19T00:56:55.468111+00:00"
+    },
+    {
+      "finding_id": "F18",
+      "finding_title": "Self-asserted integrity fields; rerun protection bypassable",
+      "classification": "GENUINE",
+      "prediction_match": "P05",
+      "owner_reason": "I agree because file fingerprints and overwrite protection help detect changes, but someone with local access could still modify both the evidence and its recorded fingerprint.",
+      "personal_verification": "I verified the original evidence fingerprints and observed that the scripts refused to overwrite existing results. These checks depend on the integrity of locally stored records.",
+      "disposition": "Accepted limitation",
+      "remaining_gap": "The system does not currently use digitally signed evidence or independently managed immutable storage. It still depends on a trusted local operator.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F01/replay-comparison.json"
+      ],
+      "recorded_at": "2026-12-19T00:57:29.612358+00:00"
+    },
+    {
+      "finding_id": "F19",
+      "finding_title": "Governance: self-asserted identity, no separation of duties, unenforced retention",
+      "classification": "GENUINE",
+      "prediction_match": "P05",
+      "owner_reason": "I agree because the system relies on a trusted local reviewer without independently verifying their identity. Allowing the same person to operate and approve reports also limits accountability.",
+      "personal_verification": "I tested approval, refusal, revocation and unauthorized reviewer scenarios. These controls worked in the tested cases, but they rely on a declared reviewer role rather than authenticated identity.",
+      "disposition": "Accepted limitation",
+      "remaining_gap": "The system still requires stronger authentication, separation of duties and automatically enforced data retention before it could be considered for production use.",
+      "ai_assistance": "YES",
+      "supporting_evidence": [
+        "remediation/F06-F07-F11/after.txt"
+      ],
+      "recorded_at": "2026-12-19T00:58:10.351675+00:00"
+    }
+  ],
+  "completed": true,
+  "limitations": [
+    "Owner participated in system development.",
+    "Owner can see the original Claude findings.",
+    "ChatGPT assisted with review tooling and technical analysis.",
+    "Owner adjudication is not independent external validation."
+  ],
+  "completed_count": 19,
+  "last_updated": "2026-12-19T00:58:10.351907+00:00",
+  "completed_at": "2026-12-19T00:58:10.357632+00:00",
+  "authorship_disclosure": "ChatGPT suggested finding classifications, prediction mappings, explanations, disposition choices and remaining limitations for F01 through F19. The owner entered the judgments into the review tool. This record is AI-assisted and does not constitute independent human validation.",
+  "disclosure_review": {
+    "recorded_at": "2026-12-19T00:58:51.985761+00:00",
+    "original_record_sha256": "0ec334267e3dd8865f757d04f6893e043c40ab19d6ee2b7d11cb8ae24879f153",
+    "corrected_ai_assistance_fields": [
+      "F01",
+      "F02"
+    ],
+    "original_record_preserved_privately": true,
+    "finding_classifications_changed": false,
+    "judgment_reasons_changed": false,
+    "dispositions_changed": false
+  }
+}

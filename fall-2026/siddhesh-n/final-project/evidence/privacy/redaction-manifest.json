@@ -1,0 +1,223 @@
+{
+  "experiment": "PRIVACY-001",
+  "created_at": "2026-12-19T16:27:36.951834+00:00",
+  "source_commit": "fd57326651652f25ffda48aba9ac56b34b87a62f",
+  "original_archive_sha256": "7114b5234e6178be1b7be78b11ecc8b494d40dd78f655085865b2a5c55f2be06",
+  "original_file_count": 169,
+  "sanitized_file_count": 24,
+  "files_with_historical_hash_references": 3,
+  "original_files_preserved": true,
+  "original_git_history_modified": false,
+  "historical_fingerprints_rewritten": false,
+  "redaction_scope": [
+    "Local macOS user home directory prefixes",
+    "Local macOS temporary directory prefixes"
+  ],
+  "changes": {
+    "evidence/audit/remediation/F02-F17/after.txt": {
+      "original_sha256": "671bf74579fc7c82e208e2ce9fa43bcd199fcc6ca4d7f797a17b1bda87169895",
+      "sanitized_sha256": "3d3476794aeffe1e4bce57be5ce5b2bcd12ab82cb9ce2b045c7bb551e7d3d150",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": [
+        "evidence/audit/finding-register-v2.json"
+      ]
+    },
+    "evidence/audit/remediation/F02-F17/before.txt": {
+      "original_sha256": "41f5c2db0329986186811a7523c5f6ede57bb77169a637fcb7b8645b2515be83",
+      "sanitized_sha256": "a08b0d96385e371db46733b27e2046aa2573da44b861b4b2be7b76afa9e4b4e5",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 6,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": [
+        "evidence/audit/finding-register-v2.json"
+      ]
+    },
+    "evidence/audit/remediation/F06-F07-F11/before.txt": {
+      "original_sha256": "628434921866ec12fe4674e4438af993cdbb15dd40e67ac06523551d5eda5506",
+      "sanitized_sha256": "4ee5116ec37ca1a8afd79be14d44f70b99228018801d3064a9e1350ff7c21e47",
+      "personal_path_replacements": 17,
+      "temporary_path_replacements": 2,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": [
+        "evidence/audit/finding-register-v2.json"
+      ]
+    },
+    "evidence/runs/advanced-permissions-after.txt": {
+      "original_sha256": "759315febd7c8692b1c41d31092adb068e10d4f803533aa5f67600cbb810c379",
+      "sanitized_sha256": "73dc3b58f7f16db76b18a04c817dc14dfe09a83043112370e3042988cad3da7c",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/advanced-permissions-before.txt": {
+      "original_sha256": "47520e818e786b72ed801743e54010c6014fee694fa1987259247f876636434f",
+      "sanitized_sha256": "9848dd2989e8b016385994c5f48a4d17e7ffb71ba21871e6e93715258cd8e182",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/approval-before.txt": {
+      "original_sha256": "0914fbc833ac474161688f1550f5d78bd1288094604b7ea43ebace09df629ac8",
+      "sanitized_sha256": "2a48039f308d09553264d9b3ffb57849c456b436ebf64993620f5dbb552fddc7",
+      "personal_path_replacements": 3,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/executor-before.txt": {
+      "original_sha256": "b2df8b482396340bd593049ef523684c2bebb58ee1724b5c0e93a710256fed2c",
+      "sanitized_sha256": "f57851459d8826493bc685e208387539277701a8d2226071b7ce1cd09e9928b6",
+      "personal_path_replacements": 3,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/full-suite-115.txt": {
+      "original_sha256": "ff01ec927c87f938bea801faf1b462ae94c35fae2b163ea36118be05ac3f705e",
+      "sanitized_sha256": "b59bd9a4c74dbe83a96324ed9eb069acfc19f9138f1cb4b8732c9fe02bb1f78e",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/full-suite-37.txt": {
+      "original_sha256": "1449430f3b736991f730391125c40d92453f8490e7729864d9908ba07a9570f7",
+      "sanitized_sha256": "6e2850d216d69ac270c827be76cd5b2508020e9a41e95ea630bac7bc087063b4",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/full-suite-48.txt": {
+      "original_sha256": "99f86f59de26da1574e3784954280f6de629729bf16371f24c070beec9fd0ea1",
+      "sanitized_sha256": "d656e75db038cc1a0e24ddece698b408ee7bc3af6193ac026123bf15e85fbeef",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/full-suite-55.txt": {
+      "original_sha256": "df844e4d9a6d865199e7d28e98cf0adf48d3236aef65b181ad7d82e0a94105b3",
+      "sanitized_sha256": "10be323c2a7b74933d718c4f97c1d235988026d3ff6a87cd36f595dbd141ef43",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/full-suite-60.txt": {
+      "original_sha256": "ef261dcfcc272e785128d912185da443769780c2dcdd848851bcd2f78bf04fdf",
+      "sanitized_sha256": "4731a428d5458a0e96450096613ee355011ee251d73bb957944ef89192986485",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/full-suite-72.txt": {
+      "original_sha256": "71043c897d14176d70a65280499d8e48c86b2226e59831385c1f968ffce6c6ef",
+      "sanitized_sha256": "b9d8ca80316607796860ce33b2bfe1475a78828c04e4530be89ac9aab9569720",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/full-suite-84.txt": {
+      "original_sha256": "83b8683db6d96c128416e2de5ef954a17181dad2e61148d1184bb5ea129aa63f",
+      "sanitized_sha256": "a6d8e5b379a801c0f655ef115f79c2a8bfacfcfc142c3a714f6d8ce5b1a68c9a",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/full-suite-94.txt": {
+      "original_sha256": "44192f89fd29164bb334dbdfc713fda2020a55ecff32dba942b6f975d6b576bc",
+      "sanitized_sha256": "2b4c1b6c43bb56d36d822e91323cb5ec1fc3210caa38c4ec2eb78615eacb1ee2",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/independent-controls.txt": {
+      "original_sha256": "b3dd56d5bd1d01f497e9c4841a8fac373d9e83acd5414b51b1dca2a683473d4d",
+      "sanitized_sha256": "7fe2fdfcf67533207dccb875e577342bde60ff65e8345154e0f4522cfdc824cb",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/pre-implementation-tests.txt": {
+      "original_sha256": "4016fcc76975ca9a3555212ae8afc5cad9d37b9f64c9516d47fb597e494430c9",
+      "sanitized_sha256": "66491b5fae392e3bcc2a611bf1e19266d41e066b81c4fceb8a1c5c49cd2e11dc",
+      "personal_path_replacements": 3,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/public-permissions-before.txt": {
+      "original_sha256": "5f3d6e7be98f6e34519b6f1d1c56506f1097d01c432bb17e3a7936a9508e2416",
+      "sanitized_sha256": "993567110488fd4284e17453146d69b649357589f289835bd528da5139925660",
+      "personal_path_replacements": 3,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/reconciliation-after.txt": {
+      "original_sha256": "98dce6ac7046a5957daac7def94842fbf4224ba0bb1993ad0a332c6b039029cc",
+      "sanitized_sha256": "15dfc7f60bd75a46b238bca4212520ef0dd2e93e68ab759adf9923f868631625",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/reconciliation-before.txt": {
+      "original_sha256": "57358e14b95a5076d697edd49353dab897e64d59e64f2bc11550df6814897549",
+      "sanitized_sha256": "a3cea889ecab03a9374dccffbeca83c838dd6feb56cbb3be3eea0c9cf1cffc2c",
+      "personal_path_replacements": 3,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/reconciliation-rerun.txt": {
+      "original_sha256": "55850a4dc5c4c048fdad83afb51dd83059bbb3223396c966f0e22421184ed1a6",
+      "sanitized_sha256": "dc7f2070073511a5be72d89267a9ff76745fdbc1333480ce8f1487b62da1d78b",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/revenue-verification.txt": {
+      "original_sha256": "45d0a25ecc4f2f95fb37e3642c4d39120f69d7c27b8f86c005829d3349314f20",
+      "sanitized_sha256": "4c01d31f6f2a5cbfd86561f6c31508f9479f4a596ee0d04e3d173c387f9b7eab",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/sql-permission-before.txt": {
+      "original_sha256": "df233fa2b75b4e1b7594b2dd05ec2f2875589cf4ce6d8f92179d9ea6d03e7931",
+      "sanitized_sha256": "db45c5957b2f8d3c7295b6761d66dcdcb8b70ea2a4477bfe9b483c37bf8e3691",
+      "personal_path_replacements": 3,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    },
+    "evidence/runs/sql-permissions-initial.txt": {
+      "original_sha256": "b5dc128b1c6b99a60809068b2a46cca88b0f07cccb71f3c3ed5f30e83480e87a",
+      "sanitized_sha256": "9e48955f7aebf1c5f23fd062677c69b3eaab2598f1048905c5369341ff172d28",
+      "personal_path_replacements": 2,
+      "temporary_path_replacements": 0,
+      "line_count_preserved": true,
+      "original_hash_referenced_by": []
+    }
+  },
+  "limitations": [
+    "Sanitized files differ from original evidence bytes.",
+    "Historical hashes identify the original private evidence.",
+    "Sanitized hashes identify the public copies.",
+    "This process does not sanitize original Git history.",
+    "Pattern matching cannot guarantee complete privacy."
+  ]
+}

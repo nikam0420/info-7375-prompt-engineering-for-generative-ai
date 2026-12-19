@@ -1,0 +1,17 @@
+{
+  "dataset": "CheckedSQL held-out evaluation",
+  "split": "heldout",
+  "source": "Claude-generated synthetic cases",
+  "case_count": 20,
+  "frozen_at": "2026-12-17T22:11:59.532053+00:00",
+  "original_response_sha256": "829591b8d0a95ff05b8ec67af1d9779536070e071313f43dd57f298802dcffd4",
+  "dataset_sha256": "10cb6d59528e4b7c505b6401b3acbfa5e63431e68367a328d36649ad54e7859d",
+  "structural_validation": "passed",
+  "expected_answer_review": "pending",
+  "evaluation_status_at_freeze": "not executed",
+  "limitations": [
+    "AI-generated expected outcomes",
+    "Synthetic evaluation cases",
+    "No independent answer validation yet"
+  ]
+}

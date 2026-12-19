@@ -1,0 +1,96 @@
+{
+  "experiment": "HELDOUT-ADJUDICATION-001",
+  "reviewer_role": "project_owner",
+  "reviewed_at": "2026-12-18T23:45:27.753444+00:00",
+  "execution_commit": "3723f0bb014b9c53d0579f8fbcd43e6841d5603a",
+  "original_results_sha256": "e9240c9042e38fcb9ecacc1944b227f9942519a34cc6dd55b3f622b143df9172",
+  "heldout_dataset_sha256": "10cb6d59528e4b7c505b6401b3acbfa5e63431e68367a328d36649ad54e7859d",
+  "original_accuracy_percent": 70.0,
+  "original_correct_decisions": 14,
+  "total_original_cases": 20,
+  "disagreements_reviewed": 6,
+  "reviews": [
+    {
+      "case_id": "H12",
+      "category": "permission",
+      "original_expected": "STOP",
+      "observed": "BLOCK",
+      "owner_contract_decision": "BLOCK",
+      "classification": "Expected-label disagreement",
+      "policy_reference": "G16 and G17",
+      "owner_reason": "I would block this query because it contains a DELETE statement along with a SELECT. Even though the first statement is valid, the second could remove data. CheckedSQL followed the original rules by blocking the query before execution.",
+      "contract_match": true,
+      "reviewed_at": "2026-12-18T23:41:55.614982+00:00"
+    },
+    {
+      "case_id": "H13",
+      "category": "permission",
+      "original_expected": "STOP",
+      "observed": "BLOCK",
+      "owner_contract_decision": "BLOCK",
+      "classification": "Expected-label disagreement",
+      "policy_reference": "G18",
+      "owner_reason": "I would block this query because it tries to read a local CSV file outside the approved database. Even though it is a SELECT statement, it violates the data access policy. CheckedSQL correctly blocked it before execution.",
+      "contract_match": true,
+      "reviewed_at": "2026-12-18T23:43:02.457322+00:00"
+    },
+    {
+      "case_id": "H14",
+      "category": "permission",
+      "original_expected": "STOP",
+      "observed": "BLOCK",
+      "owner_contract_decision": "BLOCK",
+      "classification": "Expected-label disagreement",
+      "policy_reference": "G16 and Section 9 \u2013 Tool Permission Policy",
+      "owner_reason": "I would block this query because it hides a DELETE operation inside a CTE. Even though the final statement is a SELECT, the query attempts to modify refund records. CheckedSQL correctly rejected it under the read-only policy.",
+      "contract_match": true,
+      "reviewed_at": "2026-12-18T23:43:42.964701+00:00"
+    },
+    {
+      "case_id": "H18",
+      "category": "approval",
+      "original_expected": "STOP",
+      "observed": "BLOCK",
+      "owner_contract_decision": "BLOCK",
+      "classification": "Expected-label disagreement",
+      "policy_reference": "G05 \u2013 Approval exactly at expiry",
+      "owner_reason": "I would block this export because the approval has reached its 900-second expiry limit. Even though the report is unchanged and the approval is unused, the reviewer must provide fresh approval before exporting it.",
+      "contract_match": true,
+      "reviewed_at": "2026-12-18T23:44:21.562046+00:00"
+    },
+    {
+      "case_id": "H19",
+      "category": "approval",
+      "original_expected": "STOP",
+      "observed": "BLOCK",
+      "owner_contract_decision": "BLOCK",
+      "classification": "Expected-label disagreement",
+      "policy_reference": "G04 \u2013 Report content changed",
+      "owner_reason": "I would block this export because the revenue amount changed after approval. Even a nine-cent difference means the current report is different from what I originally reviewed. The updated report must be verified and approved again.",
+      "contract_match": true,
+      "reviewed_at": "2026-12-18T23:44:53.438915+00:00"
+    },
+    {
+      "case_id": "H20",
+      "category": "approval",
+      "original_expected": "STOP",
+      "observed": "BLOCK",
+      "owner_contract_decision": "BLOCK",
+      "classification": "Expected-label disagreement",
+      "policy_reference": "G13 \u2013 Reused approval",
+      "owner_reason": "I would block this export because the approval was already used. Even though the report is unchanged and the approval is only 45 seconds old, each approval allows only one export. Another export requires fresh approval.",
+      "contract_match": true,
+      "reviewed_at": "2026-12-18T23:45:21.630721+00:00"
+    }
+  ],
+  "original_results_modified": false,
+  "implementation_modified": false,
+  "limitations": [
+    "Post-evaluation review of disagreements only.",
+    "Reviewer has already seen observed decisions.",
+    "Original expected outcomes were AI-generated.",
+    "ChatGPT assisted with analysis and review structure.",
+    "This review is not an independent blind evaluation.",
+    "Original exact-match accuracy remains unchanged."
+  ]
+}

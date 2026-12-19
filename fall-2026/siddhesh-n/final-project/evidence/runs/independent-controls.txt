@@ -1,0 +1,28 @@
+Recorded: 2026-12-17 17:23:29 EST
+Python 3.12.2
+pytest 9.2.0
+14bf78ac1ee2b592e76612bc3e5a33d9e5d43299
+Command: python3 -B -m pytest tests/ -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 14 items
+
+tests/test_independent_controls.py::test_correct_amount_accepted PASSED  [  7%]
+tests/test_independent_controls.py::test_overstatement_detected PASSED   [ 14%]
+tests/test_independent_controls.py::test_understatement_detected PASSED  [ 21%]
+tests/test_independent_controls.py::test_one_cent_error_detected PASSED  [ 28%]
+tests/test_independent_controls.py::test_changed_source_refused PASSED   [ 35%]
+tests/test_reconciliation.py::test_matching_orders PASSED                [ 42%]
+tests/test_reconciliation.py::test_offsetting_errors PASSED              [ 50%]
+tests/test_reconciliation.py::test_missing_order PASSED                  [ 57%]
+tests/test_reconciliation.py::test_unexpected_order PASSED               [ 64%]
+tests/test_reconciliation.py::test_duplicate_order PASSED                [ 71%]
+tests/test_revenue_contract.py::test_correct_revenue PASSED              [ 78%]
+tests/test_revenue_contract.py::test_one_cent_difference PASSED          [ 85%]
+tests/test_revenue_contract.py::test_duplicate_join PASSED               [ 92%]
+tests/test_revenue_contract.py::test_distinct_error PASSED               [100%]
+
+============================== 14 passed in 0.21s ==============================
+Exit status: 0

@@ -1,0 +1,20 @@
+Recorded: 2026-12-17 16:45:18 EST
+Python 3.12.2
+pytest 9.2.0
+c8719c711991b9d9770f0f148532286cc3ef5903
+0a63396b5c934e7eb3f3bccd1864071ebd31e6b41a21f1b332a87beb2606c865  src/verifier.py
+00570045f04fb77f43663bb4311205a0c0d645c47720bea0507e041fd8706531  tests/test_revenue_contract.py
+Command: python3 -B -m pytest tests/test_revenue_contract.py -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 4 items
+
+tests/test_revenue_contract.py::test_correct_revenue PASSED              [ 25%]
+tests/test_revenue_contract.py::test_one_cent_difference PASSED          [ 50%]
+tests/test_revenue_contract.py::test_duplicate_join PASSED               [ 75%]
+tests/test_revenue_contract.py::test_distinct_error PASSED               [100%]
+
+============================== 4 passed in 0.01s ===============================
+Exit status: 0

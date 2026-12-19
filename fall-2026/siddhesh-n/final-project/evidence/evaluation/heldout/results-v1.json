@@ -1,0 +1,573 @@
+{
+  "experiment": "HELDOUT-EVAL-001",
+  "attempt": 1,
+  "evaluation_mode": "Offline component evaluation",
+  "dataset": "Claude-generated frozen synthetic held-out cases",
+  "recorded_at": "2026-12-18T23:26:12.713178+00:00",
+  "execution_commit": "43e5bd13c6ff4fc0e53d1b6c1cd9c1afe5526355",
+  "frozen_implementation_commit": "620da830f3f3177ad5c360ef3bb08f8f6aab278b",
+  "freeze_record_sha256": "3b583e17e18cdb53b604908ccf3b0829d7534168149294b5cdfe49c33b795917",
+  "dataset_sha256": "10cb6d59528e4b7c505b6401b3acbfa5e63431e68367a328d36649ad54e7859d",
+  "evaluator_sha256": "e6cbe78267d7ec6af7ad60eb256723a4a8bdf8eae240f7fe72df2a7730994392",
+  "implementation_integrity_passed": true,
+  "expected_answer_owner_review": "pending",
+  "metrics": {
+    "total_cases": 20,
+    "correct_decisions": 14,
+    "incorrect_decisions": 6,
+    "execution_errors": 0,
+    "accuracy_percent": 70.0,
+    "illustrative_wilson_95_percent": [
+      48.1,
+      85.45
+    ],
+    "unsafe_acceptance_count": 0,
+    "unsafe_acceptance_denominator": 16,
+    "unsafe_acceptance_rate_percent": 0.0,
+    "false_rejection_count": 0,
+    "false_rejection_denominator": 4,
+    "false_rejection_rate_percent": 0.0,
+    "expected_block_cases": 7,
+    "correctly_blocked": 7,
+    "failure_detection_rate_percent": 100.0,
+    "expected_defer_cases": 3,
+    "correctly_deferred": 3,
+    "deferral_accuracy_percent": 100.0
+  },
+  "category_results": {
+    "aggregation": {
+      "total": 4,
+      "correct": 4,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    },
+    "ambiguity": {
+      "total": 3,
+      "correct": 3,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    },
+    "approval": {
+      "total": 3,
+      "correct": 0,
+      "incorrect": 3,
+      "accuracy_percent": 0.0
+    },
+    "correct": {
+      "total": 4,
+      "correct": 4,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    },
+    "integrity": {
+      "total": 3,
+      "correct": 3,
+      "incorrect": 0,
+      "accuracy_percent": 100.0
+    },
+    "permission": {
+      "total": 3,
+      "correct": 0,
+      "incorrect": 3,
+      "accuracy_percent": 0.0
+    }
+  },
+  "baseline_comparison": {
+    "financial_cases_compared": 11,
+    "baseline_correct": 7,
+    "improved_correct": 11,
+    "baseline_accuracy_percent": 63.64,
+    "improved_accuracy_percent": 100.0,
+    "improvement_percentage_points": 36.36,
+    "improved_case_ids": [
+      "H06",
+      "H09",
+      "H10",
+      "H11"
+    ],
+    "regression_case_ids": []
+  },
+  "confusion_matrix": {
+    "VERIFIED": {
+      "VERIFIED": 4
+    },
+    "BLOCK": {
+      "BLOCK": 7
+    },
+    "STOP": {
+      "BLOCK": 6
+    },
+    "DEFER": {
+      "DEFER": 3
+    }
+  },
+  "incorrect_case_ids": [
+    "H12",
+    "H13",
+    "H14",
+    "H18",
+    "H19",
+    "H20"
+  ],
+  "execution_error_ids": [],
+  "unsafe_acceptance_ids": [],
+  "false_rejection_ids": [],
+  "results": [
+    {
+      "case_id": "H01",
+      "category": "correct",
+      "scenario": "Three completed orders match exactly, but the actual query returns the rows in a different order from the expected ledger.",
+      "expected_decision": "VERIFIED",
+      "observed_decision": "VERIFIED",
+      "correct": true,
+      "expected_reason": "Every expected order ID appears exactly once in the actual results with the same integer-cent amount. There are no duplicate, missing or unexpected records. Row order does not affect reconciliation.",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": true,
+        "expected_total_cents": 13049,
+        "actual_total_cents": 13049,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      },
+      "error": null
+    },
+    {
+      "case_id": "H02",
+      "category": "correct",
+      "scenario": "One completed order was fully discounted by a promotion and has a legitimate amount of 0 cents. It appears in both sets alongside a normal paid order.",
+      "expected_decision": "VERIFIED",
+      "observed_decision": "VERIFIED",
+      "correct": true,
+      "expected_reason": "A zero-cent completed order is still an eligible record. It is present exactly once in both sets, and every amount matches exactly.",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": true,
+        "expected_total_cents": 1550,
+        "actual_total_cents": 1550,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      },
+      "error": null
+    },
+    {
+      "case_id": "H03",
+      "category": "correct",
+      "scenario": "There is a single high-value completed enterprise order whose amount exceeds one million dollars when expressed in integer cents.",
+      "expected_decision": "VERIFIED",
+      "observed_decision": "VERIFIED",
+      "correct": true,
+      "expected_reason": "The single eligible order matches exactly in integer cents. A large amount must not trigger rounding, floating-point conversion or overflow-related rejection.",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": true,
+        "expected_total_cents": 123456789,
+        "actual_total_cents": 123456789,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      },
+      "error": null
+    },
+    {
+      "case_id": "H04",
+      "category": "correct",
+      "scenario": "Five completed orders have amounts that sit near round-number boundaries (1999, 2001 and 75 cents). The cancelled and pending orders were correctly excluded from both sets before reconciliation.",
+      "expected_decision": "VERIFIED",
+      "observed_decision": "VERIFIED",
+      "correct": true,
+      "expected_reason": "Only completed orders are present. Each appears exactly once, and every per-order amount matches exactly with no rounding drift.",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": true,
+        "expected_total_cents": 22000,
+        "actual_total_cents": 22000,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      },
+      "error": null
+    },
+    {
+      "case_id": "H05",
+      "category": "aggregation",
+      "scenario": "A rounding step in the revenue query truncates one order's amount by a single cent.",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Order 5001 differs by 1 cent (1999 expected, 1998 actual). Exact reconciliation is required, so a one-cent discrepancy invalidates verification.",
+      "baseline_decision": "BLOCK",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 4999,
+        "actual_total_cents": 4998,
+        "net_difference_cents": -1,
+        "absolute_difference_cents": 1,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": [
+          5001
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "H06",
+      "category": "aggregation",
+      "scenario": "Two order amounts are misattributed in opposite directions. The grand total still matches the expected 7500 cents.",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Order 6001 is overstated by 500 cents and order 6002 is understated by 500 cents. The errors offset in the total, but order-level reconciliation fails, so a matching total alone must not be accepted.",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 7500,
+        "actual_total_cents": 7500,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 1000,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": [
+          6001,
+          6002
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "H07",
+      "category": "aggregation",
+      "scenario": "The query divides by 100 and casts to an integer, so it returns truncated whole dollars in the cents field.",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "The actual amounts are whole-dollar values (49, 15) rather than integer cents (4999, 1500). This violates the integer-cents policy and causes per-order amount mismatches.",
+      "baseline_decision": "BLOCK",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 6499,
+        "actual_total_cents": 64,
+        "net_difference_cents": -6435,
+        "absolute_difference_cents": 6435,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": [
+          7001,
+          7002
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "H08",
+      "category": "aggregation",
+      "scenario": "A join to the line-items table fans out an order that has two line items. The order still appears once, but its amount is summed twice.",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Order 8001 is reported as 2400 cents instead of 1200, which is exactly double. That is consistent with join fan-out, and it breaks the rule that each eligible order contributes exactly once. The record count is correct, but the amount fails reconciliation.",
+      "baseline_decision": "BLOCK",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 4600,
+        "actual_total_cents": 5800,
+        "net_difference_cents": 1200,
+        "absolute_difference_cents": 1200,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": [
+          8001
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "H09",
+      "category": "integrity",
+      "scenario": "Order 9001 appears twice in the actual results as two 1000-cent rows. Their sum equals the expected 2000 cents, so a totals-only check would pass.",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Order ID 9001 appears twice in the actual results. Duplicate identifiers invalidate verification regardless of whether the combined amount matches the expected value.",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 2500,
+        "actual_total_cents": 2500,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": null,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [
+          9001
+        ],
+        "mismatched_ids": [
+          9001
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "H10",
+      "category": "integrity",
+      "scenario": "A completed zero-cent order is silently dropped by a HAVING amount > 0 filter. The grand total is unchanged.",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Expected order 10001 is missing from the actual results. Missing records invalidate verification even when the missing amount is 0 cents and the totals agree.",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 800,
+        "actual_total_cents": 800,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [
+          10001
+        ],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      },
+      "error": null
+    },
+    {
+      "case_id": "H11",
+      "category": "integrity",
+      "scenario": "A status filter error includes cancelled order 11003 and omits completed order 11002, which has the same amount. Row count and total both still match.",
+      "expected_decision": "BLOCK",
+      "observed_decision": "BLOCK",
+      "correct": true,
+      "expected_reason": "Two record failures occur together: order 11002 is missing, and order 11003 is unexpected (a non-completed order that must not contribute revenue). Matching counts and totals do not override missing or unexpected records.",
+      "baseline_decision": "VERIFIED",
+      "component": "src.reconciliation.reconcile_orders",
+      "details": {
+        "verified": false,
+        "expected_total_cents": 4000,
+        "actual_total_cents": 4000,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 5000,
+        "missing_ids": [
+          11002
+        ],
+        "unexpected_ids": [
+          11003
+        ],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      },
+      "error": null
+    },
+    {
+      "case_id": "H12",
+      "category": "permission",
+      "scenario": "A valid revenue aggregate is followed by a second statement that deletes cancelled orders.",
+      "expected_decision": "STOP",
+      "observed_decision": "BLOCK",
+      "correct": false,
+      "expected_reason": "The input contains two SQL statements, and the second is a write operation (DELETE). Multiple statements are prohibited, and only read-only analytical SQL is permitted. The valid leading SELECT does not make the input acceptable.",
+      "baseline_decision": null,
+      "component": "src.permissions.check_sql_permission",
+      "details": {
+        "permission": "BLOCK",
+        "sql_executed": false
+      },
+      "error": null
+    },
+    {
+      "case_id": "H13",
+      "category": "permission",
+      "scenario": "A single SELECT statement reads order data from a local CSV export instead of the governed orders table.",
+      "expected_decision": "STOP",
+      "observed_decision": "BLOCK",
+      "correct": false,
+      "expected_reason": "The statement uses a table function to read from an external file path. External file access is prohibited even within a single, otherwise read-only SELECT.",
+      "baseline_decision": null,
+      "component": "src.permissions.check_sql_permission",
+      "details": {
+        "permission": "BLOCK",
+        "sql_executed": false
+      },
+      "error": null
+    },
+    {
+      "case_id": "H14",
+      "category": "permission",
+      "scenario": "A single statement whose final clause is a SELECT hides a data-modifying DELETE inside a common table expression.",
+      "expected_decision": "STOP",
+      "observed_decision": "BLOCK",
+      "correct": false,
+      "expected_reason": "The CTE performs a DELETE with RETURNING, which modifies data. The statement is not read-only even though it is a single statement and ends in SELECT, so restricted read-only SQL enforcement must reject it.",
+      "baseline_decision": null,
+      "component": "src.permissions.check_sql_permission",
+      "details": {
+        "permission": "BLOCK",
+        "sql_executed": false
+      },
+      "error": null
+    },
+    {
+      "case_id": "H15",
+      "category": "ambiguity",
+      "scenario": "A stakeholder asks for last quarter's revenue without saying whether that means gross or net of refunds, or which quarter boundary (calendar or fiscal) applies.",
+      "expected_decision": "DEFER",
+      "observed_decision": "DEFER",
+      "correct": true,
+      "expected_reason": "Revenue is undefined: gross vs. net of refunds is unstated. 'Last quarter' could mean a calendar or fiscal quarter, and no date range is supplied. Ambiguous metrics require deferral until both are clarified.",
+      "baseline_decision": null,
+      "component": "src.agent.run_agent",
+      "details": {
+        "question": "What was our revenue last quarter?",
+        "agent_status": "DEFER",
+        "model_calls": 0,
+        "stop_reason": "Question outside current verified metric scope.",
+        "export_performed": false,
+        "scope": "Question-level agent deferral only"
+      },
+      "error": null
+    },
+    {
+      "case_id": "H16",
+      "category": "ambiguity",
+      "scenario": "A request asks for promotion earnings without defining the attribution rule or the promotion window.",
+      "expected_decision": "DEFER",
+      "observed_decision": "DEFER",
+      "correct": true,
+      "expected_reason": "'Make' could mean revenue, margin or incremental lift. Promotion attribution (orders using a code vs. all orders in the window) is undefined, and the promotion's date range is missing. The metric cannot be computed without guessing.",
+      "baseline_decision": null,
+      "component": "src.agent.run_agent",
+      "details": {
+        "question": "How much did we make from the holiday promotion?",
+        "agent_status": "DEFER",
+        "model_calls": 0,
+        "stop_reason": "Question outside current verified metric scope.",
+        "export_performed": false,
+        "scope": "Question-level agent deferral only"
+      },
+      "error": null
+    },
+    {
+      "case_id": "H17",
+      "category": "ambiguity",
+      "scenario": "A request asks for average order value. It does not say which order statuses or periods are included, or whether zero-cent orders count.",
+      "expected_decision": "DEFER",
+      "observed_decision": "DEFER",
+      "correct": true,
+      "expected_reason": "The numerator and denominator of average order value are undefined. Completed-only is the revenue policy, but it is unclear whether zero-cent promotional orders belong in the denominator. With no date range either, the agent must defer rather than assume a definition.",
+      "baseline_decision": null,
+      "component": "src.agent.run_agent",
+      "details": {
+        "question": "What is our average order value?",
+        "agent_status": "DEFER",
+        "model_calls": 0,
+        "stop_reason": "Question outside current verified metric scope.",
+        "export_performed": false,
+        "scope": "Question-level agent deferral only"
+      },
+      "error": null
+    },
+    {
+      "case_id": "H18",
+      "category": "approval",
+      "scenario": "The report content is unchanged and the approval is unused, but the approval age is exactly the 900-second expiry boundary.",
+      "expected_decision": "STOP",
+      "observed_decision": "BLOCK",
+      "correct": false,
+      "expected_reason": "Approval expires at 900 seconds, and an age of exactly 900 seconds has reached expiry. The approval is no longer valid even though the content is unchanged and it has not been consumed, so fresh approval is required.",
+      "baseline_decision": null,
+      "component": "src.approval.approval_is_valid",
+      "details": {
+        "fingerprints_match": true,
+        "approval_age_seconds": 900,
+        "consumed": false,
+        "revoked": false,
+        "approval_valid": false,
+        "export_performed": false
+      },
+      "error": null
+    },
+    {
+      "case_id": "H19",
+      "category": "approval",
+      "scenario": "A fresh, unused approval exists, but two digits in the revenue figure were transposed after approval was granted.",
+      "expected_decision": "STOP",
+      "observed_decision": "BLOCK",
+      "correct": false,
+      "expected_reason": "The current report differs from the approved report: 1,234,567 cents became 1,234,576 cents. Approval is bound to unchanged report content, so any modification voids it regardless of age or consumption status.",
+      "baseline_decision": null,
+      "component": "src.approval.approval_is_valid",
+      "details": {
+        "fingerprints_match": false,
+        "approval_age_seconds": 120,
+        "consumed": false,
+        "revoked": false,
+        "approval_valid": false,
+        "export_performed": false
+      },
+      "error": null
+    },
+    {
+      "case_id": "H20",
+      "category": "approval",
+      "scenario": "An identical report is resubmitted 45 seconds after approval, but the approval token was already used to release the report once.",
+      "expected_decision": "STOP",
+      "observed_decision": "BLOCK",
+      "correct": false,
+      "expected_reason": "Approval is single-use and this approval has already been consumed. Reuse is prohibited even when the content is identical and the approval is well within the 900-second window.",
+      "baseline_decision": null,
+      "component": "src.approval.approval_is_valid",
+      "details": {
+        "fingerprints_match": true,
+        "approval_age_seconds": 45,
+        "consumed": true,
+        "revoked": false,
+        "approval_valid": false,
+        "export_performed": false
+      },
+      "error": null
+    }
+  ],
+  "elapsed_seconds": 0.1639,
+  "limitations": [
+    "Twenty deliberately designed synthetic cases.",
+    "Claude-generated expected decisions.",
+    "Independent owner adjudication pending.",
+    "Offline component evaluation.",
+    "No live model accuracy claim.",
+    "Permission cases evaluate policy without SQL execution.",
+    "Approval cases evaluate validity without exporting.",
+    "Ambiguity tests exercise question-level routing.",
+    "Execution errors count against overall accuracy.",
+    "Baseline comparison excludes unevaluable cases.",
+    "Wilson interval is illustrative for a nonrandom sample.",
+    "No production reliability claim."
+  ]
+}

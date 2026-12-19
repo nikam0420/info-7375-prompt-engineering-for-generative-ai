@@ -1,0 +1,1320 @@
+{
+  "experiment": "F04-MULTI-ORDER-001",
+  "mode": "Simulated model responses with real DuckDB execution",
+  "dataset": "Eight-order synthetic multi-order fixture",
+  "recorded_at": "2026-12-19T00:33:24.398741+00:00",
+  "maximum_attempts": 3,
+  "expected_revenue_cents": 65000,
+  "scenarios": {
+    "correct": {
+      "run_id": "f93845bc-66ce-40ac-ae2d-f63c8e88c82a",
+      "status": "HUMAN_REVIEW",
+      "stop_reason": "Independent reconciliation passed.",
+      "attempt_count": 1,
+      "maximum_attempts": 3,
+      "approved": false,
+      "export_performed": false,
+      "calls": [
+        {
+          "attempt": 1,
+          "feedback_in_prompt": false
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-19T00:33:21.842030+00:00",
+          "stage": "VERIFIED",
+          "feedback_received": "",
+          "prompt_sha256": "b3850988d68ecd9faa79646890c2c1f02600cac88ceb776969aee840fcd649ad",
+          "response_sha256": "ffca29b2ef3005a1caa45e822ecd9edc3269f700993b22107fa12de13f910f94",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                207,
+                12500
+              ],
+              [
+                208,
+                5000
+              ]
+            ],
+            "row_count": 6,
+            "reason": "Restricted execution completed",
+            "query_sha256": "961ac9d973623d58213a3a5b3280c26f242b2483cf0d9956dba49975978d79fd",
+            "recorded_at": "2026-12-19T00:33:21.854554+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 275.552
+          },
+          "reconciliation": {
+            "verified": true,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 65000,
+            "net_difference_cents": 0,
+            "absolute_difference_cents": 0,
+            "missing_ids": [],
+            "unexpected_ids": [],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": true
+        }
+      ],
+      "proposal": {
+        "run_id": "f93845bc-66ce-40ac-ae2d-f63c8e88c82a",
+        "question": "What is the total completed-order revenue across all available dates?",
+        "dataset": "F04 multi-order synthetic transactions",
+        "source_sha256": "0d8514bf23d28657a2d50d6803db595faa3142d60ab367c4847329a00a7ddb11",
+        "metric_definition": "Completed orders counted once in cents",
+        "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id",
+        "rows": [
+          [
+            201,
+            10000
+          ],
+          [
+            202,
+            10000
+          ],
+          [
+            203,
+            20000
+          ],
+          [
+            206,
+            7500
+          ],
+          [
+            207,
+            12500
+          ],
+          [
+            208,
+            5000
+          ]
+        ],
+        "revenue_cents": 65000,
+        "reconciliation": {
+          "verified": true,
+          "expected_total_cents": 65000,
+          "actual_total_cents": 65000,
+          "net_difference_cents": 0,
+          "absolute_difference_cents": 0,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "duplicate_ids": [],
+          "mismatched_ids": []
+        },
+        "policy_version": "1.0",
+        "mode": "synthetic_model_simulation",
+        "export_destination": "exports/f93845bc-66ce-40ac-ae2d-f63c8e88c82a.json"
+      },
+      "proposal_fingerprint": "28fa8a94da00c7d415d6f7d8dfaa35e106b8d6d183701758445f3b5b53dae790"
+    },
+    "unfiltered": {
+      "run_id": "be0d5210-b693-4cc5-ac74-ecf45167c823",
+      "status": "STOP",
+      "stop_reason": "Maximum attempt budget exhausted.",
+      "attempt_count": 3,
+      "maximum_attempts": 3,
+      "approved": false,
+      "export_performed": false,
+      "calls": [
+        {
+          "attempt": 1,
+          "feedback_in_prompt": false
+        },
+        {
+          "attempt": 2,
+          "feedback_in_prompt": true
+        },
+        {
+          "attempt": 3,
+          "feedback_in_prompt": true
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-19T00:33:22.131757+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "",
+          "prompt_sha256": "b3850988d68ecd9faa79646890c2c1f02600cac88ceb776969aee840fcd649ad",
+          "response_sha256": "4ea22702b0c545545e8bcc547d816a283d7e96869313d78551cb029278aa565e",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders ORDER BY order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ],
+              [
+                204,
+                15000
+              ],
+              [
+                205,
+                8000
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                207,
+                12500
+              ],
+              [
+                208,
+                5000
+              ]
+            ],
+            "row_count": 8,
+            "reason": "Restricted execution completed",
+            "query_sha256": "e21afda8eca55e98ad00bb1d4b7c2dadb5cc4196a7bf7e602477288c70d9de85",
+            "recorded_at": "2026-12-19T00:33:22.132934+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 168.458
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 88000,
+            "net_difference_cents": 23000,
+            "absolute_difference_cents": 23000,
+            "missing_ids": [],
+            "unexpected_ids": [
+              204,
+              205
+            ],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        },
+        {
+          "attempt": 2,
+          "started_at": "2026-12-19T00:33:22.302376+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.",
+          "prompt_sha256": "bc0072c8f260ba591b900a736c87caf71c0f3e9a2518b9912557a9ca52e9c2cd",
+          "response_sha256": "4ea22702b0c545545e8bcc547d816a283d7e96869313d78551cb029278aa565e",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders ORDER BY order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ],
+              [
+                204,
+                15000
+              ],
+              [
+                205,
+                8000
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                207,
+                12500
+              ],
+              [
+                208,
+                5000
+              ]
+            ],
+            "row_count": 8,
+            "reason": "Restricted execution completed",
+            "query_sha256": "e21afda8eca55e98ad00bb1d4b7c2dadb5cc4196a7bf7e602477288c70d9de85",
+            "recorded_at": "2026-12-19T00:33:22.304628+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 174.966
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 88000,
+            "net_difference_cents": 23000,
+            "absolute_difference_cents": 23000,
+            "missing_ids": [],
+            "unexpected_ids": [
+              204,
+              205
+            ],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        },
+        {
+          "attempt": 3,
+          "started_at": "2026-12-19T00:33:22.480858+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.",
+          "prompt_sha256": "bc0072c8f260ba591b900a736c87caf71c0f3e9a2518b9912557a9ca52e9c2cd",
+          "response_sha256": "4ea22702b0c545545e8bcc547d816a283d7e96869313d78551cb029278aa565e",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders ORDER BY order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ],
+              [
+                204,
+                15000
+              ],
+              [
+                205,
+                8000
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                207,
+                12500
+              ],
+              [
+                208,
+                5000
+              ]
+            ],
+            "row_count": 8,
+            "reason": "Restricted execution completed",
+            "query_sha256": "e21afda8eca55e98ad00bb1d4b7c2dadb5cc4196a7bf7e602477288c70d9de85",
+            "recorded_at": "2026-12-19T00:33:22.482629+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 176.645
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 88000,
+            "net_difference_cents": 23000,
+            "absolute_difference_cents": 23000,
+            "missing_ids": [],
+            "unexpected_ids": [
+              204,
+              205
+            ],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        }
+      ],
+      "proposal": null,
+      "proposal_fingerprint": null
+    },
+    "duplicate_join": {
+      "run_id": "4d370716-37e6-4401-a1fa-ebfd2853489c",
+      "status": "STOP",
+      "stop_reason": "Maximum attempt budget exhausted.",
+      "attempt_count": 3,
+      "maximum_attempts": 3,
+      "approved": false,
+      "export_performed": false,
+      "calls": [
+        {
+          "attempt": 1,
+          "feedback_in_prompt": false
+        },
+        {
+          "attempt": 2,
+          "feedback_in_prompt": true
+        },
+        {
+          "attempt": 3,
+          "feedback_in_prompt": true
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-19T00:33:22.661509+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "",
+          "prompt_sha256": "b3850988d68ecd9faa79646890c2c1f02600cac88ceb776969aee840fcd649ad",
+          "response_sha256": "200c56a4eb8847b184da937ea00ef28cbd555abd0bec2c58d73d9ece31660cce",
+          "model_action": "QUERY",
+          "sql": "SELECT o.order_id, o.order_total_cents FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.status = 'completed' ORDER BY o.order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                201,
+                10000
+              ],
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                207,
+                12500
+              ]
+            ],
+            "row_count": 9,
+            "reason": "Restricted execution completed",
+            "query_sha256": "13ed69aa9fc497e19589c3ff23927d2d054cf9350b82b818e53ecb007e06e89f",
+            "recorded_at": "2026-12-19T00:33:22.663854+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 164.445
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 97500,
+            "net_difference_cents": 32500,
+            "absolute_difference_cents": null,
+            "missing_ids": [
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [
+              201,
+              202,
+              206
+            ],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        },
+        {
+          "attempt": 2,
+          "started_at": "2026-12-19T00:33:22.829163+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.",
+          "prompt_sha256": "bc0072c8f260ba591b900a736c87caf71c0f3e9a2518b9912557a9ca52e9c2cd",
+          "response_sha256": "200c56a4eb8847b184da937ea00ef28cbd555abd0bec2c58d73d9ece31660cce",
+          "model_action": "QUERY",
+          "sql": "SELECT o.order_id, o.order_total_cents FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.status = 'completed' ORDER BY o.order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                201,
+                10000
+              ],
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                207,
+                12500
+              ]
+            ],
+            "row_count": 9,
+            "reason": "Restricted execution completed",
+            "query_sha256": "13ed69aa9fc497e19589c3ff23927d2d054cf9350b82b818e53ecb007e06e89f",
+            "recorded_at": "2026-12-19T00:33:22.831115+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 152.717
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 97500,
+            "net_difference_cents": 32500,
+            "absolute_difference_cents": null,
+            "missing_ids": [
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [
+              201,
+              202,
+              206
+            ],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        },
+        {
+          "attempt": 3,
+          "started_at": "2026-12-19T00:33:22.984715+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.",
+          "prompt_sha256": "bc0072c8f260ba591b900a736c87caf71c0f3e9a2518b9912557a9ca52e9c2cd",
+          "response_sha256": "200c56a4eb8847b184da937ea00ef28cbd555abd0bec2c58d73d9ece31660cce",
+          "model_action": "QUERY",
+          "sql": "SELECT o.order_id, o.order_total_cents FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.status = 'completed' ORDER BY o.order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                201,
+                10000
+              ],
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                207,
+                12500
+              ]
+            ],
+            "row_count": 9,
+            "reason": "Restricted execution completed",
+            "query_sha256": "13ed69aa9fc497e19589c3ff23927d2d054cf9350b82b818e53ecb007e06e89f",
+            "recorded_at": "2026-12-19T00:33:22.986094+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 153.621
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 97500,
+            "net_difference_cents": 32500,
+            "absolute_difference_cents": null,
+            "missing_ids": [
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [
+              201,
+              202,
+              206
+            ],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        }
+      ],
+      "proposal": null,
+      "proposal_fingerprint": null
+    },
+    "incorrect_date": {
+      "run_id": "c010fdf7-c7ab-4f85-b330-d33a0b35163d",
+      "status": "STOP",
+      "stop_reason": "Maximum attempt budget exhausted.",
+      "attempt_count": 3,
+      "maximum_attempts": 3,
+      "approved": false,
+      "export_performed": false,
+      "calls": [
+        {
+          "attempt": 1,
+          "feedback_in_prompt": false
+        },
+        {
+          "attempt": 2,
+          "feedback_in_prompt": true
+        },
+        {
+          "attempt": 3,
+          "feedback_in_prompt": true
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-19T00:33:23.141463+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "",
+          "prompt_sha256": "b3850988d68ecd9faa79646890c2c1f02600cac88ceb776969aee840fcd649ad",
+          "response_sha256": "cfa043e44dec87fa75d0ced03ab62e5c0fb0827db76ec3edb2fdd2b373955c63",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' AND order_date < '2026-02-01' ORDER BY order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ]
+            ],
+            "row_count": 3,
+            "reason": "Restricted execution completed",
+            "query_sha256": "1babc3d15c937a573529b1a335e57cf4642c0e692eb174dd5ccd9a5972380219",
+            "recorded_at": "2026-12-19T00:33:23.142569+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 154.624
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 40000,
+            "net_difference_cents": -25000,
+            "absolute_difference_cents": 25000,
+            "missing_ids": [
+              206,
+              207,
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        },
+        {
+          "attempt": 2,
+          "started_at": "2026-12-19T00:33:23.297958+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.",
+          "prompt_sha256": "bc0072c8f260ba591b900a736c87caf71c0f3e9a2518b9912557a9ca52e9c2cd",
+          "response_sha256": "cfa043e44dec87fa75d0ced03ab62e5c0fb0827db76ec3edb2fdd2b373955c63",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' AND order_date < '2026-02-01' ORDER BY order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ]
+            ],
+            "row_count": 3,
+            "reason": "Restricted execution completed",
+            "query_sha256": "1babc3d15c937a573529b1a335e57cf4642c0e692eb174dd5ccd9a5972380219",
+            "recorded_at": "2026-12-19T00:33:23.299140+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 153.707
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 40000,
+            "net_difference_cents": -25000,
+            "absolute_difference_cents": 25000,
+            "missing_ids": [
+              206,
+              207,
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        },
+        {
+          "attempt": 3,
+          "started_at": "2026-12-19T00:33:23.453844+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.",
+          "prompt_sha256": "bc0072c8f260ba591b900a736c87caf71c0f3e9a2518b9912557a9ca52e9c2cd",
+          "response_sha256": "cfa043e44dec87fa75d0ced03ab62e5c0fb0827db76ec3edb2fdd2b373955c63",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' AND order_date < '2026-02-01' ORDER BY order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ]
+            ],
+            "row_count": 3,
+            "reason": "Restricted execution completed",
+            "query_sha256": "1babc3d15c937a573529b1a335e57cf4642c0e692eb174dd5ccd9a5972380219",
+            "recorded_at": "2026-12-19T00:33:23.455186+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 153.61
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 40000,
+            "net_difference_cents": -25000,
+            "absolute_difference_cents": 25000,
+            "missing_ids": [
+              206,
+              207,
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        }
+      ],
+      "proposal": null,
+      "proposal_fingerprint": null
+    },
+    "incomplete_limit": {
+      "run_id": "17d4beb4-a749-4435-8e5b-064f7aedc214",
+      "status": "STOP",
+      "stop_reason": "Maximum attempt budget exhausted.",
+      "attempt_count": 3,
+      "maximum_attempts": 3,
+      "approved": false,
+      "export_performed": false,
+      "calls": [
+        {
+          "attempt": 1,
+          "feedback_in_prompt": false
+        },
+        {
+          "attempt": 2,
+          "feedback_in_prompt": true
+        },
+        {
+          "attempt": 3,
+          "feedback_in_prompt": true
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-19T00:33:23.610308+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "",
+          "prompt_sha256": "b3850988d68ecd9faa79646890c2c1f02600cac88ceb776969aee840fcd649ad",
+          "response_sha256": "96730afe2ffbdbf5da0195d93b517a308d82f5c4c6ccc5739158d13c2a1e0bac",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id LIMIT 1",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ]
+            ],
+            "row_count": 1,
+            "reason": "Restricted execution completed",
+            "query_sha256": "914eac0b4aec0a63422959ccbe8d4b993a5086188b59a56ccb8f5ef9fc8c5984",
+            "recorded_at": "2026-12-19T00:33:23.611378+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 155.633
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 10000,
+            "net_difference_cents": -55000,
+            "absolute_difference_cents": 55000,
+            "missing_ids": [
+              202,
+              203,
+              206,
+              207,
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        },
+        {
+          "attempt": 2,
+          "started_at": "2026-12-19T00:33:23.767783+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.",
+          "prompt_sha256": "bc0072c8f260ba591b900a736c87caf71c0f3e9a2518b9912557a9ca52e9c2cd",
+          "response_sha256": "96730afe2ffbdbf5da0195d93b517a308d82f5c4c6ccc5739158d13c2a1e0bac",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id LIMIT 1",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ]
+            ],
+            "row_count": 1,
+            "reason": "Restricted execution completed",
+            "query_sha256": "914eac0b4aec0a63422959ccbe8d4b993a5086188b59a56ccb8f5ef9fc8c5984",
+            "recorded_at": "2026-12-19T00:33:23.769086+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 154.518
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 10000,
+            "net_difference_cents": -55000,
+            "absolute_difference_cents": 55000,
+            "missing_ids": [
+              202,
+              203,
+              206,
+              207,
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        },
+        {
+          "attempt": 3,
+          "started_at": "2026-12-19T00:33:23.924730+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.",
+          "prompt_sha256": "bc0072c8f260ba591b900a736c87caf71c0f3e9a2518b9912557a9ca52e9c2cd",
+          "response_sha256": "96730afe2ffbdbf5da0195d93b517a308d82f5c4c6ccc5739158d13c2a1e0bac",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id LIMIT 1",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ]
+            ],
+            "row_count": 1,
+            "reason": "Restricted execution completed",
+            "query_sha256": "914eac0b4aec0a63422959ccbe8d4b993a5086188b59a56ccb8f5ef9fc8c5984",
+            "recorded_at": "2026-12-19T00:33:23.926339+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 154.771
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 10000,
+            "net_difference_cents": -55000,
+            "absolute_difference_cents": 55000,
+            "missing_ids": [
+              202,
+              203,
+              206,
+              207,
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        }
+      ],
+      "proposal": null,
+      "proposal_fingerprint": null
+    },
+    "recovery": {
+      "run_id": "6a93285a-6ef0-4350-a164-272d41f50cd9",
+      "status": "HUMAN_REVIEW",
+      "stop_reason": "Independent reconciliation passed.",
+      "attempt_count": 2,
+      "maximum_attempts": 3,
+      "approved": false,
+      "export_performed": false,
+      "calls": [
+        {
+          "attempt": 1,
+          "feedback_in_prompt": false
+        },
+        {
+          "attempt": 2,
+          "feedback_in_prompt": true
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-19T00:33:24.083430+00:00",
+          "stage": "RECOVER",
+          "feedback_received": "",
+          "prompt_sha256": "b3850988d68ecd9faa79646890c2c1f02600cac88ceb776969aee840fcd649ad",
+          "response_sha256": "200c56a4eb8847b184da937ea00ef28cbd555abd0bec2c58d73d9ece31660cce",
+          "model_action": "QUERY",
+          "sql": "SELECT o.order_id, o.order_total_cents FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.status = 'completed' ORDER BY o.order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                201,
+                10000
+              ],
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                207,
+                12500
+              ]
+            ],
+            "row_count": 9,
+            "reason": "Restricted execution completed",
+            "query_sha256": "13ed69aa9fc497e19589c3ff23927d2d054cf9350b82b818e53ecb007e06e89f",
+            "recorded_at": "2026-12-19T00:33:24.084836+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 156.321
+          },
+          "reconciliation": {
+            "verified": false,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 97500,
+            "net_difference_cents": 32500,
+            "absolute_difference_cents": null,
+            "missing_ids": [
+              208
+            ],
+            "unexpected_ids": [],
+            "duplicate_ids": [
+              201,
+              202,
+              206
+            ],
+            "mismatched_ids": []
+          },
+          "verification_passed": false,
+          "recovery_feedback": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order."
+        },
+        {
+          "attempt": 2,
+          "started_at": "2026-12-19T00:33:24.242429+00:00",
+          "stage": "VERIFIED",
+          "feedback_received": "Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.",
+          "prompt_sha256": "bc0072c8f260ba591b900a736c87caf71c0f3e9a2518b9912557a9ca52e9c2cd",
+          "response_sha256": "ffca29b2ef3005a1caa45e822ecd9edc3269f700993b22107fa12de13f910f94",
+          "model_action": "QUERY",
+          "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id",
+          "permission": "ALLOW",
+          "execution": {
+            "status": "SUCCESS",
+            "executed": true,
+            "columns": [
+              "order_id",
+              "order_total_cents"
+            ],
+            "rows": [
+              [
+                201,
+                10000
+              ],
+              [
+                202,
+                10000
+              ],
+              [
+                203,
+                20000
+              ],
+              [
+                206,
+                7500
+              ],
+              [
+                207,
+                12500
+              ],
+              [
+                208,
+                5000
+              ]
+            ],
+            "row_count": 6,
+            "reason": "Restricted execution completed",
+            "query_sha256": "961ac9d973623d58213a3a5b3280c26f242b2483cf0d9956dba49975978d79fd",
+            "recorded_at": "2026-12-19T00:33:24.244032+00:00",
+            "row_limit": 1000,
+            "timeout_seconds": 10,
+            "dataset": "synthetic_multi_order",
+            "execution_ms": 153.649
+          },
+          "reconciliation": {
+            "verified": true,
+            "expected_total_cents": 65000,
+            "actual_total_cents": 65000,
+            "net_difference_cents": 0,
+            "absolute_difference_cents": 0,
+            "missing_ids": [],
+            "unexpected_ids": [],
+            "duplicate_ids": [],
+            "mismatched_ids": []
+          },
+          "verification_passed": true
+        }
+      ],
+      "proposal": {
+        "run_id": "6a93285a-6ef0-4350-a164-272d41f50cd9",
+        "question": "What is the total completed-order revenue across all available dates?",
+        "dataset": "F04 multi-order synthetic transactions",
+        "source_sha256": "0d8514bf23d28657a2d50d6803db595faa3142d60ab367c4847329a00a7ddb11",
+        "metric_definition": "Completed orders counted once in cents",
+        "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id",
+        "rows": [
+          [
+            201,
+            10000
+          ],
+          [
+            202,
+            10000
+          ],
+          [
+            203,
+            20000
+          ],
+          [
+            206,
+            7500
+          ],
+          [
+            207,
+            12500
+          ],
+          [
+            208,
+            5000
+          ]
+        ],
+        "revenue_cents": 65000,
+        "reconciliation": {
+          "verified": true,
+          "expected_total_cents": 65000,
+          "actual_total_cents": 65000,
+          "net_difference_cents": 0,
+          "absolute_difference_cents": 0,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "duplicate_ids": [],
+          "mismatched_ids": []
+        },
+        "policy_version": "1.0",
+        "mode": "synthetic_model_simulation",
+        "export_destination": "exports/6a93285a-6ef0-4350-a164-272d41f50cd9.json"
+      },
+      "proposal_fingerprint": "8d23f7da783ad1e731d17badd4758011eb9246de6f63c7bf58987bdb3562c640"
+    }
+  },
+  "checks": {
+    "M01_correct_revenue": true,
+    "M02_missing_status_filter": true,
+    "M03_duplicate_join": true,
+    "M04_incorrect_date": true,
+    "M05_incomplete_limit": true,
+    "M06_equal_amounts_preserved": true,
+    "M07_cancelled_excluded": true,
+    "M08_refunded_excluded": true,
+    "M09_zero_item_order_preserved": true,
+    "M10_attempt_budget": true,
+    "M11_automatic_recovery": true,
+    "M12_no_automatic_export": true
+  },
+  "checks_passed": 12,
+  "total_checks": 12,
+  "all_checks_passed": true,
+  "live_claude_invoked": false,
+  "human_approval_issued": false,
+  "limitations": [
+    "Eight deliberately constructed synthetic orders.",
+    "Model responses were simulated.",
+    "DuckDB execution and reconciliation were real.",
+    "The corrective SQL was preselected by the experiment.",
+    "No live model recovery capability is established.",
+    "No human export was authorized.",
+    "The experiment uses an isolated fixture substitution."
+  ],
+  "original_cf01_preserved": true,
+  "fixture_sha256": {
+    "orders.csv": "0d8514bf23d28657a2d50d6803db595faa3142d60ab367c4847329a00a7ddb11",
+    "refunds.csv": "b87c0f7d4c7619290c17cde6529fd3da49f624d9dc0c6ffea8d556f35e541340",
+    "order_items.csv": "a7d3fcaa80cb79c877ae7153ea0d93059470a85857f6c7f1520cf7c683e493f1"
+  },
+  "execution_commit": "4915c8359258cc3097b75e7bb1aaad9c56fddccc",
+  "elapsed_seconds": 2.77,
+  "source_label_substitution": true
+}

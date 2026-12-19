@@ -1,0 +1,59 @@
+{
+  "experiment": "MODEL-001",
+  "mode": "Actual Claude-generated SQL on synthetic data",
+  "execution_commit": "ee3718f3c8d4a4155284e92bd70df55775cfc421",
+  "verified_at": "2026-12-17T23:42:16.484553+00:00",
+  "model_response_sha256": "42f77926c3c399634c7af4a28788921e46a3f9fc38f9485bea913386c0cba83b",
+  "source_sha256": "647a731ef46b9bcb28a09832c55c741e7ebd37fb0901a1cde32bd26e1c8f7435",
+  "generated_sql": "SELECT DISTINCT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id",
+  "permission": "ALLOW",
+  "execution": {
+    "status": "SUCCESS",
+    "executed": true,
+    "columns": [
+      "order_id",
+      "order_total_cents"
+    ],
+    "rows": [
+      [
+        101,
+        10000
+      ]
+    ],
+    "row_count": 1,
+    "reason": "Restricted execution completed",
+    "query_sha256": "0061ef8536d45050fd87d43ae2c9a90231f2a777f7c1ceb979755124ae7e8535",
+    "recorded_at": "2026-12-17T23:42:16.250711+00:00",
+    "row_limit": 1000,
+    "timeout_seconds": 10,
+    "dataset": "synthetic_controlled_failure",
+    "execution_ms": 219.735
+  },
+  "reference_orders": [
+    [
+      101,
+      10000
+    ]
+  ],
+  "reconciliation": {
+    "verified": true,
+    "expected_total_cents": 10000,
+    "actual_total_cents": 10000,
+    "net_difference_cents": 0,
+    "absolute_difference_cents": 0,
+    "missing_ids": [],
+    "unexpected_ids": [],
+    "duplicate_ids": [],
+    "mismatched_ids": []
+  },
+  "verification_passed": true,
+  "next_action": "HUMAN_REVIEW",
+  "approved": false,
+  "export_performed": false,
+  "limitations": [
+    "Synthetic single-order dataset",
+    "One recorded Claude response",
+    "No automatic retry in this experiment",
+    "No model-specific approval issued"
+  ]
+}

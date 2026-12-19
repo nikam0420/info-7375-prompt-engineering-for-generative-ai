@@ -1,0 +1,12 @@
+item_id,order_id,product,quantity,item_total_cents
+1,201,Keyboard,1,4000
+2,201,Mouse,1,2500
+3,201,Headphones,1,3500
+4,202,Monitor Stand,1,6000
+5,202,USB Hub,1,4000
+6,203,Monitor,1,20000
+7,204,Desk Chair,1,15000
+8,205,Webcam,1,8000
+9,206,Adapter,1,2500
+10,206,Speaker,1,5000
+11,207,External Drive,1,12500

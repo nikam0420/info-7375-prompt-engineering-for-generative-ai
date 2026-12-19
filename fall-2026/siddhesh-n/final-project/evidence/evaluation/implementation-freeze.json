@@ -1,0 +1,36 @@
+{
+  "experiment": "IMPLEMENTATION-FREEZE-001",
+  "recorded_at": "2026-12-18T23:21:57.410883+00:00",
+  "implementation_commit": "620da830f3f3177ad5c360ef3bb08f8f6aab278b",
+  "purpose": "Freeze implementation before held-out evaluation",
+  "development_cases": 20,
+  "development_correct": 20,
+  "development_accuracy_percent": 100.0,
+  "implementation_files_frozen": 17,
+  "file_sha256": {
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agent.py": "04ef971eeb6f8f46a9eab9328ae9b16e7a2509c0892aa40c1e102e00080fa92c",
+    "src/approval.py": "01d6f6bde05fe487fd6ceda3d5f1e0cab717e1c9bb02e073f0d3ac567f1ec36a",
+    "src/approval_workflow.py": "271f179fed387517eb229d112faae7ac42715ba581ee837e5a203f3f85e38fd5",
+    "src/database.py": "466f7305755f3bbf6f1efe4df0f7320702c02824a325e5e8cedff4d67720f402",
+    "src/executor.py": "d060f7b38924a3e9d64dad3e2a783318a267aff97de2b15ec89cdd4163818772",
+    "src/live_proposal.py": "018fe02bb09ed3c47db2411bdfd983a0f45b37298a3ad8eeabb567a9aaab719d",
+    "src/permissions.py": "eca7149edccd8907595c40fd3f43b5f1b4e036d2a43b2a30a4b6a18f40723ab0",
+    "src/public_permissions.py": "ab99aeac0ac0b400dacb362306462e6e2c7026d0c4ca42da40cce79e1fa8a43b",
+    "src/reconciliation.py": "1fa535524b53d0751db2cd6a004214d41c31b6598821f5672516694b83b4cad5",
+    "src/reference.py": "4b46f794b4ca3f9835e574452f279d171e0a4b7950bc485d1f7f7241a1ed072e",
+    "src/verifier.py": "0a63396b5c934e7eb3f3bccd1864071ebd31e6b41a21f1b332a87beb2606c865",
+    "scripts/evaluate_development.py": "221b15f50907763b7e6e61417ad48d6fc12ec27639fb9a323cb3f3d8ac48c89b",
+    "evaluation/PROTOCOL.md": "efce8a5c1d63e198119a418591eba525f6d671f83621b7ffdb47e103b175ebbf",
+    "evaluation/dev/cases.json": "03117a4f351743473c43c60bd5676aefdee698eed6f013ae0913d4997e23d447",
+    "evaluation/heldout/cases.json": "10cb6d59528e4b7c505b6401b3acbfa5e63431e68367a328d36649ad54e7859d",
+    "requirements.txt": "3c327dca6c692299958e04aa243b4387ce657d3973301702123de84d19cf964c"
+  },
+  "evaluation_policy": [
+    "Preserve the first held-out evaluation attempt.",
+    "Do not modify cases to improve observed scores.",
+    "Record unexpected outcomes and implementation errors.",
+    "Separate subsequent corrections from first-run results.",
+    "Disclose AI-generated expected judgments."
+  ]
+}

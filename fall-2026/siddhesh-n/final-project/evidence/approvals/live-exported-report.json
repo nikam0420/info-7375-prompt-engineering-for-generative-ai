@@ -1,0 +1,10 @@
+{
+  "title": "CheckedSQL Live Agent Revenue Report",
+  "run_id": "bcda71e2-4b8f-4830-9fea-875d3da34606",
+  "dataset": "CF01 synthetic transactions",
+  "business_question": "What is the total completed-order revenue across all available dates?",
+  "revenue_cents": 10000,
+  "currency": "USD",
+  "verification": "PASSED",
+  "scope": "Live Claude execution on synthetic financial data"
+}

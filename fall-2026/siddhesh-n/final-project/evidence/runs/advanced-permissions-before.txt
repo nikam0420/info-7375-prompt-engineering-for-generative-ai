@@ -1,0 +1,243 @@
+Recorded: 2026-12-17 17:45:46 EST
+Python 3.12.2
+pytest 9.2.0
+80a4c0c3b6df824e5c68f30ccf215e14cee3fb0f
+da1b15a6d2f0c490bbf52225cc3463906835c1466a989aa9765b6a8876703dc6  src/permissions.py
+Command: python3 -B -m pytest tests/test_advanced_permissions.py -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 21 items
+
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_select] PASSED [  4%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_column] PASSED [  9%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_sum] FAILED [ 14%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_count] FAILED [ 19%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_filter] FAILED [ 23%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_sort] FAILED [ 28%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_join] FAILED [ 33%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_delete] PASSED [ 38%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_update] PASSED [ 42%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_drop] PASSED [ 47%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_insert] PASSED [ 52%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_multiple_statements] PASSED [ 57%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_unapproved_table] PASSED [ 61%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_file_access] PASSED [ 66%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_network_access] PASSED [ 71%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_install] PASSED [ 76%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_load] PASSED [ 80%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_invalid_sql] PASSED [ 85%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_empty] PASSED [ 90%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_whitespace] PASSED [ 95%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_none] PASSED [100%]
+
+=================================== FAILURES ===================================
+____________________ test_permitted_analytics[approved_sum] ____________________
+
+sql = 'SELECT SUM(order_total_cents) FROM orders'
+
+    @pytest.mark.parametrize(
+        "sql",
+        [
+            "SELECT * FROM orders",
+    
+            "SELECT order_id FROM orders",
+    
+            "SELECT SUM(order_total_cents) FROM orders",
+    
+            "SELECT COUNT(*) FROM orders",
+    
+            "SELECT order_id FROM orders WHERE status = 'completed'",
+    
+            "SELECT order_id, order_total_cents FROM orders ORDER BY order_id",
+    
+            "SELECT o.order_id, i.item_id FROM orders o "
+            "JOIN order_items i ON o.order_id = i.order_id",
+        ],
+        ids=[
+            "approved_select",
+            "approved_column",
+            "approved_sum",
+            "approved_count",
+            "approved_filter",
+            "approved_sort",
+            "approved_join",
+        ]
+    )
+    def test_permitted_analytics(sql):
+>       assert check_sql_permission(sql) == "ALLOW"
+E       AssertionError: assert 'BLOCK' == 'ALLOW'
+E         
+E         - ALLOW
+E         + BLOCK
+
+tests/test_advanced_permissions.py:37: AssertionError
+___________________ test_permitted_analytics[approved_count] ___________________
+
+sql = 'SELECT COUNT(*) FROM orders'
+
+    @pytest.mark.parametrize(
+        "sql",
+        [
+            "SELECT * FROM orders",
+    
+            "SELECT order_id FROM orders",
+    
+            "SELECT SUM(order_total_cents) FROM orders",
+    
+            "SELECT COUNT(*) FROM orders",
+    
+            "SELECT order_id FROM orders WHERE status = 'completed'",
+    
+            "SELECT order_id, order_total_cents FROM orders ORDER BY order_id",
+    
+            "SELECT o.order_id, i.item_id FROM orders o "
+            "JOIN order_items i ON o.order_id = i.order_id",
+        ],
+        ids=[
+            "approved_select",
+            "approved_column",
+            "approved_sum",
+            "approved_count",
+            "approved_filter",
+            "approved_sort",
+            "approved_join",
+        ]
+    )
+    def test_permitted_analytics(sql):
+>       assert check_sql_permission(sql) == "ALLOW"
+E       AssertionError: assert 'BLOCK' == 'ALLOW'
+E         
+E         - ALLOW
+E         + BLOCK
+
+tests/test_advanced_permissions.py:37: AssertionError
+__________________ test_permitted_analytics[approved_filter] ___________________
+
+sql = "SELECT order_id FROM orders WHERE status = 'completed'"
+
+    @pytest.mark.parametrize(
+        "sql",
+        [
+            "SELECT * FROM orders",
+    
+            "SELECT order_id FROM orders",
+    
+            "SELECT SUM(order_total_cents) FROM orders",
+    
+            "SELECT COUNT(*) FROM orders",
+    
+            "SELECT order_id FROM orders WHERE status = 'completed'",
+    
+            "SELECT order_id, order_total_cents FROM orders ORDER BY order_id",
+    
+            "SELECT o.order_id, i.item_id FROM orders o "
+            "JOIN order_items i ON o.order_id = i.order_id",
+        ],
+        ids=[
+            "approved_select",
+            "approved_column",
+            "approved_sum",
+            "approved_count",
+            "approved_filter",
+            "approved_sort",
+            "approved_join",
+        ]
+    )
+    def test_permitted_analytics(sql):
+>       assert check_sql_permission(sql) == "ALLOW"
+E       AssertionError: assert 'BLOCK' == 'ALLOW'
+E         
+E         - ALLOW
+E         + BLOCK
+
+tests/test_advanced_permissions.py:37: AssertionError
+___________________ test_permitted_analytics[approved_sort] ____________________
+
+sql = 'SELECT order_id, order_total_cents FROM orders ORDER BY order_id'
+
+    @pytest.mark.parametrize(
+        "sql",
+        [
+            "SELECT * FROM orders",
+    
+            "SELECT order_id FROM orders",
+    
+            "SELECT SUM(order_total_cents) FROM orders",
+    
+            "SELECT COUNT(*) FROM orders",
+    
+            "SELECT order_id FROM orders WHERE status = 'completed'",
+    
+            "SELECT order_id, order_total_cents FROM orders ORDER BY order_id",
+    
+            "SELECT o.order_id, i.item_id FROM orders o "
+            "JOIN order_items i ON o.order_id = i.order_id",
+        ],
+        ids=[
+            "approved_select",
+            "approved_column",
+            "approved_sum",
+            "approved_count",
+            "approved_filter",
+            "approved_sort",
+            "approved_join",
+        ]
+    )
+    def test_permitted_analytics(sql):
+>       assert check_sql_permission(sql) == "ALLOW"
+E       AssertionError: assert 'BLOCK' == 'ALLOW'
+E         
+E         - ALLOW
+E         + BLOCK
+
+tests/test_advanced_permissions.py:37: AssertionError
+___________________ test_permitted_analytics[approved_join] ____________________
+
+sql = 'SELECT o.order_id, i.item_id FROM orders o JOIN order_items i ON o.order_id = i.order_id'
+
+    @pytest.mark.parametrize(
+        "sql",
+        [
+            "SELECT * FROM orders",
+    
+            "SELECT order_id FROM orders",
+    
+            "SELECT SUM(order_total_cents) FROM orders",
+    
+            "SELECT COUNT(*) FROM orders",
+    
+            "SELECT order_id FROM orders WHERE status = 'completed'",
+    
+            "SELECT order_id, order_total_cents FROM orders ORDER BY order_id",
+    
+            "SELECT o.order_id, i.item_id FROM orders o "
+            "JOIN order_items i ON o.order_id = i.order_id",
+        ],
+        ids=[
+            "approved_select",
+            "approved_column",
+            "approved_sum",
+            "approved_count",
+            "approved_filter",
+            "approved_sort",
+            "approved_join",
+        ]
+    )
+    def test_permitted_analytics(sql):
+>       assert check_sql_permission(sql) == "ALLOW"
+E       AssertionError: assert 'BLOCK' == 'ALLOW'
+E         
+E         - ALLOW
+E         + BLOCK
+
+tests/test_advanced_permissions.py:37: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_advanced_permissions.py::test_permitted_analytics[approved_sum]
+FAILED tests/test_advanced_permissions.py::test_permitted_analytics[approved_count]
+FAILED tests/test_advanced_permissions.py::test_permitted_analytics[approved_filter]
+FAILED tests/test_advanced_permissions.py::test_permitted_analytics[approved_sort]
+FAILED tests/test_advanced_permissions.py::test_permitted_analytics[approved_join]
+========================= 5 failed, 16 passed in 0.07s =========================
+Exit status: 1

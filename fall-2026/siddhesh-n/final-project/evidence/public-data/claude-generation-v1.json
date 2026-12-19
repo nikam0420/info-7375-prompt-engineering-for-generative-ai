@@ -1,0 +1,15 @@
+{
+  "experiment": "PUBLIC-MODEL-001",
+  "mode": "Actual Claude SQL generation",
+  "started_at": "2026-12-18T20:32:21.721379+00:00",
+  "finished_at": "2026-12-18T20:32:33.298511+00:00",
+  "elapsed_seconds": 11.576,
+  "execution_commit": "220feddb7810c4b35d7068b06c8b4ba5e03d2968",
+  "claude_cli_version": "2.1.308 (Claude Code)",
+  "prompt_sha256": "13bc73c03b3f520815a9838c90a76b8155ca999aa01720917f68716124ee07e4",
+  "response_sha256": "0e5c94c9b7bcd0734d8fcbda352470b725bbf757e08809104991c41f5e520229",
+  "exit_status": 0,
+  "transaction_rows_in_prompt": 0,
+  "sql_executed": false,
+  "verification": "pending"
+}

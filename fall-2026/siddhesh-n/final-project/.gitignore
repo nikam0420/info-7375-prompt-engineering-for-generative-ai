@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Credentials
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Local databases
+*.duckdb
+*.duckdb.wal
+
+# Operating system
+.DS_Store
+
+# Private materials
+private/
+transcripts/
+credentials/
+
+# Demo recording
+*.mp4
+*.mov
+
+# Temporary files
+*.tmp
+*.log
+exports/

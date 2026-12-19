@@ -1,0 +1,56 @@
+{
+  "experiment": "REPRO-002",
+  "stage": "Clean ZIP reproduction after correction",
+  "recorded_at": "2026-12-19T16:11:58.461812+00:00",
+  "snapshot_commit": "536261d60646992f56a50143502d54d14bfef502",
+  "archive_sha256": "055ede9a5dc72add27502e57b34a44f1248f95181ab7a71d5f24edfe4b3a00bf",
+  "corrected_script_sha256": "657508b9632ac2f80d71af35556d60ac4af2b32eb3e1c388f01ac38a51fca3c5",
+  "baseline_evidence_sha256": "4945b84fa5405d9fda1cd7d078c287d661b98bea2a575eed71f63c5480fa1e79",
+  "test_log_sha256": "5fae6934b59eec0aa1ba8c27c8ccae1245adfabcafc406a5c229ab67175c9d12",
+  "execution_type": "Owner-operated clean ZIP reproduction",
+  "independent_stranger_run": false,
+  "python_version": "3.12.2",
+  "pytest_version": "9.2.0",
+  "before": {
+    "passed": 147,
+    "failed": 4,
+    "pass_rate_percent": 97.35,
+    "elapsed_seconds": 16.23
+  },
+  "after": {
+    "passed": 151,
+    "failed": 0,
+    "pass_rate_percent": 100.0,
+    "elapsed_seconds": 15.76,
+    "focused_tests_passed": 5,
+    "focused_elapsed_seconds": 0.18
+  },
+  "additional_passing_tests": 4,
+  "improvement_percentage_points": 2.65,
+  "checks": {
+    "original_failure_preserved": true,
+    "original_passed_count": true,
+    "corrected_suite_passed": true,
+    "focused_tests_passed": true,
+    "focused_exit_success": true,
+    "complete_exit_success": true,
+    "git_metadata_excluded": true,
+    "private_directory_excluded": true,
+    "original_environment_excluded": true,
+    "corrected_revision_matches": true,
+    "changed_source_refused": true,
+    "one_cent_error_detected": true,
+    "corrected_script_integrity": true
+  },
+  "checks_passed": 13,
+  "total_checks": 13,
+  "all_checks_passed": true,
+  "limitations": [
+    "Same physical computer as development.",
+    "Execution performed by the project owner.",
+    "No independent external operator participated.",
+    "No new live model generation was required.",
+    "Other Git-dependent experiment scripts remain.",
+    "Successful regression does not establish production readiness."
+  ]
+}

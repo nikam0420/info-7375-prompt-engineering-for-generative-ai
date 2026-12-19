@@ -1,0 +1,45 @@
+{
+  "experiment": "F04-FIXTURE-001",
+  "mode": "Synthetic Python CSV validation",
+  "recorded_at": "2026-12-19T00:30:57.154179+00:00",
+  "execution_commit": "7a0d99293715804f0b30315dd864169cafe67c29",
+  "dataset_sha256": {
+    "orders.csv": "0d8514bf23d28657a2d50d6803db595faa3142d60ab367c4847329a00a7ddb11",
+    "refunds.csv": "b87c0f7d4c7619290c17cde6529fd3da49f624d9dc0c6ffea8d556f35e541340",
+    "order_items.csv": "a7d3fcaa80cb79c877ae7153ea0d93059470a85857f6c7f1520cf7c683e493f1"
+  },
+  "eligible_ids": [
+    201,
+    202,
+    203,
+    206,
+    207,
+    208
+  ],
+  "zero_item_orders": [
+    208
+  ],
+  "correct_revenue_cents": 65000,
+  "unfiltered_revenue_cents": 88000,
+  "join_revenue_cents": 97500,
+  "distinct_revenue_cents": 55000,
+  "january_revenue_cents": 40000,
+  "checks": {
+    "eight_orders": true,
+    "eleven_items": true,
+    "one_refund": true,
+    "six_eligible_orders": true,
+    "correct_ids": true,
+    "correct_revenue": true,
+    "unfiltered_trap": true,
+    "join_trap": true,
+    "distinct_trap": true,
+    "date_filter_trap": true,
+    "zero_item_order": true,
+    "unique_orders": true,
+    "valid_refund": true
+  },
+  "all_checks_passed": true,
+  "sql_executed": false,
+  "model_invoked": false
+}

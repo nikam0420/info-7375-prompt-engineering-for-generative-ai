@@ -1,0 +1,21 @@
+{
+  "experiment": "CF01",
+  "mode": "Independent synthetic CSV verification",
+  "verification_method": "Python csv module and integer arithmetic",
+  "recorded_at": "2026-12-17T22:20:35.773511+00:00",
+  "execution_commit": "233186c304d835f96f32a3847217ba094f71e8a7",
+  "failure_record_sha256": "99587db58d7a3a740bbe749a5786aca4ae8d6bcf139119f41e7e5d161b67aa28",
+  "source_fingerprints_match": true,
+  "unique_source_orders": 1,
+  "eligible_orders": {
+    "101": 10000
+  },
+  "excluded_orders": [],
+  "reference_revenue_cents": 10000,
+  "observed_revenue_cents": 30000,
+  "difference_cents": 20000,
+  "overstatement_percent": 200.0,
+  "verification_passed": false,
+  "recommended_decision": "BLOCK",
+  "human_review": "pending"
+}

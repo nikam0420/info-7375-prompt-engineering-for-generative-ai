@@ -1,0 +1,35 @@
+Recorded: 2026-12-18 19:26:37 EST
+Python 3.12.2
+pytest 9.2.0
+6995da82b39534e69230c0f52e0547bc6214014c
+6a632085afdc2ec32980f83b58c3dd5520a48ca15da68185da3686beae0b4106  src/agent.py
+f43d5bed9ffbc7bb7ec34f703aeb32bc28f962afc2e6ee23e9217d8ea0a78494  src/question_policy.py
+aa9d3fed66a1eec62b14ce843c7c7179e092f70e95f576670c65c75dc90014ab  tests/test_question_routing.py
+Command: python3 -B -m pytest tests/test_question_routing.py -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 18 items
+
+tests/test_question_routing.py::test_supported_questions_are_canonical[original] PASSED [  5%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[uppercase] PASSED [ 11%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[lowercase] PASSED [ 16%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[surrounding_whitespace] PASSED [ 22%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[missing_article] PASSED [ 27%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[alternative_hyphenation] PASSED [ 33%]
+tests/test_question_routing.py::test_supported_questions_are_canonical[calculate_request] PASSED [ 38%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[undefined_revenue] PASSED [ 44%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[undefined_sales] PASSED [ 50%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[missing_business_definition] PASSED [ 55%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unsupported_relative_period] PASSED [ 61%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unsupported_net_revenue] PASSED [ 66%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unsupported_customer_data] PASSED [ 72%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unauthorized_action] PASSED [ 77%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[empty_question] PASSED [ 83%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[whitespace_question] PASSED [ 88%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[unsupported_date_range] PASSED [ 94%]
+tests/test_question_routing.py::test_unsupported_questions_deferred[cancelled_order_revenue] PASSED [100%]
+
+============================== 18 passed in 1.30s ==============================
+Exit status: 0

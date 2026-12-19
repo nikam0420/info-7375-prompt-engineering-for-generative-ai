@@ -1,0 +1,33 @@
+{
+  "experiment": "AUDIT-001",
+  "attempt": 1,
+  "reviewer": "Claude Code",
+  "review_method": "Prompt-based static technical inspection",
+  "claude_cli_version": "2.1.308 (Claude Code)",
+  "execution_commit": "efdfbcd145e0346b3cdf58d65f101a2652bbd81d",
+  "started_at": "2026-12-18T23:56:51.404225+00:00",
+  "finished_at": "2026-12-19T00:03:42.211715+00:00",
+  "elapsed_seconds": 410.807,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_status": 0,
+  "files_supplied": 69,
+  "package_sha256": "2e35cb5c4d548e30919da61a83904c7a0132540f688c9b7d1d396c00ffaad404",
+  "prompt_sha256": "5e6719c29b128bc9a0daa87a4bb6333793b01e8a18e98f5146e69f603a6f382c",
+  "manifest_sha256": "ffe62ff6aba3950d4c3f8317712877b681b4517ab0efa0003da6cd7c292f6e98",
+  "response_sha256": "8448d90f6c174955c125f8b96588e00ca54cff0783755b267433d943eeaa0be5",
+  "response_bytes": 31077,
+  "stderr_bytes": 0,
+  "tools_argument": "",
+  "prediction_document_included": false,
+  "response_review_status": "pending",
+  "finding_adjudication": "pending",
+  "limitations": [
+    "AI-based static technical review.",
+    "No independent project execution requested.",
+    "Selected project materials supplied.",
+    "Evaluation outcomes visible to reviewer.",
+    "Review completeness requires owner inspection.",
+    "No independent financial analyst participated."
+  ]
+}

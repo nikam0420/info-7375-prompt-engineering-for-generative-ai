@@ -1,0 +1,25 @@
+Recorded: 2026-12-17 16:55:19 EST
+Python 3.12.2
+pytest 9.2.0
+392197945a1c5cadf91324d8b0e5c60f3da74bbc
+1fa535524b53d0751db2cd6a004214d41c31b6598821f5672516694b83b4cad5  src/reconciliation.py
+7008af81778b11319501bc3ec5fac80f602b6ab173cb1ce1498acb427e324d09  tests/test_reconciliation.py
+Command: python3 -B -m pytest tests/ -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 9 items
+
+tests/test_reconciliation.py::test_matching_orders PASSED                [ 11%]
+tests/test_reconciliation.py::test_offsetting_errors PASSED              [ 22%]
+tests/test_reconciliation.py::test_missing_order PASSED                  [ 33%]
+tests/test_reconciliation.py::test_unexpected_order PASSED               [ 44%]
+tests/test_reconciliation.py::test_duplicate_order PASSED                [ 55%]
+tests/test_revenue_contract.py::test_correct_revenue PASSED              [ 66%]
+tests/test_revenue_contract.py::test_one_cent_difference PASSED          [ 77%]
+tests/test_revenue_contract.py::test_duplicate_join PASSED               [ 88%]
+tests/test_revenue_contract.py::test_distinct_error PASSED               [100%]
+
+============================== 9 passed in 0.01s ===============================
+Exit status: 0

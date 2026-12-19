@@ -1,0 +1,108 @@
+{
+  "recorded_at": "2026-12-18T00:04:12.140334+00:00",
+  "execution_commit": "546df8a60caa236bb16b213a36170d8be976feae",
+  "claude_cli_version": "2.1.308 (Claude Code)",
+  "agent_source_sha256": "04ef971eeb6f8f46a9eab9328ae9b16e7a2509c0892aa40c1e102e00080fa92c",
+  "prompt_template_sha256": "9f756d420a6b08f6d708c0df0475c20f15599bd1d724cedb037e9fc7f52ad3d0",
+  "experiment_type": "Live Claude execution with synthetic financial data",
+  "run": {
+    "run_id": "bcda71e2-4b8f-4830-9fea-875d3da34606",
+    "mode": "live_claude",
+    "question": "What is the total completed-order revenue across all available dates?",
+    "started_at": "2026-12-18T00:04:07.262030+00:00",
+    "dataset": "CF01 synthetic transactions",
+    "maximum_attempts": 3,
+    "maximum_runtime_seconds": 60,
+    "attempts": [
+      {
+        "attempt": 1,
+        "started_at": "2026-12-18T00:04:07.262677+00:00",
+        "stage": "VERIFIED",
+        "feedback_received": "",
+        "prompt_sha256": "b3850988d68ecd9faa79646890c2c1f02600cac88ceb776969aee840fcd649ad",
+        "response_sha256": "25796f8f65cbcad0a11f88887e967e990071ee8622a90ba202df2697100b6e2d",
+        "model_action": "QUERY",
+        "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id",
+        "permission": "ALLOW",
+        "execution": {
+          "status": "SUCCESS",
+          "executed": true,
+          "columns": [
+            "order_id",
+            "order_total_cents"
+          ],
+          "rows": [
+            [
+              101,
+              10000
+            ]
+          ],
+          "row_count": 1,
+          "reason": "Restricted execution completed",
+          "query_sha256": "961ac9d973623d58213a3a5b3280c26f242b2483cf0d9956dba49975978d79fd",
+          "recorded_at": "2026-12-18T00:04:11.921362+00:00",
+          "row_limit": 1000,
+          "timeout_seconds": 10,
+          "dataset": "synthetic_controlled_failure",
+          "execution_ms": 217.976
+        },
+        "reconciliation": {
+          "verified": true,
+          "expected_total_cents": 10000,
+          "actual_total_cents": 10000,
+          "net_difference_cents": 0,
+          "absolute_difference_cents": 0,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "duplicate_ids": [],
+          "mismatched_ids": []
+        },
+        "verification_passed": true
+      }
+    ],
+    "status": "HUMAN_REVIEW",
+    "approved": false,
+    "export_performed": false,
+    "source_sha256": "647a731ef46b9bcb28a09832c55c741e7ebd37fb0901a1cde32bd26e1c8f7435",
+    "proposal": {
+      "run_id": "bcda71e2-4b8f-4830-9fea-875d3da34606",
+      "question": "What is the total completed-order revenue across all available dates?",
+      "dataset": "CF01 synthetic transactions",
+      "source_sha256": "647a731ef46b9bcb28a09832c55c741e7ebd37fb0901a1cde32bd26e1c8f7435",
+      "metric_definition": "Completed orders counted once in cents",
+      "sql": "SELECT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id",
+      "rows": [
+        [
+          101,
+          10000
+        ]
+      ],
+      "revenue_cents": 10000,
+      "reconciliation": {
+        "verified": true,
+        "expected_total_cents": 10000,
+        "actual_total_cents": 10000,
+        "net_difference_cents": 0,
+        "absolute_difference_cents": 0,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": [],
+        "mismatched_ids": []
+      },
+      "policy_version": "1.0",
+      "mode": "live_claude",
+      "export_destination": "exports/bcda71e2-4b8f-4830-9fea-875d3da34606.json"
+    },
+    "proposal_fingerprint": "8b68e954dd86caded101991262af6d94aef4514d191b7cf4badf201a960f8619",
+    "stop_reason": "Independent reconciliation passed.",
+    "finished_at": "2026-12-18T00:04:12.139989+00:00",
+    "elapsed_seconds": 4.878,
+    "attempt_count": 1
+  },
+  "limitations": [
+    "Single supported financial question",
+    "Synthetic controlled transaction database",
+    "Raw model conversations retained privately",
+    "Human approval remains separate"
+  ]
+}

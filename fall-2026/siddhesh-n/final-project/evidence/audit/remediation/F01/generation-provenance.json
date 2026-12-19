@@ -1,0 +1,38 @@
+{
+  "finding": "F01-B",
+  "experiment": "GENERATION-PROVENANCE-001",
+  "recorded_at": "2026-12-19T00:20:31.665720+00:00",
+  "original_generation_commit": "220feddb7810c4b35d7068b06c8b4ba5e03d2968",
+  "investigation_commit": "0aa82b563ae22035631daa4dc73a0a431631aebb",
+  "historical_script_sha256": "20c1e4acc89fb10363cbb8dc3adca19e8ef0129404ef7c31336c3731549e6383",
+  "current_script_sha256": "2f773157ca891de335cb9face371f8438e86bd4d714d96e99a0b128c0bd5ffb0",
+  "generation_metadata_sha256": "136f7eb399f3678ba022925941c2a65cb68e119a9eb4ba6e53cf94f8847257ce",
+  "execution_evidence_sha256": "8c76aca73ba2e607c763a4c05bd0b8bea49926fcb330d2197b64d9d97d98e41a",
+  "prompt_sha256": "13bc73c03b3f520815a9838c90a76b8155ca999aa01720917f68716124ee07e4",
+  "response_sha256": "0e5c94c9b7bcd0734d8fcbda352470b725bbf757e08809104991c41f5e520229",
+  "checks": {
+    "generation_successful": true,
+    "historical_prompt_matches": true,
+    "current_prompt_unchanged": true,
+    "response_integrity": true,
+    "response_hash_consistency": true,
+    "prompt_hash_consistency": true,
+    "original_action_query": true,
+    "generated_sql_matches_execution": true,
+    "sql_fingerprint_matches": true,
+    "financial_verification_passed": true,
+    "automatic_approval_disabled": true,
+    "no_export_performed": true
+  },
+  "checks_passed": 12,
+  "total_checks": 12,
+  "all_checks_passed": true,
+  "new_model_generation": false,
+  "limitations": [
+    "Existing recorded model response was reused.",
+    "The historical model generation was not repeated.",
+    "The original private response remains excluded.",
+    "The zero-row prompt field was originally hard-coded.",
+    "Fingerprint agreement establishes consistency, not authorship."
+  ]
+}

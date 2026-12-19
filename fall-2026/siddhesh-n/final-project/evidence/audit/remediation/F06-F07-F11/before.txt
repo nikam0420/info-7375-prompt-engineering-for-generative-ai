@@ -1,0 +1,416 @@
+Recorded: 2026-12-18 19:35:13 EST
+Python 3.12.2
+b91374351ac3218e1112f175919b7c4a8429086c
+271f179fed387517eb229d112faae7ac42715ba581ee837e5a203f3f85e38fd5  src/approval_workflow.py
+Post-audit approval remediation baseline
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 15 items
+
+tests/test_approval_remediation.py::test_metric_version_present FAILED   [  6%]
+tests/test_approval_remediation.py::test_verification_status_recorded FAILED [ 13%]
+tests/test_approval_remediation.py::test_approval_expiration_recorded FAILED [ 20%]
+tests/test_approval_remediation.py::test_approval_authorization_recorded FAILED [ 26%]
+tests/test_approval_remediation.py::test_nonapproval_never_authorized[REFUSE] FAILED [ 33%]
+tests/test_approval_remediation.py::test_nonapproval_never_authorized[DEFER] FAILED [ 40%]
+tests/test_approval_remediation.py::test_nonapproval_never_authorized[STOP] FAILED [ 46%]
+tests/test_approval_remediation.py::test_consumption_removes_authorization FAILED [ 53%]
+tests/test_approval_remediation.py::test_revocation_removes_authorization FAILED [ 60%]
+tests/test_approval_remediation.py::test_refused_export_audited FAILED   [ 66%]
+tests/test_approval_remediation.py::test_existing_report_denial_audited FAILED [ 73%]
+tests/test_approval_remediation.py::test_revoked_export_audited FAILED   [ 80%]
+tests/test_approval_remediation.py::test_consumed_export_audited FAILED  [ 86%]
+tests/test_approval_remediation.py::test_modified_recovery_rows_rejected FAILED [ 93%]
+tests/test_approval_remediation.py::test_modified_recovery_sql_rejected FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_metric_version_present __________________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_metric_version_present(isolated_gate):
+    
+        proposal = isolated_gate.build_proposal()
+    
+>       assert "metric_version" in proposal
+E       AssertionError: assert 'metric_version' in {'run_id': 'CF01', 'policy_version': '1.0', 'business_question': 'What is total completed-order revenue?', 'metric_definition': 'Count each completed order once in integer cents.', ...}
+
+tests/test_approval_remediation.py:90: AssertionError
+______________________ test_verification_status_recorded _______________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_verification_status_recorded(isolated_gate):
+    
+        decision_id = make_decision(isolated_gate)
+    
+        record = get_decision(isolated_gate, decision_id)
+    
+>       assert record["verification_status"] == "PASSED"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'verification_status'
+
+tests/test_approval_remediation.py:100: KeyError
+______________________ test_approval_expiration_recorded _______________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_approval_expiration_recorded(isolated_gate):
+    
+        from datetime import datetime
+    
+        decision_id = make_decision(isolated_gate)
+    
+        record = get_decision(isolated_gate, decision_id)
+    
+        created = datetime.fromisoformat(
+            record["recorded_at"]
+        )
+    
+        expires = datetime.fromisoformat(
+>           record["expires_at"]
+        )
+E       KeyError: 'expires_at'
+
+tests/test_approval_remediation.py:116: KeyError
+_____________________ test_approval_authorization_recorded _____________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_approval_authorization_recorded(isolated_gate):
+    
+        decision_id = make_decision(isolated_gate)
+    
+        record = get_decision(isolated_gate, decision_id)
+    
+>       assert record["export_authorized"] == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'export_authorized'
+
+tests/test_approval_remediation.py:128: KeyError
+__________________ test_nonapproval_never_authorized[REFUSE] ___________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+decision = 'REFUSE'
+
+    @pytest.mark.parametrize(
+        "decision",
+        ["REFUSE", "DEFER", "STOP"]
+    )
+    def test_nonapproval_never_authorized(
+        isolated_gate, decision
+    ):
+    
+        decision_id = make_decision(
+            isolated_gate, decision
+        )
+    
+        record = get_decision(isolated_gate, decision_id)
+    
+>       assert record["export_authorized"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'export_authorized'
+
+tests/test_approval_remediation.py:145: KeyError
+___________________ test_nonapproval_never_authorized[DEFER] ___________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+decision = 'DEFER'
+
+    @pytest.mark.parametrize(
+        "decision",
+        ["REFUSE", "DEFER", "STOP"]
+    )
+    def test_nonapproval_never_authorized(
+        isolated_gate, decision
+    ):
+    
+        decision_id = make_decision(
+            isolated_gate, decision
+        )
+    
+        record = get_decision(isolated_gate, decision_id)
+    
+>       assert record["export_authorized"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'export_authorized'
+
+tests/test_approval_remediation.py:145: KeyError
+___________________ test_nonapproval_never_authorized[STOP] ____________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+decision = 'STOP'
+
+    @pytest.mark.parametrize(
+        "decision",
+        ["REFUSE", "DEFER", "STOP"]
+    )
+    def test_nonapproval_never_authorized(
+        isolated_gate, decision
+    ):
+    
+        decision_id = make_decision(
+            isolated_gate, decision
+        )
+    
+        record = get_decision(isolated_gate, decision_id)
+    
+>       assert record["export_authorized"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'export_authorized'
+
+tests/test_approval_remediation.py:145: KeyError
+____________________ test_consumption_removes_authorization ____________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_consumption_removes_authorization(isolated_gate):
+    
+        decision_id = make_decision(isolated_gate)
+    
+        isolated_gate.export_report(decision_id)
+    
+        record = get_decision(isolated_gate, decision_id)
+    
+        assert record["consumed"] == 1
+>       assert record["export_authorized"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'export_authorized'
+
+tests/test_approval_remediation.py:158: KeyError
+____________________ test_revocation_removes_authorization _____________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_revocation_removes_authorization(isolated_gate):
+    
+        decision_id = make_decision(isolated_gate)
+    
+        isolated_gate.revoke_approval(
+            decision_id,
+            "project_owner",
+            "Synthetic revocation test"
+        )
+    
+        record = get_decision(isolated_gate, decision_id)
+    
+        assert record["revoked"] == 1
+>       assert record["export_authorized"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'export_authorized'
+
+tests/test_approval_remediation.py:174: KeyError
+_________________________ test_refused_export_audited __________________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_refused_export_audited(isolated_gate):
+    
+        decision_id = make_decision(
+            isolated_gate, "REFUSE"
+        )
+    
+        with pytest.raises(PermissionError):
+            isolated_gate.export_report(decision_id)
+    
+        events = get_events(isolated_gate, decision_id)
+    
+>       assert any(
+            event["event_type"] == "EXPORT_DENIED"
+            and event["reason"].strip()
+            for event in events
+        )
+E       assert False
+E        +  where False = any(<generator object test_refused_export_audited.<locals>.<genexpr> at 0x10451d080>)
+
+tests/test_approval_remediation.py:188: AssertionError
+_____________________ test_existing_report_denial_audited ______________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_existing_report_denial_audited(isolated_gate):
+    
+        decision_id = make_decision(isolated_gate)
+    
+        destination = isolated_gate.export_report(
+            decision_id
+        )
+    
+        original = destination.read_bytes()
+    
+        with pytest.raises(FileExistsError):
+            isolated_gate.export_report(decision_id)
+    
+        events = get_events(isolated_gate, decision_id)
+    
+>       assert any(
+            event["event_type"] == "EXPORT_DENIED"
+            for event in events
+        )
+E       assert False
+E        +  where False = any(<generator object test_existing_report_denial_audited.<locals>.<genexpr> at 0x10451e400>)
+
+tests/test_approval_remediation.py:210: AssertionError
+_________________________ test_revoked_export_audited __________________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_revoked_export_audited(isolated_gate):
+    
+        decision_id = make_decision(isolated_gate)
+    
+        isolated_gate.revoke_approval(
+            decision_id,
+            "project_owner",
+            "Synthetic revocation"
+        )
+    
+        with pytest.raises(PermissionError):
+            isolated_gate.export_report(decision_id)
+    
+        events = get_events(isolated_gate, decision_id)
+    
+>       assert any(
+            event["event_type"] == "EXPORT_DENIED"
+            for event in events
+        )
+E       assert False
+E        +  where False = any(<generator object test_revoked_export_audited.<locals>.<genexpr> at 0x10433f920>)
+
+tests/test_approval_remediation.py:233: AssertionError
+_________________________ test_consumed_export_audited _________________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+
+    def test_consumed_export_audited(isolated_gate):
+    
+        decision_id = make_decision(isolated_gate)
+    
+        destination = isolated_gate.export_report(
+            decision_id
+        )
+    
+        destination.unlink()
+    
+        with pytest.raises(PermissionError):
+            isolated_gate.export_report(decision_id)
+    
+        events = get_events(isolated_gate, decision_id)
+    
+>       assert any(
+            event["event_type"] == "EXPORT_DENIED"
+            for event in events
+        )
+E       assert False
+E        +  where False = any(<generator object test_consumed_export_audited.<locals>.<genexpr> at 0x10433f850>)
+
+tests/test_approval_remediation.py:254: AssertionError
+_____________________ test_modified_recovery_rows_rejected _____________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+tmp_path = PosixPath('<TEMP_DIRECTORY>/T/pytest-of-siddheshnikam/pytest-36/test_modified_recovery_rows_re0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10439f3e0>
+
+    def test_modified_recovery_rows_rejected(
+        isolated_gate, tmp_path, monkeypatch
+    ):
+    
+        original_root = isolated_gate.ROOT
+    
+        work = tmp_path / "isolated_project"
+    
+        shutil.copytree(
+            original_root / "evidence/failures",
+            work / "evidence/failures"
+        )
+    
+        shutil.copytree(
+            original_root / "data/synthetic/controlled_failure",
+            work / "data/synthetic/controlled_failure"
+        )
+    
+        recovery = (
+            work
+            / "evidence/failures/recovery-verification.json"
+        )
+    
+        record = json.loads(recovery.read_text())
+    
+        record["corrected_orders"] = [[101, 99999]]
+    
+        recovery.write_text(json.dumps(record, indent=2))
+    
+        monkeypatch.setattr(
+            isolated_gate, "ROOT", work
+        )
+    
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_approval_remediation.py:295: Failed
+_____________________ test_modified_recovery_sql_rejected ______________________
+
+isolated_gate = <module 'src.approval_workflow' from '<USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/src/approval_workflow.py'>
+tmp_path = PosixPath('<TEMP_DIRECTORY>/T/pytest-of-siddheshnikam/pytest-36/test_modified_recovery_sql_rej0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10439c830>
+
+    def test_modified_recovery_sql_rejected(
+        isolated_gate, tmp_path, monkeypatch
+    ):
+    
+        original_root = isolated_gate.ROOT
+    
+        work = tmp_path / "isolated_project"
+    
+        shutil.copytree(
+            original_root / "evidence/failures",
+            work / "evidence/failures"
+        )
+    
+        shutil.copytree(
+            original_root / "data/synthetic/controlled_failure",
+            work / "data/synthetic/controlled_failure"
+        )
+    
+        recovery = (
+            work
+            / "evidence/failures/recovery-verification.json"
+        )
+    
+        record = json.loads(recovery.read_text())
+    
+        record["corrected_sql"] = (
+            "SELECT order_id, order_total_cents "
+            "FROM orders WHERE status = 'cancelled'"
+        )
+    
+        recovery.write_text(json.dumps(record, indent=2))
+    
+        monkeypatch.setattr(
+            isolated_gate, "ROOT", work
+        )
+    
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_approval_remediation.py:335: Failed
+=========================== short test summary info ============================
+FAILED tests/test_approval_remediation.py::test_metric_version_present - Asse...
+FAILED tests/test_approval_remediation.py::test_verification_status_recorded
+FAILED tests/test_approval_remediation.py::test_approval_expiration_recorded
+FAILED tests/test_approval_remediation.py::test_approval_authorization_recorded
+FAILED tests/test_approval_remediation.py::test_nonapproval_never_authorized[REFUSE]
+FAILED tests/test_approval_remediation.py::test_nonapproval_never_authorized[DEFER]
+FAILED tests/test_approval_remediation.py::test_nonapproval_never_authorized[STOP]
+FAILED tests/test_approval_remediation.py::test_consumption_removes_authorization
+FAILED tests/test_approval_remediation.py::test_revocation_removes_authorization
+FAILED tests/test_approval_remediation.py::test_refused_export_audited - asse...
+FAILED tests/test_approval_remediation.py::test_existing_report_denial_audited
+FAILED tests/test_approval_remediation.py::test_revoked_export_audited - asse...
+FAILED tests/test_approval_remediation.py::test_consumed_export_audited - ass...
+FAILED tests/test_approval_remediation.py::test_modified_recovery_rows_rejected
+FAILED tests/test_approval_remediation.py::test_modified_recovery_sql_rejected
+============================== 15 failed in 0.11s ==============================
+Exit status: 1

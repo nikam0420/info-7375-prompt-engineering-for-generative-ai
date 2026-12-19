@@ -1,0 +1,76 @@
+Recorded: 2026-12-17 18:26:23 EST
+Python 3.12.2
+pytest 9.2.0
+66a8febf191b51732f264c8263caab736696b6eb
+01d6f6bde05fe487fd6ceda3d5f1e0cab717e1c9bb02e073f0d3ac567f1ec36a  src/approval.py
+cd1408f6ae5f68b7a19120c31cceccba0efa2d846286484526bd51a6ec95777a  tests/test_owner_approval.py
+Command: python3 -B -m pytest tests/ -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: <USER_HOME>/Downloads/js3-submission/fall-2026/siddhesh-n/final-project
+collecting ... collected 60 items
+
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_select] PASSED [  1%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_column] PASSED [  3%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_sum] PASSED [  5%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_count] PASSED [  6%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_filter] PASSED [  8%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_sort] PASSED [ 10%]
+tests/test_advanced_permissions.py::test_permitted_analytics[approved_join] PASSED [ 11%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_delete] PASSED [ 13%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_update] PASSED [ 15%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_drop] PASSED [ 16%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_insert] PASSED [ 18%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_multiple_statements] PASSED [ 20%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_unapproved_table] PASSED [ 21%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_file_access] PASSED [ 23%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_network_access] PASSED [ 25%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_install] PASSED [ 26%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_load] PASSED [ 28%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_invalid_sql] PASSED [ 30%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_empty] PASSED [ 31%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_whitespace] PASSED [ 33%]
+tests/test_advanced_permissions.py::test_prohibited_operations[deny_none] PASSED [ 35%]
+tests/test_execution.py::test_valid_revenue_query PASSED                 [ 36%]
+tests/test_execution.py::test_valid_count PASSED                         [ 38%]
+tests/test_execution.py::test_valid_filter PASSED                        [ 40%]
+tests/test_execution.py::test_block_delete PASSED                        [ 41%]
+tests/test_execution.py::test_block_update PASSED                        [ 43%]
+tests/test_execution.py::test_block_drop PASSED                          [ 45%]
+tests/test_execution.py::test_block_unapproved_table PASSED              [ 46%]
+tests/test_execution.py::test_block_multiple_statements PASSED           [ 48%]
+tests/test_execution.py::test_block_external_file PASSED                 [ 50%]
+tests/test_execution.py::test_execution_metadata PASSED                  [ 51%]
+tests/test_execution.py::test_source_preserved_after_refusal PASSED      [ 53%]
+tests/test_execution_limits.py::test_database_read_only PASSED           [ 55%]
+tests/test_execution_limits.py::test_external_access_disabled PASSED     [ 56%]
+tests/test_execution_limits.py::test_extension_autoload_disabled PASSED  [ 58%]
+tests/test_execution_limits.py::test_extension_install_disabled PASSED   [ 60%]
+tests/test_execution_limits.py::test_configuration_locked PASSED         [ 61%]
+tests/test_execution_limits.py::test_row_limit_enforced PASSED           [ 63%]
+tests/test_execution_limits.py::test_timeout_enforced PASSED             [ 65%]
+tests/test_independent_controls.py::test_correct_amount_accepted PASSED  [ 66%]
+tests/test_independent_controls.py::test_overstatement_detected PASSED   [ 68%]
+tests/test_independent_controls.py::test_understatement_detected PASSED  [ 70%]
+tests/test_independent_controls.py::test_one_cent_error_detected PASSED  [ 71%]
+tests/test_independent_controls.py::test_changed_source_refused PASSED   [ 73%]
+tests/test_owner_approval.py::test_valid_approval PASSED                 [ 75%]
+tests/test_owner_approval.py::test_changed_report PASSED                 [ 76%]
+tests/test_owner_approval.py::test_expired_approval PASSED               [ 78%]
+tests/test_owner_approval.py::test_reused_approval PASSED                [ 80%]
+tests/test_owner_approval.py::test_future_approval_rejected PASSED       [ 81%]
+tests/test_reconciliation.py::test_matching_orders PASSED                [ 83%]
+tests/test_reconciliation.py::test_offsetting_errors PASSED              [ 85%]
+tests/test_reconciliation.py::test_missing_order PASSED                  [ 86%]
+tests/test_reconciliation.py::test_unexpected_order PASSED               [ 88%]
+tests/test_reconciliation.py::test_duplicate_order PASSED                [ 90%]
+tests/test_revenue_contract.py::test_correct_revenue PASSED              [ 91%]
+tests/test_revenue_contract.py::test_one_cent_difference PASSED          [ 93%]
+tests/test_revenue_contract.py::test_duplicate_join PASSED               [ 95%]
+tests/test_revenue_contract.py::test_distinct_error PASSED               [ 96%]
+tests/test_sql_permission.py::test_read_approved_data PASSED             [ 98%]
+tests/test_sql_permission.py::test_delete_records PASSED                 [100%]
+
+============================== 60 passed in 1.26s ==============================
+Exit status: 0

@@ -1,0 +1,4 @@
+Generation started: 2026-12-17 17:04:04 EST
+2.1.308 (Claude Code)
+819cf6186c5029ffb1436943ee8995683ff2987d
+f446f96845fb143d36af09b319c60f863000c60bb1937de0d3fbf3ffd241e039  prompts/heldout-generation.md

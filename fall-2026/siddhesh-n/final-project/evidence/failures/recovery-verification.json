@@ -1,0 +1,34 @@
+{
+  "experiment": "CF01",
+  "mode": "Synthetic controlled recovery",
+  "recorded_at": "2026-12-17T22:23:49.984986+00:00",
+  "execution_commit": "cbfb01a2a9fbf3b5e7998001a520b9bce271d4e7",
+  "original_failure_sha256": "99587db58d7a3a740bbe749a5786aca4ae8d6bcf139119f41e7e5d161b67aa28",
+  "independent_check_sha256": "792ab2c3db2fa9d3b6f436ad16fe76b085b3f2bbaaa1fb36d597e43293890f80",
+  "source_fingerprints_match": true,
+  "original_revenue_cents": 30000,
+  "corrected_sql": "\nSELECT order_id, order_total_cents\nFROM orders\nWHERE status = 'completed'\nORDER BY order_id\n",
+  "corrected_orders": [
+    [
+      101,
+      10000
+    ]
+  ],
+  "corrected_revenue_cents": 10000,
+  "reference_revenue_cents": 10000,
+  "reconciliation": {
+    "verified": true,
+    "expected_total_cents": 10000,
+    "actual_total_cents": 10000,
+    "net_difference_cents": 0,
+    "absolute_difference_cents": 0,
+    "missing_ids": [],
+    "unexpected_ids": [],
+    "duplicate_ids": [],
+    "mismatched_ids": []
+  },
+  "verification_passed": true,
+  "human_review": "pending",
+  "automatic_approval": false,
+  "export_performed": false
+}
