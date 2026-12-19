@@ -93,9 +93,11 @@ This editorial cross-check preserves the [19 original judgments](../evidence/aud
 
 **F10 concerns coverage and reviewer access.** The reviewer accurately described missing pytest output in the supplied package. A [115-test log](../evidence/runs/full-suite-115.txt) existed before the review. The [later clone run](../docs/fresh-clone/fresh-clone-tests.txt) shows 151 passing tests. Neither count establishes coverage of every G01–G27 scenario. The original coverage concern stands.
 
-The following tables preserve the original classifications and wording. This correction is an AI-assisted evidence comparison, with no new owner verdict inferred.
+The following tables preserve the original classifications and wording. The project owner subsequently supplied revised judgments for F09 and F10. Sections 14–15 record the final classifications and supporting reasoning.
 
-## 5. Finding adjudication summary
+## 5. Original finding adjudication summary
+
+> Historical record. The original review classified all 19 findings as genuine. The final owner disposition is 17 genuine and two partly false positive findings. See Sections 14–15.
 
 | Classification | Count |
 |---|---:|
@@ -418,7 +420,11 @@ I cannot independently prove that the held-out cases were never accessed before 
 
 ### F09 — Live recovery never observed; recoveries never human-reviewed
 
-**Classification** — GENUINE
+**Original classification** — GENUINE
+
+**Revised owner classification** — PARTLY FALSE POSITIVE
+
+See Section 14 for the revised reasoning and additional supporting evidence.
 
 **Original prediction** — P05
 
@@ -450,7 +456,11 @@ I have not demonstrated live Claude recovery or completed a separate human appro
 
 ### F10 — Acceptance-matrix and component test gaps
 
-**Classification** — GENUINE
+**Original classification** — GENUINE
+
+**Revised owner classification** — PARTLY FALSE POSITIVE
+
+See Section 14 for the revised reasoning and additional supporting evidence.
 
 **Original prediction** — P05
 
@@ -1018,3 +1028,142 @@ Report generation commit `d5d4fc035b2d107f53fb07a3bc3d269a24cbb015`
 Generated 2026-12-19T01:00:41.478095+00:00
 
 Original reviewer SHA-256 `8448d90f6c174955c125f8b96588e00ca54cff0783755b267433d943eeaa0be5`
+
+---
+
+## 14. Revised owner adjudication following final review
+
+**Reviewer:** Siddhesh Vilas Nikam, project owner
+
+**Review date:** December 19, 2026
+
+**Recorded UTC:** 2026-12-19T23:14:07.942883+00:00
+
+### Reason for reconsideration
+
+During the final submission review, I reconsidered
+two findings after examining the distinction between
+the evidence available to Claude and the evidence
+available in my complete project repository.
+
+The original adjudication records are preserved
+to maintain the historical sequence of the audit.
+
+The following judgments supersede my earlier
+interpretation of F09 and F10 for the final
+submission.
+
+### F09 — Recovery review
+
+**Original classification:** Genuine
+
+**Revised owner classification:** Partly false positive
+
+I found two recorded human-approved recoveries,
+so Claude's statement that recoveries were never
+reviewed was inaccurate. However, its concern about
+live-model recovery remains valid because I never
+observed that scenario.
+
+The recorded acceptances concern the controlled
+synthetic JOIN recovery and the public-data rounding
+recovery. They do not establish successful recovery
+by a live model.
+
+They also do not establish authorization for
+production reporting or automatic export.
+
+#### Supporting evidence
+
+- [Synthetic recovery review](../evidence/failures/human-recovery-review.json)
+- [Public rounding recovery review](../evidence/public-data/human-recovery-review.json)
+- [Synthetic recovery verification](../evidence/failures/recovery-verification.json)
+- [Public rounding recovery](../evidence/public-data/rounding-recovery.json)
+
+#### Remaining concern
+
+Successful live-model recovery remains unobserved.
+The simulated recovery demonstration establishes
+behavior under predetermined model proposals.
+
+### F10 — Test execution evidence and coverage
+
+**Original classification:** Genuine
+
+**Revised owner classification:** Partly false positive
+
+Test execution logs already existed in my repository,
+but they were missing from Claude's review package.
+I also realized that having passing tests does not
+automatically prove that every acceptance criterion
+was covered.
+
+Claude was justified in identifying the limitations
+of the supplied review package. A broader inference
+that the project contained no test execution evidence
+would be inaccurate.
+
+The completeness of the acceptance matrix remains
+a legitimate concern.
+
+#### Supporting evidence
+
+- [Earlier 115-test execution](../evidence/runs/full-suite-115.txt)
+- [Fresh GitHub clone execution](../docs/fresh-clone/fresh-clone-tests.txt)
+- [Approval contract and chronology](gates.md)
+
+#### Remaining concern
+
+Passing regression tests establish behavior for
+the examined cases. Complete traceability between
+every acceptance criterion and an executable test
+has not been independently established.
+
+### 15. Updated interpretation of the audit
+
+| Classification | Original | Revised |
+|---|---:|---:|
+| Genuine | 19 | 17 |
+| Partly false positive | 0 | 2 |
+| Fully false positive | 0 | 0 |
+| Total | 19 | 19 |
+
+The revised classifications retain the valid
+technical concerns within both findings.
+
+The changes reflect my subsequent examination
+of previously available evidence.
+
+They do not remove the original findings,
+alter financial measurements, change evaluation
+labels or replace the original adjudication records.
+
+### 16. Lessons for future independent reviews
+
+I would provide future reviewers with a more
+complete evidence inventory, including human
+recovery decisions, acceptance-test mappings
+and execution records.
+
+I would also distinguish findings about missing
+review-package evidence from findings about
+missing implementation behavior.
+
+### 17. Authorship and accountability
+
+I supplied the revised F09 and F10 classifications
+and personal reasoning.
+
+Claude contributed the original technical critique
+and subsequent submission review.
+
+ChatGPT assisted with organizing my responses,
+connecting supporting evidence and formatting
+this amendment.
+
+The original adjudication remains available for
+historical comparison.
+
+- [Original owner adjudication](../evidence/audit/owner-adjudication.json)
+- [Historical technical register](../evidence/audit/finding-register-v2.json)
+- [Original Claude critique](../evidence/audit/claude-review-original.md)

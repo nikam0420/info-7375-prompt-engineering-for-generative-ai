@@ -276,3 +276,143 @@ requirements and the proposed acceptance-test matrix.
 The owner remains responsible for reviewing and
 accepting these requirements before implementation.
 Contract recorded: 2026-12-17 16:33:14 EST
+
+---
+
+## Development chronology and test-first limitations
+
+### Purpose of this disclosure
+
+The development history distinguishes four separate
+forms of evidence:
+
+- Requirements established before implementation.
+- Executable tests committed before implementation.
+- Behavioral tests committed after implementation.
+- Subsequent regression and remediation testing.
+
+These categories provide different levels of evidence
+about the development process.
+
+### Recorded development sequence
+
+The following records come from the original local
+development branch. Dates and times are Eastern Time.
+
+| Development milestone | Original commit | Date and time |
+|---|---|---|
+| Controlled JOIN failure prediction | `0fd5704e` | Dec 17, 2026, 16:29:56 |
+| Approval contract and 27 acceptance criteria | `1d9b4727` | Dec 17, 2026, 16:33:53 |
+| Financial reconciliation tests | `77087695` | Dec 17, 2026, 16:48:45 |
+| Financial reconciliation implementation | `7a28f04c` | Dec 17, 2026, 16:50:57 |
+| Approval workflow implementation | `8c36c7c4` | Dec 17, 2026, 18:28:21 |
+| Approval workflow tests | `d3ef43f4` | Dec 17, 2026, 18:38:59 |
+| Bounded agent-loop contract | `548e84fc` | Dec 17, 2026, 18:43:36 |
+| Agent-loop implementation | `499c9ecd` | Dec 17, 2026, 19:00:55 |
+| Agent behavior tests | `fbfa8788` | Dec 17, 2026, 19:02:03 |
+| Public SQL permission tests | `dea7d9b5` | Dec 18, 2026, 18:04:51 |
+| Public SQL permission implementation | `9750ae7f` | Dec 18, 2026, 18:08:14 |
+| Pre-audit predictions | `50facf1f` | Dec 18, 2026, 18:50:44 |
+| Original Claude critique preserved | `b3b04c0a` | Dec 18, 2026, 19:13:05 |
+| Question-routing regression tests | `d0705edc` | Dec 18, 2026, 19:24:50 |
+| Question-routing implementation changes | `6995da82` | Dec 18, 2026, 19:26:32 |
+
+### Contract-first development
+
+The approval contract established the intended
+permission boundaries, human approval requirements
+and acceptance criteria before the approval workflow
+implementation was committed.
+
+The bounded agent-loop contract established the
+intended recovery policy, memory requirements,
+attempt budget and stopping conditions before
+the agent-loop implementation was committed.
+
+The controlled financial failure prediction also
+preceded the examined implementation commits.
+
+### Executable test-first evidence
+
+The original Git history establishes that dedicated
+test files for financial reconciliation and public
+SQL permissions were committed before their
+corresponding implementation files.
+
+The post-audit question-routing regression tests
+were also committed before the corresponding
+routing implementation changes.
+
+These observations are limited to the examined
+file creation commits.
+
+### Implementation-first exceptions
+
+| Component | Implementation | Dedicated tests | Classification |
+|---|---|---|---|
+| Approval workflow | `8c36c7c4` | `d3ef43f4` | Implementation file committed first |
+| Agent loop | `499c9ecd` | `fbfa8788` | Implementation file committed first |
+
+The dedicated approval workflow and agent behavior
+test files were committed after their respective
+implementation files.
+
+I therefore cannot claim consistent executable
+test-first development across every component.
+
+The earlier written contracts establish intended
+requirements. The later executable tests provide
+behavioral verification and regression protection.
+
+A successful regression suite does not establish
+when its individual tests were originally written.
+
+### Implications for interpretation
+
+The subsequent tests examine important behaviors,
+including recovery, refusal, persistent state,
+attempt limits, approval expiration, revocation
+and single-use export.
+
+Their results support the tested behaviors under
+the documented conditions.
+
+They do not establish that every implementation
+decision was constrained by an executable test
+before the code was developed.
+
+### Evidence limitations
+
+Git commit chronology establishes the recorded
+order of committed files. It cannot independently
+establish the exact time of every uncommitted edit,
+the authorship of every line or the complete
+sequence of interactions with AI systems.
+
+The public submission uses a sanitized publication
+history. Original development commit identifiers
+are retained for traceability, subject to the
+reproducibility limitations documented below.
+
+### Supporting evidence
+
+- [Development chronology](../docs/chronology.md)
+- [Agent-loop contract](../docs/agent-loop-contract.md)
+- [Controlled failure prediction](premortem.md)
+- [Financial reconciliation tests](../tests/test_reconciliation.py)
+- [Approval workflow tests](../tests/test_approval_workflow.py)
+- [Agent behavior tests](../tests/test_agent.py)
+- [Public permission tests](../tests/test_public_permissions.py)
+- [Question-routing tests](../tests/test_question_routing.py)
+- [Evidence register](evidence.md)
+- [Technical audit](audit-note.md)
+- [Frictional record](../FRICTIONAL.md)
+
+### Authorship disclosure
+
+ChatGPT assisted with organizing the chronology
+and interpreting the limitations of Git-based
+development evidence.
+
+The original commit records were examined through
+owner-operated terminal commands.

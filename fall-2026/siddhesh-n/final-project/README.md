@@ -891,9 +891,86 @@ separation of duties remain unresolved.
 
 For the CF01 fixture run `python3 -B -m scripts.human_gate` and select 1. Enter the exact reviewer role `project_owner`. Inspect the report, SQL, fingerprint and destination before choosing APPROVE, REFUSE, DEFER or STOP. Supply a reason. Approval requires the displayed fingerprint. Export is a separate operation. The role check is self-asserted.
 
-For an eligible locally retained live run, substitute its actual ID in `python3 -B -m scripts.review_live_agent RUN_ID`. The public summary alone cannot supply private run state. A new live request requires authorized CLI access.
+### Review the recorded Claude proposal
+
+The submission includes a previously recorded live
+Claude agent proposal for the synthetic CF01 dataset.
+
+Run the following command from the project directory.
+
+```bash
+python3 -B -m scripts.review_live_agent bcda71e2-4b8f-4830-9fea-875d3da34606
+```
+
+The command loads the preserved proposal from the
+included agent-run evidence and validates it before
+presenting the proposed report and fingerprint.
+
+No new Claude request or Claude account is required
+to review this recorded proposal.
+
+The authorized reviewer role is `project_owner`.
+
+The available decisions are APPROVE, REFUSE, DEFER
+and STOP. Approval requires the exact displayed
+fingerprint and a decision reason.
+
+A recorded approval does not automatically export
+the report.
+
+A new live Claude generation requires separately
+authorized CLI access.
+
+This historical review demonstrates the human gate
+using an existing model response. It does not
+demonstrate a new live generation or live recovery.
 
 ## 16. Technical audit and remediation
+
+### Final owner classification summary
+
+The original Claude technical audit identified
+19 findings. I initially classified all 19 as
+genuine.
+
+After examining additional recovery decisions
+and historical test evidence, I revised my
+interpretation of F09 and F10.
+
+| Owner classification | Original | Final |
+|---|---:|---:|
+| Genuine | 19 | 17 |
+| Partly false positive | 0 | 2 |
+| Fully false positive | 0 | 0 |
+| Total | 19 | 19 |
+
+#### F09 — Recovery review
+
+Two controlled recoveries received recorded
+human acceptance. Successful live-model recovery
+remains unobserved.
+
+#### F10 — Test execution evidence
+
+Historical test logs existed outside the original
+review package. Complete acceptance-criterion
+coverage remains unverified.
+
+Both revised classifications retain legitimate
+technical concerns.
+
+The revisions do not alter the original evaluation
+labels, measured results or historical audit records.
+
+#### Audit evidence trail
+
+- [Original Claude critique](evidence/audit/claude-review-original.md)
+- [Historical technical register](evidence/audit/finding-register-v2.json)
+- [Original owner adjudication](evidence/audit/owner-adjudication.json)
+- [Revised owner judgments and Gap Account](packet/audit-note.md)
+- [Development chronology](docs/chronology.md)
+
+
 
 A Claude technical review examined a selected package
 of 69 project files.
@@ -931,7 +1008,7 @@ or require further review.
 - [Original technical critique](evidence/audit/claude-review-original.md)
 - [Audit execution metadata](evidence/audit/claude-audit-metadata-v1.json)
 - [Technical finding register](evidence/audit/finding-register-v2.json) records the earlier remediation snapshot. Its zero completed judgments and PENDING fields reflect that stage.
-- [Owner adjudication](evidence/audit/owner-adjudication.json) records all 19 subsequent decisions. Read the [audit note](packet/audit-note.md) for the later F09 and F10 evidence qualification.
+- [Owner adjudication](evidence/audit/owner-adjudication.json) records all 19 subsequent decisions. Read the [audit note](packet/audit-note.md) for the revised F09 and F10 owner judgments in Sections 14–15.
 - [Historical provenance investigation](evidence/audit/remediation/F01/README.md)
 - [Final audit note and Gap Account](packet/audit-note.md)
 

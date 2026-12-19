@@ -396,3 +396,90 @@ Owner confirmation timestamp (UTC): 2026-12-19T16:20:47.883683+00:00
 I sign for supervised educational demonstrations only. I withhold production authorization. I reviewed the updated scope, evidence corrections and limitations.
 
 Signed by Siddhesh Vilas Nikam on 2026-12-19T22:41:42.217896+00:00 UTC.
+
+---
+
+## Final submission review and renewed owner signature
+
+### Final owner decision
+
+I have reviewed the revised submission documentation,
+including the development chronology, audit
+corrections, personal reflections and AI contribution
+disclosures.
+
+I decided NARROW because the demonstrated controls
+support supervised educational use, while substantial
+uncertainties remain regarding business definitions,
+production security and live-model reliability.
+
+I sign for supervised educational demonstrations
+and withhold authorization for production financial
+reporting and autonomous financial actions.
+
+### Revised audit interpretation
+
+My final classification includes 17 genuine findings
+and two partly false positive findings.
+
+F09 and F10 retain valid technical concerns.
+Their revised classifications reflect additional
+evidence examined after the original adjudication.
+
+The original audit records remain preserved.
+
+### Development process acknowledgment
+
+I acknowledge that the dedicated approval workflow
+and agent-loop test files were committed after
+their corresponding implementation files.
+
+The earlier written contracts and subsequent
+regression results are documented separately.
+
+I do not claim universal executable test-first
+development.
+
+### Verification limitations
+
+I acknowledge the original held-out exact decision
+accuracy of 14/20.
+
+I have not independently established production
+security, general financial correctness across
+organizations, consistent live-model recovery or
+independent stranger-run verification.
+
+The demonstration distinguishes recorded model
+proposals from simulated recovery behavior.
+
+### AI assistance and personal responsibility
+
+I acknowledge the contributions of Claude and
+ChatGPT to implementation, review, debugging,
+reasoning suggestions and documentation.
+
+I retain responsibility for the final judgments,
+release scope, submitted claims and their explanation.
+
+### Reviewed document fingerprints
+
+- `README.md` — `eca2d9e8a06e783070b2fc40465eb0ddfc12265e1c90c79916013f031a363b91`
+- `SOURCES.md` — `afcfb4e8bd782a2bbd26b3b5668c126ae209fcdc4811ce7c1ec2d9d8c08f0602`
+- `FRICTIONAL.md` — `6f234a8a7bd99245892926acefeac561f46ac27ecb215849c748841a641a18bd`
+- `packet/gates.md` — `8e421c4ce1e123dcd0ab56cb363f7b9dc84b1c53448a3cacd7d548f1dda6db5d`
+- `packet/audit-note.md` — `2579c0107f5db8cb947b8de4a6846e8f65d16858518880fa9918d961b94a0afd`
+
+### Signature
+
+Signed by Siddhesh Vilas Nikam
+
+Decision: NARROW
+
+Educational demonstration: AUTHORIZED
+
+Production deployment: WITHHELD
+
+Renewed owner confirmation: CONFIRMED
+
+Confirmation timestamp (UTC): 2026-12-19T23:17:27.038013+00:00

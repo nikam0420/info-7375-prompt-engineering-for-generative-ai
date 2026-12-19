@@ -1422,3 +1422,376 @@ These excerpts use the owner's original words. The date of each response was not
 - **Expectation.** “After seeing so many automated tests pass, I was expecting something close to 100%.” [Held-out results](evidence/evaluation/heldout/results-v1.json)
 - **Disagreement.** “I disagreed with completely stopping the agent whenever an approval expired. I felt blocking that particular export and requesting fresh approval was more practical.” [G05](packet/gates.md)
 - **Next iteration.** “I would also introduce real-world datasets earlier because the rounding experiment exposed issues that my initial synthetic examples didn't cover.” [Rounding experiment](evidence/public-data/rounding-failure.json)
+
+---
+
+## Entry 15 — Checking whether the tests actually came first
+
+**Investigation date:** December 19, 2026
+
+**Preparation timestamp (UTC):** 2026-12-19T23:12:32.065483+00:00
+
+**Classification:** Post-implementation development
+history investigation and AI-assisted reflection.
+
+### What I investigated
+
+During the final submission review, I investigated
+whether the original Git history supported the
+project's test-first development claims.
+
+I had already executed the regression suite and
+reviewed the financial verification results.
+The remaining question was whether the dedicated
+tests had been committed before the implementation
+they were intended to constrain.
+
+### What I checked personally
+
+I returned to the original development repository
+and inspected the creation commits for the approval
+contract, agent-loop contract, implementation files
+and corresponding test files.
+
+I examined Git commit timestamps and ancestry using
+terminal commands.
+
+The inspection included the original development
+branch and the separately published sanitized copy.
+
+### What the evidence showed
+
+The financial reconciliation tests were committed
+before the reconciliation implementation.
+
+The public SQL permission tests were also committed
+before the corresponding implementation.
+
+However, two components had a different sequence.
+
+| Component | Implementation commit | Test commit |
+|---|---|---|
+| Approval workflow | `8c36c7c4` | `d3ef43f4` |
+| Agent loop | `499c9ecd` | `fbfa8788` |
+
+The approval workflow implementation was committed
+approximately eleven minutes before its dedicated
+test file.
+
+The agent-loop implementation was committed
+approximately one minute before its dedicated
+behavioral test file.
+
+The written approval and agent-loop contracts
+preceded their respective implementations.
+
+### An issue with the AI-assisted verification
+
+The initial chronology inspection used several
+incorrect test filenames.
+
+As a result, four components were initially
+classified as requiring further review.
+
+The repository inventory showed that the actual
+test filenames differed from the names assumed
+in the generated verification command.
+
+For example, the SQL permission test file was
+named `test_sql_permission.py`, while the initial
+command searched for `test_permissions.py`.
+
+This demonstrated another verification problem.
+An automated inspection can give an incomplete
+result when its assumptions about the repository
+structure are incorrect.
+
+A missing result from that command was insufficient
+evidence that the corresponding test did not exist.
+
+### What changed in the documentation
+
+The approval contract now distinguishes written
+requirements, executable test-first evidence,
+implementation-first exceptions and subsequent
+regression testing.
+
+The historical commit identifiers and implementation
+sequence have been retained.
+
+The documentation explicitly acknowledges the
+limits of the available chronology.
+
+### What the passing tests establish
+
+The regression results provide evidence that the
+examined implementation satisfies the tested
+conditions.
+
+They cannot establish that every acceptance test
+existed before implementation.
+
+They also cannot establish complete production
+reliability or the correctness of every possible
+financial business definition.
+
+### Proposed improvement for future development
+
+For future components, the acceptance criteria
+should be translated into executable tests and
+committed before implementation begins.
+
+The initial failing test output should be preserved,
+followed by the implementation commit and a separate
+record of the passing tests.
+
+This would make the development sequence easier
+for an external reviewer to verify.
+
+### Remaining limitations
+
+The public repository contains a sanitized
+submission snapshot and supporting chronology.
+
+The original development history remains separately
+preserved. The published chronology does not provide
+independent access to every original commit diff.
+
+Git history also cannot determine the precise
+sequence of uncommitted edits.
+
+### Supporting evidence
+
+- [Approval contract](packet/gates.md)
+- [Development chronology](docs/chronology.md)
+- [Agent-loop contract](docs/agent-loop-contract.md)
+- [Approval workflow tests](tests/test_approval_workflow.py)
+- [Agent behavior tests](tests/test_agent.py)
+- [Reconciliation tests](tests/test_reconciliation.py)
+- [Final audit note](packet/audit-note.md)
+
+### AI assistance and accountability
+
+Claude's additional review raised concerns about
+the development sequence.
+
+ChatGPT assisted with preparing the inspection
+commands, identifying incorrect filename assumptions,
+organizing the observed results and drafting this
+retrospective entry.
+
+The terminal investigation was performed by the
+project owner. This entry is explicitly identified
+as AI-assisted retrospective documentation.
+
+---
+
+## Entry 16 — When Claude became unavailable during my demonstration
+
+**Reflection date:** December 19, 2026
+
+### My personal experience
+
+I was frustrated because Claude stopped working
+while I was preparing the demonstration after
+putting so much effort into the project.
+
+It made me realize how dependent my system was
+on an external service that I couldn't fully control.
+
+### What happened
+
+The live Claude request returned HTTP 403 because
+the active organization role did not provide
+access to the requested feature.
+
+The agent stopped after the model request failed.
+The failed attempt produced no automatic approval
+and no financial report export.
+
+### What I changed
+
+I separated the demonstration of a previously
+recorded Claude proposal from the simulated
+recovery demonstration.
+
+The recorded proposal could be checked locally,
+and the recovery demonstration could exercise
+the actual agent loop and DuckDB execution
+using explicitly identified simulated proposals.
+
+Neither demonstration establishes that Claude
+was available during the failed live request.
+
+### What remains unresolved
+
+External service availability and account
+permissions remain outside the control of
+the local verification system.
+
+Consistent live-model recovery remains unverified.
+
+### Supporting material
+
+- [Demonstration guide](DEMO.md)
+- [Recorded proposal replay](scripts/demo_replay.py)
+- [Recovery demonstration](scripts/demo_recovery.py)
+- [Agent implementation](src/agent.py)
+- [Execution instructions](README.md)
+
+### AI assistance
+
+The personal reaction above was supplied by me.
+ChatGPT assisted with organizing the technical
+context and drafting the supporting explanation.
+
+---
+
+## Entry 17 — Discovering that my tests did not always come first
+
+**Reflection date:** December 19, 2026
+
+### My personal experience
+
+What surprised me most was discovering that the
+approval workflow and agent loop were implemented
+before their corresponding tests.
+
+I had assumed that I followed test-first development
+throughout the project, but the Git history showed
+otherwise.
+
+### What I verified
+
+I examined the original development history using
+Git file creation records and commit ancestry.
+
+The approval workflow implementation was committed
+at `8c36c7c4`, followed by its dedicated tests
+at `d3ef43f4`.
+
+The agent-loop implementation was committed at
+`499c9ecd`, followed by its dedicated tests
+at `fbfa8788`.
+
+These records establish committed file order.
+They cannot establish the exact time of every
+uncommitted edit.
+
+### What changed after the review
+
+I updated the approval contract to acknowledge
+the two implementation-first exceptions.
+
+I retained the original commit references and
+the earlier written contracts.
+
+The passing regression results remain useful
+evidence of tested behavior, but they cannot
+prove a consistent test-first process.
+
+### Supporting material
+
+- [Approval contract and chronology](packet/gates.md)
+- [Development chronology](docs/chronology.md)
+- [Agent behavior tests](tests/test_agent.py)
+- [Approval workflow tests](tests/test_approval_workflow.py)
+
+### AI assistance
+
+Claude raised the development chronology concern.
+
+I supplied my personal reaction and performed
+the terminal investigation.
+
+ChatGPT helped organize the observed sequence
+and supporting documentation.
+
+---
+
+## Entry 18 — Why I rejected stopping the entire agent
+
+**Reflection date:** December 19, 2026
+
+**Classification:** Retrospective reflection on
+an earlier approval-policy decision.
+
+### The recommendation I questioned
+
+I disagreed with Claude's expectation that an
+expired approval should stop the entire agent.
+
+I felt that blocking the export and requesting
+fresh approval was sufficient because the problem
+was with the authorization, not the entire system.
+
+### My reasoning
+
+A financial calculation can remain correct even
+after permission to export it has expired.
+
+The expired authorization must prevent the export.
+A reviewer should be able to examine the current
+proposal again before granting fresh permission.
+
+This distinction influenced how I interpreted
+the difference between BLOCK and STOP during
+the evaluation review.
+
+### What I retained
+
+The system must continue to enforce approval
+expiration, proposal identity, revocation and
+single-use authorization.
+
+An expired approval cannot be reused simply
+because an earlier financial calculation passed.
+
+### What I did not change
+
+I retained the six original held-out disagreements
+and the original 14/20 exact-decision result.
+
+My disagreement with the expected decision labels
+does not justify retrospectively replacing them
+to improve the measured accuracy.
+
+### Remaining limitation
+
+The appropriate response to an expired approval
+depends on the organization's authorization policy.
+
+The educational prototype does not establish
+that this interpretation is appropriate for
+every production environment.
+
+### Supporting material
+
+- [Approval validation](src/approval.py)
+- [Approval workflow](src/approval_workflow.py)
+- [Approval workflow tests](tests/test_approval_workflow.py)
+- [Evaluation report](evaluation/REPORT.md)
+- [Audit note](packet/audit-note.md)
+
+### AI assistance
+
+I supplied the disagreement and my reasoning.
+ChatGPT assisted with organizing the explanation
+and linking the relevant implementation evidence.
+
+---
+
+### Preparation disclosure for the preceding three entries
+
+These reflections were prepared on December 19,
+2026 using my responses to final review questions.
+
+The dates identify the preparation of the
+reflections. Earlier technical events retain
+their separately recorded historical dates.
+
+ChatGPT assisted with organization, expansion
+and formatting. The personal responses were
+provided by the project owner.
+
+Preparation timestamp (UTC): 2026-12-19T23:14:38.699735+00:00
