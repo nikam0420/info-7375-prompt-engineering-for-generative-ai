@@ -18,6 +18,31 @@ Evidence is classified according to how it was obtained.
 | HUMAN | Recorded human decision |
 | AUDIT | Technical critique and follow-up |
 
+### Command index for C01–C16
+
+Run from the project directory after installation. Each row gives a check for the corresponding evidence links below. Inspection commands read historical records only. They do not regenerate model responses, approvals or the UCI workbook. The demo commands and pytest execute code.
+
+| Claim | Command | Result to check |
+|---|---|---|
+| C01 | `python3 -B -m scripts.demo_recovery` | Simulated proposals, $300 rejected and $100 verified |
+| C02 | `tail -n 5 evidence/runs/advanced-permissions-{before,after}.txt` | Earlier failures and later passes |
+| C03 | `python3 -B -m scripts.demo_replay` | DELETE blocked, executed false |
+| C04 | `python3 -B -m pytest tests/test_approval_workflow.py -q` | Approval workflow tests pass |
+| C05 | `cat evidence/model-runs/first-verification.json` | Recorded SQL, query digest and verified synthetic result |
+| C06 | `cat evidence/agent-runs/live-*.json` | Historical HUMAN_REVIEW in one attempt |
+| C07 | `cat evidence/approvals/live-end-to-end.json` | Historical decision and export |
+| C08 | `cat evidence/public-data/duckdb-verification.json` | 19,960 invoices and £10,666,684.544 |
+| C09 | `cat evidence/public-data/rounding-*.json` | Four mismatches before correction, zero after |
+| C10 | `cat evidence/public-data/claude-execution-v1.json` | Verification passed without automatic approval |
+| C11 | `python3 -B -m scripts.inspect_evaluation` | Saved scores 20/20 and 14/20 |
+| C12 | `python3 -B -m scripts.inspect_evaluation` | Held-out financial comparison 7/11 and 11/11 |
+| C13 | `python3 -B -m scripts.inspect_evaluation` | Zero VERIFIED among 13 prohibited cases. The original 16 also include three deferrals |
+| C14 | `cat evidence/audit/remediation/F04/multi-order-agent-results.json` | $975 followed by $650 with simulated proposals |
+| C15 | `grep '^### F[0-9]' evidence/audit/claude-review-original.md` | 19 findings |
+| C16 | `python3 -B -m pytest tests/ -q` | 151 passing tests |
+
+For a separate post-evaluation component run, use `python3 -B -m scripts.inspect_evaluation --rerun`. It reads the previously exposed cases and compares decisions with the saved records. Temporary routing state is discarded. Original evaluation files stay unchanged.
+
 ## 2. Claim-evidence register
 
 ### C01 — A successful query can produce incorrect revenue

@@ -110,6 +110,22 @@ I distinguish performing and reviewing these actions
 from independently authoring every implementation
 detail.
 
+## 7. AI assistance and verification methods
+
+### ChatGPT
+
+ChatGPT assisted with implementation, debugging, test design, documentation, retrospective wording, audit classification suggestions and release preparation. The owner evaluated the results and made the release decision.
+
+| What I checked | How I checked it | What I observed |
+|---|---|---|
+| Duplicate revenue | Compared SQL output with the [CSV reference](evidence/failures/independent-check.json) | $300 versus $100 |
+| Rounding | Reviewed the [corrected invoice comparison](evidence/public-data/rounding-recovery.json) | 19,960 invoices and zero remaining mismatches |
+| Label disagreement | Compared six outcomes to [written gate rules](packet/gates.md) | BLOCK in all six. Original agreement remained 14/20 |
+| Portability | Installed dependencies in a clean environment and ran [pytest](docs/fresh-clone/fresh-clone-tests.txt) | 151 passed on the recorded clone |
+| Release control | Entered STOP during the [recorded demonstration](DEMO.md) | No export |
+
+The clone and video checks occurred after the original confirmation. Section 12 records the limits of these checks.
+
 ### Claude
 
 Claude contributed:
@@ -359,7 +375,11 @@ The final release decision belongs to the project owner.
 
 Project owner: Siddhesh Vilas Nikam
 
-Release recommendation: NARROW
+I decided NARROW because matching calculations can share a business-definition error and production security remains unverified.
+
+Original owner confirmation — NARROW for supervised educational demonstrations only. Production authorization — WITHHELD.
+
+The following confirmation and timestamp belong to the earlier owner-confirmed decision. Later editorial changes and reproduction results are outside that timestamp.
 
 Owner confirmation: CONFIRMED
 
@@ -370,3 +390,9 @@ Repository revision reviewed during preparation:
 `813fb9be980e1164833490d98f726162280ef8c5`
 
 Owner confirmation timestamp (UTC): 2026-12-19T16:20:47.883683+00:00
+
+## Revised owner decision
+
+I sign for supervised educational demonstrations only. I withhold production authorization. I reviewed the updated scope, evidence corrections and limitations.
+
+Signed by Siddhesh Vilas Nikam on 2026-12-19T22:41:42.217896+00:00 UTC.

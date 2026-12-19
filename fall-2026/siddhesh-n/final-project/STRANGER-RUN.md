@@ -626,3 +626,7 @@ this documentation.
 
 I executed the fresh GitHub clone, dependency
 installation, regression tests and demonstrations.
+
+## Later AI-assisted verification
+
+In a separate Linux Python 3.12 environment, ChatGPT installed the pinned dependencies and ran the suite from an extracted copy of the December 19 submission. All 151 tests passed. The recorded SQL replay blocked DELETE and the simulated recovery reached HUMAN_REVIEW without export. On the revised package, the offline component rerun reproduced the original 20/20 and 14/20 decision counts. No new Claude generation was requested. This was an automated check on previously seen cases. The independent human test remains outstanding.

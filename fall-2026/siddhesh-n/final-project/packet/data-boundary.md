@@ -10,6 +10,22 @@ release while limiting unnecessary data exposure.
 The project owner is responsible for maintaining
 these boundaries.
 
+### Source classes and handling rules
+
+The first column describes content. Access and retention are separate controls. Apply the most restrictive relevant handling rule to mixed records.
+
+| Class | Sources and files | Handling |
+|---|---|---|
+| Public | UCI Online Retail workbook and its derived financial values, published dependency information | Cite the source. Keep raw rows and invoice-level derivatives local |
+| Synthetic | CF01 and multi-order CSVs, development and held-out inputs, fixture reports | Share only invented examples |
+| Internal | Code, prompts, plans, model outputs, run memory, approval database, evaluation logs, generated reports and evidence | Publish reviewed code and minimized evidence only. Keep raw conversations, authentication material and approval storage private |
+| Personal | Retail customer identifiers, author and reviewer identifiers, narration, paths and account details | Exclude customer IDs from analysis. Limit owner attribution to submission needs. Remove incidental identifiers |
+| Unknown | Unclassified uploads, new columns and external inputs of unclear origin | Stop ingestion. Establish provenance and permission or delete the copy |
+
+**Affected people and contestability.** The UCI records describe transactions involving a UK retailer's customers. The [source record](../SOURCES.md) documents public release and attribution. Individual consent to this particular analysis has not been established. No individual eligibility, customer scoring or employment decision is authorized. Invoice IDs can still support linkage, so keep row-level records local.
+
+A person questioning a total can contact the project owner through the course channel with the run ID and disputed rule. Do not send customer data through a public issue. The proposed procedure is to suspend use, compare source scope and rule versions, reproduce the calculation, document the disposition and require fresh review of any corrected report. Escalate unresolved source errors to the data provider. This is a proposed human process. The prototype has no automated appeals service.
+
 ## 2. Data classification
 
 | Data category | Classification | Permitted use |

@@ -172,3 +172,7 @@ document using recorded project evidence.
 The project owner remains responsible for reviewing
 the claims and deciding whether they accurately
 represent the completed work.
+
+## When use is inappropriate
+
+Stop if provenance, authority or independent verification is unavailable. Defer an undefined metric or reporting period. A reviewer must resolve those questions before use. Do not apply this prototype to customer decisions, payroll, payments, audited statements or external distribution. See the [data boundary and contest procedure](data-boundary.md).

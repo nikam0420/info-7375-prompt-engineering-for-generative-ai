@@ -85,6 +85,16 @@ Prediction matching is retrospective and AI-assisted.
 A finding mapped to a broad prediction does not establish
 that its precise mechanism was anticipated.
 
+### Evidence correction after the original adjudication
+
+This editorial cross-check preserves the [19 original judgments](../evidence/audit/owner-adjudication.json). The [technical register](../evidence/audit/finding-register-v2.json) predates them. Its pending fields describe that earlier snapshot. The [review manifest](../evidence/audit/review-package-manifest.json) limits what the reviewer could see.
+
+**F09 has two claims.** Live model recovery remains unobserved. The broad claim that no recovery received human review is incorrect across the full project. The [CF01 decision](../evidence/failures/human-recovery-review.json) on December 17 and [rounding decision](../evidence/public-data/human-recovery-review.json) on December 18 both record ACCEPT before the critique. Their reviewed hashes match the [CF01 correction](../evidence/failures/recovery-verification.json) and [rounding correction](../evidence/public-data/rounding-recovery.json). The earlier pending fields describe the moment of calculation. Neither acceptance establishes live model recovery, approval of the later multi-order report or production authority.
+
+**F10 concerns coverage and reviewer access.** The reviewer accurately described missing pytest output in the supplied package. A [115-test log](../evidence/runs/full-suite-115.txt) existed before the review. The [later clone run](../docs/fresh-clone/fresh-clone-tests.txt) shows 151 passing tests. Neither count establishes coverage of every G01–G27 scenario. The original coverage concern stands.
+
+The following tables preserve the original classifications and wording. This correction is an AI-assisted evidence comparison, with no new owner verdict inferred.
+
 ## 5. Finding adjudication summary
 
 | Classification | Count |

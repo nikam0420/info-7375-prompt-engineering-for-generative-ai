@@ -9,6 +9,45 @@ Fall 2026 Final Project
 
 **Project status:** Supervised educational prototype
 
+## Review CheckedSQL in three minutes
+
+A $100 order joined to its three line items produced $300. CheckedSQL caught the repeated order ID, used the discrepancy to request a correction and stopped at human review. [Watch the 3:53 demo](https://northeastern.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=808fd700-0ca1-472a-b321-b52501645683) or run the example below.
+
+**Setup** · From this folder use Python 3.12 and a fresh environment. The NumPy 2.5.5 pin requires Python 3.12 or later. Newer Python versions have not been tested here.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+```
+
+**Three offline checks** · No Claude account is needed after installation.
+
+```bash
+python3 -B -m scripts.demo_replay
+python3 -B -m scripts.demo_recovery
+python3 -B -m scripts.inspect_evaluation --rerun
+```
+
+1. Replay the December 17 Claude proposal. DuckDB should return $100 and the permission check should reject DELETE.
+2. Run the real loop with two scripted proposals. Expect $300, then $100, then HUMAN_REVIEW. Live model recovery remains unobserved.
+3. Re-evaluate the already seen component cases. First-run scores were 20/20 development and **14/20 held-out**. Six STOP labels produced BLOCK. Omit `--rerun` to score saved decisions only. The historical producers protect existing evidence.
+
+**Decision · NARROW.** I authorize supervised educational demonstrations only. A shared mistake in the revenue definition can survive reconciliation. The single-order example also misses an omitted status filter. The [multi-order experiment](evidence/audit/remediation/F04/multi-order-agent-results.json) exposes that error at $880 versus $650.
+
+| Agent responsibility | Inspect |
+|---|---|
+| Observe, decide, retry and stop | [run_agent](src/agent.py) and [resolve_question](src/question_policy.py) · three attempts, 60-second budget |
+| Model and database tools | [call_claude](src/agent.py) and [execute_checked_sql](src/executor.py) |
+| Permissions | [check_sql_permission](src/permissions.py) and [open_restricted_database](src/executor.py) |
+| Memory and exits | [save_state and finish inside run_agent](src/agent.py) · per-run state under private/agent-runs |
+| Verification | [calculate_reference](src/reference.py) and [reconcile_orders](src/reconciliation.py) |
+| Human gate | [main](scripts/human_gate.py), [record_decision and export_report](src/approval_workflow.py) |
+
+**The gate** connects the [contract](packet/gates.md) to the [early tests](evidence/runs/pre-implementation-tests.txt). **The sign-off** records [scope and unchecked risks](SIGN-OFF.md). **The driver's seat** assigns responsibility in [section 8](SIGN-OFF.md) and [the reflection](packet/transfer-reflection.md).
+
+[Evidence and commands](packet/evidence.md) · [Development chronology](docs/chronology.md) · [Reproduction limits](STRANGER-RUN.md)
+
 ## Watch the project demonstration
 
 [**Watch CheckedSQL — 3 minutes 53 seconds**](https://northeastern.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=808fd700-0ca1-472a-b321-b52501645683)
@@ -848,6 +887,12 @@ separation of duties remain unresolved.
 
 [Read the complete approval contract](packet/gates.md)
 
+### Which report am I reviewing?
+
+For the CF01 fixture run `python3 -B -m scripts.human_gate` and select 1. Enter the exact reviewer role `project_owner`. Inspect the report, SQL, fingerprint and destination before choosing APPROVE, REFUSE, DEFER or STOP. Supply a reason. Approval requires the displayed fingerprint. Export is a separate operation. The role check is self-asserted.
+
+For an eligible locally retained live run, substitute its actual ID in `python3 -B -m scripts.review_live_agent RUN_ID`. The public summary alone cannot supply private run state. A new live request requires authorized CLI access.
+
 ## 16. Technical audit and remediation
 
 A Claude technical review examined a selected package
@@ -885,7 +930,8 @@ or require further review.
 
 - [Original technical critique](evidence/audit/claude-review-original.md)
 - [Audit execution metadata](evidence/audit/claude-audit-metadata-v1.json)
-- [Technical finding register](evidence/audit/finding-register-v2.json)
+- [Technical finding register](evidence/audit/finding-register-v2.json) records the earlier remediation snapshot. Its zero completed judgments and PENDING fields reflect that stage.
+- [Owner adjudication](evidence/audit/owner-adjudication.json) records all 19 subsequent decisions. Read the [audit note](packet/audit-note.md) for the later F09 and F10 evidence qualification.
 - [Historical provenance investigation](evidence/audit/remediation/F01/README.md)
 - [Final audit note and Gap Account](packet/audit-note.md)
 
@@ -957,9 +1003,9 @@ CheckedSQL currently has the following limitations:
 Correct financial reconciliation cannot establish
 that the underlying business definition is appropriate.
 
-## 21. Release recommendation
+## 21. Release decision
 
-The current recommended disposition is NARROW.
+I decided NARROW because both calculations can agree on an incorrect definition of revenue. I authorize supervised educational demonstrations only.
 
 CheckedSQL is suitable for supervised educational
 demonstration and further experimentation.

@@ -256,7 +256,7 @@ supports the expanded responsibility.
 
 ## 12. Release decision
 
-My current release recommendation is NARROW.
+I decided NARROW because I can demonstrate error detection but cannot establish that the business rules fit another company.
 
 I would retain CheckedSQL as a supervised educational
 and portfolio demonstration.

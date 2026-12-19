@@ -220,6 +220,8 @@ The original two entries remain preserved.
 
 ## Entry 03 — When the SQL permission policy became too restrictive
 
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
+
 ### What happened
 
 The initial SQL permission implementation passed
@@ -297,6 +299,8 @@ features require further evaluation.
 
 ## Entry 04 — Approval expiration and unexpected timestamps
 
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
+
 ### What happened
 
 The approval workflow required an expiration period
@@ -373,6 +377,8 @@ sources would require additional infrastructure.
 ---
 
 ## Entry 05 — Human approval and the second export attempt
+
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
 
 ### What happened
 
@@ -468,6 +474,8 @@ organizational authentication.
 
 ## Entry 06 — A financial error hidden by rounding
 
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
+
 ### What happened
 
 The public retail dataset contained 541,909
@@ -560,6 +568,8 @@ value and does not establish net revenue.
 
 ## Entry 07 — The disappointing 70 percent held-out result
 
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
+
 ### What happened
 
 After seeing the development evaluation achieve
@@ -651,6 +661,8 @@ for stronger conclusions.
 
 ## Entry 08 — Disagreeing with Claude about BLOCK and STOP
 
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
+
 ### The disagreement
 
 One of the held-out scenarios involved an unchanged
@@ -703,7 +715,7 @@ ChatGPT assisted with decision recommendations,
 classification suggestions, policy references
 and the wording of adjudication reasons.
 
-The project owner entered and confirmed the
+I entered and confirmed the
 recorded judgments.
 
 The adjudication occurred after the original results
@@ -747,6 +759,8 @@ The original held-out accuracy remains 70 percent.
 ---
 
 ## Entry 09 — When a reviewer could not reproduce the evidence
+
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
 
 ### What happened
 
@@ -843,6 +857,8 @@ The original model generation was not repeated.
 
 ## Entry 10 — Why a single successful order was insufficient
 
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
+
 ### What happened
 
 The original live agent demonstration returned
@@ -936,6 +952,8 @@ that a live model will recover equally well.
 
 ## Entry 11 — Verification and accountability at the approval gate
 
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
+
 ### What happened
 
 The technical audit identified three related
@@ -1019,6 +1037,8 @@ engineering.
 
 ## Entry 12 — What I would change before trusting the system
 
+Retrospective prepared December 19, 2026 (UTC). AI-assisted wording.
+
 ### The most frustrating experience
 
 The most frustrating part of building CheckedSQL
@@ -1076,7 +1096,7 @@ demonstrates the remaining uncertainty.
 
 ### Release recommendation
 
-My current recommendation is NARROW.
+I decided NARROW because I would want an experienced financial analyst to review the business definitions before relying on the reports.
 
 I would retain CheckedSQL as a supervised educational
 and portfolio demonstration.
@@ -1266,7 +1286,7 @@ ChatGPT assisted with diagnosis, implementation
 correction, reproduction commands, evidence
 organization and drafting this reflection.
 
-The project owner executed the clean environments
+I executed the clean environments
 and supplied the observed terminal results.
 
 Entry recorded (UTC): 2026-12-19T16:12:13.532970+00:00
@@ -1393,3 +1413,12 @@ CLI output are excluded from the public distribution.
 This entry was drafted retrospectively with ChatGPT
 assistance using the observed terminal output and
 project development history.
+
+## Owner responses preserved from project review
+
+These excerpts use the owner's original words. The date of each response was not separately recorded. Entries 03–12 share the preparation date disclosed above.
+
+- **Unexpected result.** “The most frustrating part was seeing the SQL query run successfully and still return $300 instead of $100.” [JOIN evidence](evidence/failures/join-failure.json)
+- **Expectation.** “After seeing so many automated tests pass, I was expecting something close to 100%.” [Held-out results](evidence/evaluation/heldout/results-v1.json)
+- **Disagreement.** “I disagreed with completely stopping the agent whenever an approval expired. I felt blocking that particular export and requesting fresh approval was more practical.” [G05](packet/gates.md)
+- **Next iteration.** “I would also introduce real-world datasets earlier because the rounding experiment exposed issues that my initial synthetic examples didn't cover.” [Rounding experiment](evidence/public-data/rounding-failure.json)

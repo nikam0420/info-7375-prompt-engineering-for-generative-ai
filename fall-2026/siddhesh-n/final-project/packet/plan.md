@@ -40,6 +40,25 @@ identified as simulated.
 | 11 | Review package | Human decision | Persistent authorization |
 | 12 | Valid authorization | Local export | Report and audit evidence |
 
+### Evidence at each handoff
+
+Each row corresponds to the numbered sequence above. The records span separate experiments. They do not represent a single live recovery.
+
+| Stage | Check before continuing | Evidence |
+|---|---|---|
+| 1 | Unsupported question defers | [Routing tests](../tests/test_question_routing.py) |
+| 2 | Fixture produces a reference | [Independent calculation](../evidence/failures/independent-check.json) |
+| 3 | Prompt and response recorded | [Generation metadata](../evidence/model-runs/first-run-metadata.txt) |
+| 4 | Invalid model output stops the loop | [Agent tests](../tests/test_agent.py) |
+| 5 | Reject forbidden SQL | [Replay log](../docs/fresh-clone/fresh-clone-replay.txt) |
+| 6 | Enforce read-only execution and timeout | [Execution tests](../tests/test_execution.py) and [limits](../tests/test_execution_limits.py) |
+| 7 | Reject incorrect output shape | [Agent tests](../tests/test_agent.py) |
+| 8 | Require matching orders and totals | [Verification](../evidence/model-runs/first-verification.json) |
+| 9 | Retry within budget or stop | [Simulated recovery](../docs/fresh-clone/fresh-clone-recovery.txt) |
+| 10 | Bind proposal to reviewed content | [Live run](../evidence/agent-runs/live-bcda71e2-4b8f-4830-9fea-875d3da34606.json) |
+| 11 | Require an explicit human decision | [Approval record](../evidence/approvals/CF01-approval.json) |
+| 12 | Consume valid approval once | [Workflow tests](../tests/test_approval_workflow.py) and [historical report](../evidence/approvals/CF01-exported-report.json) |
+
 ## 4. Dependency requirements
 
 Each consequential operation depends on the
