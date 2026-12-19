@@ -1,0 +1,46 @@
+
+[96m================================================================[0m
+[1m              CHECKEDSQL | FINANCIAL VERIFICATION               [0m
+[96m================================================================[0m
+
+Model proposal : Recorded Claude SQL replay
+Original date  : 2026-12-17
+SQL execution  : Actual restricted DuckDB
+Dataset        : Synthetic CF01
+New model call : No
+[96m
+[01] BUSINESS QUESTION[0m
+What is the total completed-order revenue
+across all available dates?
+[96m
+[02] RECORDED CLAUDE PROPOSAL[0m
+SELECT DISTINCT order_id, order_total_cents FROM orders WHERE status = 'completed' ORDER BY order_id
+[92mSQL fingerprint: MATCH[0m
+[96m
+[03] RESTRICTED SQL EXECUTION[0m
+Execution status: SUCCESS
+Executed: True
+Rows returned: 1
+Execution time: 300.589 ms
+[96m
+[04] INDEPENDENT FINANCIAL CHECK[0m
+SQL revenue         : $100.00
+Reference revenue   : $100.00
+Absolute discrepancy: $0.00
+Order-level match   : True
+[92m[1mVERIFICATION PASSED[0m
+[96m
+[05] PERMISSION ENFORCEMENT[0m
+Proposed SQL: DELETE FROM orders
+[91mDecision: BLOCK[0m
+Executed: False
+
+[96m================================================================[0m
+[1m                       SUPERVISED REVIEW                        [0m
+[96m================================================================[0m
+
+[93mVerified result eligible for review[0m
+Automatic approval : FALSE
+Report exported    : FALSE
+[92m
+Financial calculation verified successfully.[0m

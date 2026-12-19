@@ -482,3 +482,147 @@ The original review conversation is retained privately
 and is excluded from the project distribution.
 
 Documentation timestamp (UTC): 2026-12-19T18:48:50.638418+00:00
+
+## Final owner-operated GitHub clone reproduction
+
+### Purpose
+
+After publishing the sanitized CheckedSQL implementation
+to GitHub, I performed an additional reproduction using
+a separate clone and a newly created Python virtual
+environment.
+
+This exercise checked whether the published project
+could run independently of my original development
+directory and its existing virtual environment.
+
+### Reproduction identity
+
+| Property | Recorded value |
+|---|---|
+| Operator | Siddhesh Vilas Nikam |
+| Relationship | Project owner and developer |
+| Date | December 19, 2026 |
+| Environment | macOS |
+| Python | 3.12.2 |
+| pytest | 9.2.0 |
+| Branch | siddhesh-n-final-public |
+| Tracked project files | 176 |
+| Independent human reviewer | Pending |
+
+Tested implementation commit:
+
+    8516fd8f3f6ffb0a8fde132c83eb5cf0523cdfe4
+
+[View the tested implementation](https://github.com/nikam0420/info-7375-prompt-engineering-for-generative-ai/tree/8516fd8f3f6ffb0a8fde132c83eb5cf0523cdfe4/fall-2026/siddhesh-n/final-project)
+
+### Reproduction procedure
+
+I downloaded the published branch using a fresh
+GitHub clone with sparse checkout, entered the
+final-project directory and created a new virtual
+environment.
+
+The following commands were used to install and
+exercise the local implementation.
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python3 -m pip install -r requirements.txt
+    python3 -m pip check
+    python3 -B -m pytest tests/ -q
+    python3 -B -m scripts.demo_replay
+    python3 -B -m scripts.demo_recovery
+
+### Observed regression results
+
+| Measurement | Result |
+|---|---|
+| Dependency installation | Successful |
+| Dependency compatibility | No broken requirements |
+| Automated tests passed | 151 |
+| Automated tests failed | 0 |
+| Test execution time | 16.42 seconds |
+| Test exit status | 0 |
+| Final Git working tree | Clean |
+
+### Recorded SQL proposal replay
+
+The replay executed the previously recorded SQL
+proposal against the synthetic financial dataset.
+
+| Measurement | Observed result |
+|---|---|
+| SQL revenue | $100.00 |
+| Independent reference | $100.00 |
+| Absolute discrepancy | $0.00 |
+| Order-level match | True |
+| DELETE permission | BLOCK |
+| DELETE executed | False |
+| Automatic approval | False |
+| Report exported | False |
+
+### Agent recovery demonstration
+
+The recovery experiment supplied predetermined model
+proposals to the implemented agent loop.
+
+The first proposal introduced duplicate revenue through
+an incorrect JOIN. Financial verification identified
+the discrepancy and supplied corrective feedback.
+
+The corrected proposal passed reconciliation.
+
+| Measurement | Observed result |
+|---|---|
+| Attempts used | 2 of 3 |
+| Corrected revenue | $100.00 |
+| Independent reference | $100.00 |
+| Final absolute difference | $0.00 |
+| Final agent status | HUMAN_REVIEW |
+| Approved | False |
+| Export performed | False |
+| Model proposals | Simulated |
+| New live Claude request | No |
+
+### Preserved execution records
+
+- [Fresh-clone regression output](docs/fresh-clone/fresh-clone-tests.txt)
+- [SQL replay output](docs/fresh-clone/fresh-clone-replay.txt)
+- [Recovery demonstration output](docs/fresh-clone/fresh-clone-recovery.txt)
+- [Reproduction fingerprints](docs/fresh-clone/manifest.json)
+
+### Remaining verification limitations
+
+I performed this reproduction myself on the same
+physical computer used during development.
+
+The fresh clone and separate virtual environment
+reduced dependence on existing project files and
+installed Python packages.
+
+The reproduction did not establish installation
+success for an unfamiliar human operator, unrestricted
+cross-platform compatibility or continuing access
+to the Claude service.
+
+The original clean archive failure and its subsequent
+correction remain documented in this record.
+
+Independent human stranger-run verification remains
+pending. This owner-operated reproduction follows the
+alternative procedure described in the assignment.
+
+The tested commit identifies the implementation used
+during reproduction. Subsequent documentation commits
+may preserve these results without changing the
+implementation.
+
+### AI assistance
+
+ChatGPT assisted with preparing terminal commands,
+organizing the reproduction evidence and drafting
+this documentation.
+
+I executed the fresh GitHub clone, dependency
+installation, regression tests and demonstrations.

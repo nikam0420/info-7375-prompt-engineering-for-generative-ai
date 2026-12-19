@@ -1,0 +1,72 @@
+
+[96m================================================================[0m
+[1m                CHECKEDSQL | AGENT RECOVERY LOOP                [0m
+[96m================================================================[0m
+
+Model proposals : SIMULATED
+Agent loop      : ACTUAL
+SQL execution   : ACTUAL DUCKDB
+Verification    : INDEPENDENT CSV REFERENCE
+Attempt budget  : 3
+[96m
+Running bounded agent loop...[0m
+Observed attempts: 2
+Run ID: dc048a1a-8970-4889-b266-e8f4c969a477
+
+[96m================================================================[0m
+[1m                  ATTEMPT 01 | INCORRECT JOIN                   [0m
+[96m================================================================[0m
+
+[91mSELECT o.order_id, o.order_total_cents
+FROM orders o
+JOIN order_items i ON o.order_id = i.order_id
+WHERE o.status = 'completed'
+ORDER BY o.order_id[0m
+
+FINANCIAL COMPARISON
+SQL revenue           : $300.00
+Independent reference : $100.00
+Absolute difference   : $200.00
+Duplicate order IDs   : [101]
+[91m[1m
+VERIFICATION FAILED[0m
+Observed agent stage: RECOVER
+[93m[1m
+RECOVERY FEEDBACK[0m
+Financial reconciliation failed. Check for duplicate order IDs, missing orders, incorrect JOINs and incorrect financial aggregation. Return one row per eligible completed order.
+[95m
+Retry initiated within attempt budget.[0m
+
+[96m================================================================[0m
+[1m                  ATTEMPT 02 | CORRECTED QUERY                  [0m
+[96m================================================================[0m
+
+[92mSELECT order_id, order_total_cents
+FROM orders
+WHERE status = 'completed'
+ORDER BY order_id[0m
+
+FINANCIAL COMPARISON
+SQL revenue           : $100.00
+Independent reference : $100.00
+Absolute difference   : $0.00
+Duplicate order IDs   : []
+[92m[1m
+VERIFICATION PASSED[0m
+Observed agent stage: VERIFIED
+
+[96m================================================================[0m
+[1m                      FINAL AGENT DECISION                      [0m
+[96m================================================================[0m
+
+Attempts used     : 2 / 3
+Model calls       : 2
+Final status      : [92mHUMAN_REVIEW[0m
+Approved          : False
+Export performed  : False
+[92m[1m
+RECOVERY SUCCESSFUL[0m
+[93mVerified result awaiting human review.[0m
+
+Simulation disclosed: YES
+Live Claude request: NO

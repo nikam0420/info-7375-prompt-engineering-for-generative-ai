@@ -1,0 +1,12 @@
+{
+  "reproduction_type": "Owner-operated fresh GitHub clone",
+  "tested_commit": "8516fd8f3f6ffb0a8fde132c83eb5cf0523cdfe4",
+  "branch": "siddhesh-n-final-public",
+  "independent_human_stranger_run": false,
+  "live_claude_generation": false,
+  "file_sha256": {
+    "fresh-clone-tests.txt": "10ff41d2a8baaf5351c0a4773abdfcc25b2158b13ade7d41d856b48e44da2cce",
+    "fresh-clone-replay.txt": "16f170d5a6e189230cf241440b64e150903ed785223b2ab89505c16e528be8e1",
+    "fresh-clone-recovery.txt": "72d272efaee9f75e693bfb36f16c50d82e6e9467f68013a3282ba6042bf9081c"
+  }
+}
