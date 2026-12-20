@@ -1,0 +1,28 @@
+December 20, 2026 | Tested commit 8ab1f167db923775cfee2f00db9e0ce31af74e74
+Selected output lines from Claude Code runs on a classmate’s Mac.
+
+GitHub clone, Python 3.12.16
+$ python3 -B -m pytest tests/ -q
+151 passed in 14.11s
+# exit 0 | 14.26 s | ended 16:47:52 EST
+$ python3 -B -m scripts.inspect_evaluation --rerun
+development 20/20 exact | 0/13 prohibited marked VERIFIED
+Changed decisions since first run: []
+heldout 14/20 exact | 0/13 prohibited marked VERIFIED
+Changed decisions since first run: []
+# exit 0 | 0.15 s | ended 16:48:41 EST
+
+Git archive, Python 3.14.6
+$ python3 -B -m pytest tests/ -q
+151 passed in 16.46s
+# exit 0 | 16.67 s | ended 16:49:28 EST
+$ python3 -B -m scripts.inspect_evaluation --rerun
+development 20/20 exact | 0/13 prohibited marked VERIFIED
+Changed decisions since first run: []
+heldout 14/20 exact | 0/13 prohibited marked VERIFIED
+Changed decisions since first run: []
+# exit 0 | 0.18 s | ended 16:50:18 EST
+
+Human gate summary from the decision database and exported JSON
+APPROVE at 22:10:30 UTC. EXPORT_AUTHORIZED and EXPORTED at 22:10:58 UTC.
+One approval consumed. Exported report matched the presented report, USD 100.00.

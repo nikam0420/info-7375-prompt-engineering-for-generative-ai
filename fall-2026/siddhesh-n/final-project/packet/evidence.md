@@ -378,3 +378,8 @@ mapping and summarizing measured results.
 
 The project owner remains responsible for reviewing
 the accuracy and limitations of these claims.
+
+
+## December 20 — External reproduction of the December 19 commit
+
+The [run record](../STRANGER-RUN.md) separates human gate actions from Claude Code’s execution. The [selected log excerpts](../evidence/stranger-run/summary.txt) show the two regression runs and evaluation results. The classmate ran the interactive steps of `python3 -B -m scripts.human_gate` and completed approval followed by a separate export.

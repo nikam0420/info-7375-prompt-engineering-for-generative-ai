@@ -483,3 +483,8 @@ Production deployment: WITHHELD
 Renewed owner confirmation: CONFIRMED
 
 Confirmation timestamp (UTC): 2026-12-19T23:17:27.038013+00:00
+
+
+## December 20 — Reproduction status update
+
+The December 19 signature, pending statements and document hashes above refer to commit `8ab1f167db923775cfee2f00db9e0ce31af74e74`. The [subsequent classmate review](STRANGER-RUN.md) adds independent human gate use with AI-assisted setup. The classmate tested the earlier version. The release scope remains NARROW. This note does not extend the earlier signature to revised files.

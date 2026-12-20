@@ -1,5 +1,19 @@
 # CheckedSQL — Reproducibility and Stranger-Run Report
 
+## December 20, 2026 · Independent classmate review with AI-assisted setup
+
+An INFO 7375 classmate who did not build CheckedSQL tested the published [December 19 version](https://github.com/nikam0420/info-7375-prompt-engineering-for-generative-ai/tree/8ab1f167db923775cfee2f00db9e0ce31af74e74/fall-2026/siddhesh-n/final-project) on a separate Mac. The participant is identified by role for privacy.
+
+**Who ran what.** At the classmate’s request, Claude Code used the Canvas and README instructions to set up fresh environments and run the offline checks. The classmate personally entered the gate responses, reviewed the proposal, approved it, exported it in a separate step and supplied usability observations. This demonstrates independent human use of the gate. Installation was AI-assisted.
+
+**Setup and results.** A first attempt picked up a parent pytest configuration. The runner set it aside and repeated the checks outside that directory. Both the Python 3.12.16 GitHub clone and a Python 3.14.6 Git archive without Git metadata passed 151 tests. Both reproduced 20/20 development and 14/20 held-out decisions. The scripted recovery used real DuckDB execution. The runner did not test the Canvas ZIP directly. A subsequent ChatGPT-assisted comparison matched all 182 source hashes to the December 19 submission copy, excluding the MP4. See [selected evidence](evidence/stranger-run/summary.txt).
+
+**Where the classmate got stuck.** The classmate initially entered APPROVE in the role field and closed that session before a decision was saved. On retry, the classmate entered `project_owner`, confirmed the $100 result and fingerprint, and chose APPROVE. Export required a separate decision ID. The classmate estimated 15–20 minutes including the retry. The classmate understood the $300 duplicate JOIN example and suggested clearer role guidance and a warning about the pauses.
+
+**What changed.** The [README](README.md) now separates the role from the decision, explains demo pauses, shows a sparse clone, clarifies Python selection and describes test isolation. Immediate role validation and a project pytest configuration remain proposals. This update changes documentation only.
+
+**Limits.** The runner did not try a new live model request, revocation, refusal, deferral or a second manual export. The self-declared role does not authenticate identity. The classmate has not retested these documentation changes. The following December 19 records describe the earlier status. Their pending entries apply to that date.
+
 ## 1. Verification status
 
 | Verification activity | Status |

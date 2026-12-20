@@ -11,9 +11,22 @@ Fall 2026 Final Project
 
 ## Review CheckedSQL in three minutes
 
+**From GitHub** · To retrieve just the project, run these commands in a new directory. If you already extracted the ZIP, open its `final-project` folder and skip the Git commands.
+
+```bash
+git clone --filter=blob:none --sparse --branch siddhesh-n-final-public https://github.com/nikam0420/info-7375-prompt-engineering-for-generative-ai.git checkedSQL-review
+cd checkedSQL-review
+git sparse-checkout set fall-2026/siddhesh-n/final-project
+cd fall-2026/siddhesh-n/final-project
+```
+
+Use a directory outside other Python projects so a parent pytest configuration cannot affect discovery. To set the project root explicitly, run `python3 -B -m pytest -c /dev/null --rootdir=. tests/ -q` on macOS.
+
+**During the demos** · Expect pauses of roughly 20–30 seconds. In the human gate, choose option 1. At **Reviewer role** enter `project_owner`. Wait for the separate decision prompt before entering APPROVE, REFUSE, DEFER or STOP. Inspect the proposal before deciding. Approval alone writes no report. Option 2 separately exports an approved report.
+
 A $100 order joined to its three line items produced $300. CheckedSQL caught the repeated order ID, used the discrepancy to request a correction and stopped at human review. [Watch the 3:53 demo](https://northeastern.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=808fd700-0ca1-472a-b321-b52501645683) or run the example below.
 
-**Setup** · From this folder use Python 3.12 and a fresh environment. The NumPy 2.5.5 pin requires Python 3.12 or later. Newer Python versions have not been tested here.
+**Setup** · From this folder use Python 3.12 and a fresh environment. The NumPy 2.5.5 pin requires Python 3.12 or later. Check `python3 --version` first. If needed, use `python3.12 -m venv .venv` instead of the first setup command. One external run also passed on 3.14.6.
 
 ```bash
 python3 -m venv .venv
@@ -1148,7 +1161,7 @@ archive passed all 151 automated regression tests.
 Both executions were owner-operated on the same
 physical computer.
 
-Independent stranger-run verification remains pending.
+On December 20, a classmate completed the approval and export on another Mac. Claude Code handled setup and offline commands. See the [run record](STRANGER-RUN.md).
 
 ### Additional documentation
 

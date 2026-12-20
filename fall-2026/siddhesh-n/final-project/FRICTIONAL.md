@@ -1795,3 +1795,10 @@ and formatting. The personal responses were
 provided by the project owner.
 
 Preparation timestamp (UTC): 2026-12-19T23:14:38.699735+00:00
+
+
+## December 20, 2026 — A classmate entered APPROVE too early
+
+A classmate mistook the reviewer-role field for the decision prompt. The first session ended without a recorded decision. The classmate then reviewed the $100 proposal and completed approval and export separately. The successful automated tests had not exposed how easily the two prompts could be confused.
+
+The revised README shows which value goes into each field and warns about pauses. The interface still validates the role late. A useful follow-up would be to test whether another person can complete the gate without a retry. ChatGPT drafted this entry from the supplied run record.

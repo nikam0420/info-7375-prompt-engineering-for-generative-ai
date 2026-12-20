@@ -750,3 +750,8 @@ own terminal execution and verification.
 
 These AI-assisted reviews do not constitute an
 independent human stranger run.
+
+
+## December 20, 2026 — External reproduction
+
+An independent INFO 7375 classmate supplied human gate responses and usability observations. Claude Code performed the setup and offline commands on the classmate’s Mac and prepared the run report. ChatGPT compared the source manifest and selected records with the submitted files and drafted the documentation update. The [summary](evidence/stranger-run/summary.txt) omits names, chat text, raw terminal sessions, decision identifiers and the private database.
